@@ -63,7 +63,7 @@
 
 /* Vertical rhythm: 16px between blocks, 8px between consecutive paragraphs. */
 /* Instructions toolbar: exit navigation, session status and feedback. */
-.lesson-top{padding:var(--space-8) var(--space-16) var(--space-4)}
+.lesson-top{padding:var(--space-16) var(--space-16) var(--space-4)}
 .lesson-top>.icon-button{display:inline-flex;align-items:center;justify-content:center;line-height:1}
 #session-indicator{display:inline-flex;align-items:center}
 .lesson-heading{padding-bottom:var(--space-16)}

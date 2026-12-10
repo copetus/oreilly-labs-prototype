@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.29 — 2026-12-10
+
+- Increased Instructions toolbar top padding to the 16px spacing token.
+
 ## 0.2.28 — 2026-12-10
 
 - Named the navigation/status/feedback region Instructions toolbar in code and accessibility semantics.
