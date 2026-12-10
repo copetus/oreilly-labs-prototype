@@ -70,7 +70,7 @@
 #resize-instructions[hidden]{display:none}
 #resize-instructions:hover,.is-resizing #resize-instructions{box-shadow:inset 2px 0 var(--blue)}
 .is-resizing,.is-resizing *{cursor:ew-resize!important;user-select:none}
-@media(min-width:801px){.lab-app .lab-layout{grid-template-columns:var(--instructions-width,clamp(350px,29vw,400px)) minmax(0,1fr)}}
+@media(min-width:801px){.lab-app .lab-layout{--instructions-width:clamp(350px,29vw,400px);grid-template-columns:var(--instructions-width) minmax(0,1fr)}}
 /* Custom tracks remain visible for overflowing panes, and disappear when content fits. */
 .lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-width:auto;scrollbar-color:#9699a2 #f3f2f5}
 .lab-app .lesson-content::-webkit-scrollbar,.lab-app .lesson-heading::-webkit-scrollbar{width:8px;height:8px}
@@ -87,9 +87,11 @@
 /* Highlight the actual Instructions border as well as its adjacent drag target. */
 .lab-app .lab-layout:has(>#resize-instructions:hover)>.lesson-panel,.lab-app .is-resizing>.lesson-panel{border-right-color:var(--blue)}
 
-/* Elastic feedback moves only the edge; actual pane width stays within its limits. */
-#resize-instructions{transform:translateX(var(--resize-resistance,var(--space-0)));transition:transform .22s cubic-bezier(.2,1.6,.5,1)}
-.is-resizing #resize-instructions{transition:none}
+/* Animate the pane's resisted width so the content and boundary move together. */
+@property --instructions-width{syntax:"<length>";inherits:true;initial-value:0px}
+.lab-app .is-resizing>.lesson-panel,.lab-app .is-rebounding>.lesson-panel{max-width:none}
+@media(min-width:801px){#resize-instructions{left:var(--instructions-width,var(--instructions-current-width))}}
+.is-rebounding{transition:--instructions-width .22s cubic-bezier(.2,1.6,.5,1)}
 .is-rebounding #resize-instructions{box-shadow:inset 2px 0 var(--blue)}
 .lab-app .is-rebounding>.lesson-panel{border-right-color:var(--blue)}
-@media(prefers-reduced-motion:reduce){#resize-instructions{transition:none}}
+@media(prefers-reduced-motion:reduce){.is-rebounding{transition:none}}

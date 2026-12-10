@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5 — 2026-12-10
+
+- Apply elastic drag feedback to the whole pane width and its wrapping content, then spring back to the 330–600px limits on release.
+
+- Show a 2.5-second Instructions skeleton on reload, matching the supplied sparse heading, body and footer placeholders. Keep loading content inert and announce the pane as busy.
+- Reduce keyboard focus-outline gaps to 2px throughout the app and component preview.
+
 ## 0.3.4 — 2026-12-10
 
 - Expanded Instructions sidebar resizing to 330–600px, including keyboard and accessibility limits.

@@ -3,13 +3,14 @@ export const clampSidebarWidth = width => Math.min(600, Math.max(330, width));
 
 export function bindSidebarResize(layout, separator) {
   const compact = matchMedia('(max-width:800px)');
-  let pointer, grabOffset = 0, resistance = 0, reboundTimer;
+  let pointer, grabOffset = 0, resistance = 0, settledWidth, reboundTimer;
   function update(width, elastic = false) {
     const value = clampSidebarWidth(width);
     const excess = width - value;
     resistance = elastic ? Math.sign(excess) * 24 * (1 - Math.exp(-Math.abs(excess) / 120)) : 0;
     layout.style.setProperty('--resize-resistance', `${resistance}px`);
-    layout.style.setProperty('--instructions-width', `${value}px`);
+    settledWidth = value;
+    layout.style.setProperty('--instructions-width', `${value + resistance}px`);
     layout.style.setProperty('--instructions-current-width', `${value}px`);
     separator.setAttribute('aria-valuenow', String(Math.round(value)));
   }
@@ -18,7 +19,7 @@ export function bindSidebarResize(layout, separator) {
     if (compact.matches) end();
     const width = layout.querySelector('.lesson-panel').getBoundingClientRect().width;
     layout.style.setProperty('--instructions-current-width', `${width}px`);
-    separator.setAttribute('aria-valuenow', String(Math.round(width)));
+    separator.setAttribute('aria-valuenow', String(Math.round(clampSidebarWidth(width))));
   }
   separator.addEventListener('pointerdown', event => {
     if (event.button !== 0 || compact.matches) return;
@@ -44,6 +45,7 @@ export function bindSidebarResize(layout, separator) {
       reboundTimer = setTimeout(() => layout.classList.remove('is-rebounding'), 220);
     }
     resistance = 0;
+    if (settledWidth !== undefined) layout.style.setProperty('--instructions-width', `${settledWidth}px`);
     layout.style.setProperty('--resize-resistance', '0px');
   }
   separator.addEventListener('pointerup', end);

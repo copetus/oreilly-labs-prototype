@@ -9,7 +9,7 @@
 .instruction-command:disabled{color:var(--instruction-muted);cursor:not-allowed}
 .instruction-editor-action{background:#fff;border-color:var(--instruction-border);padding:var(--space-6) var(--space-8);font-size:var(--type-14);font-weight:600;line-height:1.4;white-space:nowrap}
 .instruction-editor-action:hover{border-color:#565b5f}
-.instruction-command:focus-visible,.instruction-editor-action:focus-visible,.instruction-copy:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:4px}
+.instruction-command:focus-visible,.instruction-editor-action:focus-visible,.instruction-copy:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2)}
 .instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
 .instruction-command-row{margin:var(--space-16) var(--space-0) var(--space-24)}
 .instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:var(--space-24) var(--space-0);color:var(--instruction-ink);padding:var(--space-32) var(--space-16) var(--space-16)}
@@ -23,12 +23,12 @@
 .instruction-inline-code,.lesson-content p>code{font:600 var(--type-14)/1.5 var(--font-ui);background:var(--instruction-surface);padding:var(--space-2) var(--space-6);border-radius:4px;overflow-wrap:anywhere}
 .instruction-alert{background:#fce5e5;color:#930000;padding:var(--space-16) var(--space-16);display:flex;gap:var(--space-8);align-items:center;border-radius:6px;font-size:var(--type-14);line-height:1.45;margin:var(--space-16) var(--space-0)}
 .instruction-feedback{background:transparent;padding:var(--space-8) var(--space-8);font-size:var(--type-14);white-space:nowrap;margin-left:auto}
-.instruction-feedback .instruction-icon{width:23px;height:23px}.instruction-feedback:hover{background:var(--instruction-surface)}.instruction-feedback:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:3px}
+.instruction-feedback .instruction-icon{width:23px;height:23px}.instruction-feedback:hover{background:var(--instruction-surface)}.instruction-feedback:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2)}
 .instruction-shortcut{display:inline-flex;align-items:center;gap:var(--space-8);vertical-align:middle}.instruction-shortcut kbd{background:#fff;border:2px solid var(--instruction-border);border-bottom-width:4px;border-radius:8px;padding:var(--space-6) var(--space-16);min-width:36px;text-align:center;font:inherit;color:var(--instruction-ink)}
 .instruction-keyboard-row{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-16);font-size:var(--type-14);color:#666}
 .instruction-navigation{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--type-14);font-weight:700;color:var(--instruction-blue);padding:var(--space-4) var(--space-0);filter:none!important}
 .instruction-navigation-circle{display:grid;place-items:center;background:var(--instruction-blue);color:#fff;border-radius:50%;width:30px;height:30px;box-shadow:0 2px 3px #0002}.instruction-navigation-circle .instruction-icon{width:21px;height:21px}
-.instruction-navigation.is-previous{color:#686d72}.instruction-navigation.is-previous .instruction-icon{width:16px;height:16px}.instruction-navigation:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:5px;border-radius:3px}.instruction-navigation:active{opacity:.7}
+.instruction-navigation.is-previous{color:#686d72}.instruction-navigation.is-previous .instruction-icon{width:16px;height:16px}.instruction-navigation:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2);border-radius:3px}.instruction-navigation:active{opacity:.7}
 #toast.success{background:#54595e;color:#fff;border-color:#54595e;display:flex;align-items:center;gap:var(--space-8)}#toast.error{color:#930000;background:#fce5e5;border-color:#f0c7c7}
 .lesson-heading{border-bottom:1px solid #cbcdd8;padding-bottom:var(--space-24)}.lesson-heading h1{margin-bottom:var(--space-32)}.step-label{color:#30312b;font-size:var(--type-14)}.lesson-heading h2{margin-top:var(--space-6)}.lesson-content{padding-top:var(--space-8)}.lesson-footer #previous[hidden]{display:none}.lesson-footer{justify-content:space-between}.lesson-footer #continue{margin-left:auto}.lesson-top{gap:var(--space-16)}.lesson-top .instruction-feedback{margin-left:auto}
 #task-message:not(:empty){padding:var(--space-0) var(--space-24)}#task-message .instruction-alert{margin-top:var(--space-16);margin-bottom:var(--space-4)}
@@ -99,7 +99,7 @@
 .instruction-copy .instruction-icon,.instruction-code-actions .instruction-copy .instruction-icon{width:100%;height:auto;aspect-ratio:1}
 [data-expand-image]{cursor:zoom-in;border:1px solid #e0e3e7}
 [data-expand-image]:hover{border-color:#b8bec7}
-[data-expand-image]:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:4px}
+[data-expand-image]:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2)}
 .instruction-image-viewer{width:min(960px,calc(100vw - var(--space-32)));max-width:calc(100vw - var(--space-32));max-height:calc(100dvh - var(--space-32));padding:var(--space-16);margin:auto;border:0;border-radius:8px;overflow:auto;background:#fff;box-shadow:0 16px 48px #0005}
 .instruction-image-viewer::backdrop{background:#000a;backdrop-filter:none}
 .instruction-image-viewer>img,.instruction-image-viewer>svg{display:block;width:100%;height:auto;max-height:calc(100dvh - var(--space-32) - var(--space-32));object-fit:contain;margin:var(--space-0)}
@@ -118,7 +118,7 @@
 .instruction-editor-action:hover,.instruction-copy:hover{border-color:#54595e}
 .instruction-code-block pre{font-weight:500;line-height:24px}
 .instruction-quote{border:0;border-left:4px solid #cacbd6;padding:var(--space-0) var(--space-0) var(--space-0) var(--space-24);margin:var(--space-16) var(--space-0);background:transparent;font:inherit}
-:where(.lab-app,.component-page) :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-8)}
+:where(.lab-app,.component-page) :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2)}
 /* Leave room around the editor so its 8px focus gap is not clipped. */
 .lab-app .editor-surface{padding-top:var(--space-16);padding-right:var(--space-16);padding-bottom:var(--space-16)}
 .lab-app .code-stack{overflow:visible}
@@ -142,3 +142,16 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 .workspace .terminal-tab:hover:not(:disabled):not(:active) .terminal-tab-label{background:var(--control-hover-bg)}
 
 .terminal-output .error{color:#f0a29c}
+
+/* Initial loading follows the sparse Instructions pane reference. */
+.instruction-skeleton{display:none}
+.skeleton-bar{display:block;background:#f0f0f0;border-radius:999px;flex-shrink:0}
+.lesson-panel.is-loading .instruction-skeleton{display:block}
+.is-loading .lesson-heading>:not(.instruction-skeleton),.is-loading #lesson-content,.is-loading #task-message,.is-loading #lesson-navigation>*,.is-loading .instruction-feedback{display:none}
+.is-loading .lesson-heading{overflow:hidden}
+.skeleton-heading .skeleton-title{width:35%;height:24px;margin-bottom:var(--space-24)}
+.skeleton-heading .skeleton-step{width:21%;height:16px;margin-bottom:var(--space-16)}
+.skeleton-heading .skeleton-subtitle{width:100%;height:24px}
+.skeleton-content .skeleton-bar{width:100%;height:14px}
+.skeleton-content .skeleton-short{width:39%;margin-top:var(--space-16)}
+.is-loading .lesson-footer::after{content:"";display:block;width:94px;height:24px;border-radius:999px;background:#ececec;margin-left:auto}

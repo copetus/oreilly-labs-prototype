@@ -1,4 +1,4 @@
-import {bindSidebarResize} from './sidebar-resize.js?v=0.3.4';
+import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
 import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.3';
 import { initialFiles, execute } from './lab.js?v=0.3.0';
@@ -105,7 +105,7 @@ function connectSession() {
   clearTimeout(connectionTimeout);
   if (session.state === 'expired') return;
   changeSession('connect');
-  connectionTimeout = setTimeout(() => changeSession(navigator.onLine ? 'connected' : 'disconnect'), 1200);
+  connectionTimeout = setTimeout(() => changeSession(navigator.onLine ? 'connected' : 'disconnect'), 2500);
 }
 window.addEventListener('offline', () => { clearTimeout(connectionTimeout); changeSession('disconnect'); });
 window.addEventListener('online', connectSession);
@@ -120,5 +120,11 @@ $('#search-form').onsubmit=e=>{e.preventDefault();const q=$('#search').value.tri
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#search').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
 bindSidebarResize($('.lab-layout'), $('#resize-instructions'));
 renderLesson();renderFiles();renderSession();persist();
+setTimeout(() => {
+  const panel = $('.lesson-panel');
+  panel.classList.remove('is-loading');
+  panel.setAttribute('aria-busy', 'false');
+  panel.querySelectorAll('[inert]').forEach(region => { region.inert = false; });
+}, 2500);
 if (!forcedStatus) connectSession();
 appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');

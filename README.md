@@ -27,6 +27,8 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 
 Code edits and lesson progress persist in browser localStorage. The timer resets to 10:00 on every page reload. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The simulated session countdown advances while connected and switches the indicator to Session Expired at zero.
 
+The Instructions pane shows sparse, static gray skeleton placeholders for 2.5 seconds on every reload. Lesson content and navigation remain inaccessible during loading; the back control and connection status stay visible. Resizing remains available. Step navigation does not repeat the initial loading state.
+
 ## Instruction components
 
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
@@ -37,11 +39,11 @@ Command progress persists per step. The new lesson resets legacy exercise comple
 
 ## Responsive layout
 
-The lab fills the viewport. The Instructions pane can be dragged between 330px and 600px on desktop, with a primary-color border highlight and horizontal resize cursor. Dragging beyond either limit gives a resisted edge movement that springs back on release; the actual pane width remains clamped. Reduced-motion preferences disable the rebound animation. Its initial width remains unchanged. Compact layouts retain their responsive sizing. Workspace/editor and terminal areas share the remaining height proportionally, with scrolling inside each content area. Narrow portrait screens stack the panes; short screens keep them beside each other. The explorer collapses automatically in narrow workspaces and can be reopened with its existing control.
+The lab fills the viewport. The Instructions pane can be dragged between 330px and 600px on desktop, with a primary-color border highlight and horizontal resize cursor. Dragging beyond either limit stretches the pane itself by up to 24px with increasing resistance, then springs back to 330px or 600px on release. Reduced-motion preferences disable the rebound animation. Its initial width remains unchanged. Compact layouts retain their responsive sizing. Workspace/editor and terminal areas share the remaining height proportionally, with scrolling inside each content area. Narrow portrait screens stack the panes; short screens keep them beside each other. The explorer collapses automatically in narrow workspaces and can be reopened with its existing control.
 
 ## Session status simulation
 
-Sessions last 10 minutes. The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired for the current page session. Every normal reload starts a fresh 10-minute session, regardless of the previously remaining time. Files and lesson progress are retained. Explicit status/seconds URL fixtures still take precedence within the 10-minute maximum.
+Sessions last 10 minutes. The badge starts in Connecting and automatically becomes connected after 2.5 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired for the current page session. Every normal reload starts a fresh 10-minute session, regardless of the previously remaining time. Files and lesson progress are retained. Explicit status/seconds URL fixtures still take precedence within the 10-minute maximum.
 
 No simulation controls are added to the lab UI. Use these URL parameters:
 
