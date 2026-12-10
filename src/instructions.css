@@ -1,9 +1,9 @@
 /* Instruction pane components: shared by the lab and component examples. */
-:root{--instruction-ink:#30312b;--instruction-muted:#85888b;--instruction-surface:#f3f3f6;--instruction-border:#cbcdd8;--instruction-blue:#0075e9}
+:root{--font-code:"Roboto Mono",monospace;--instruction-ink:#30312b;--instruction-muted:#85888b;--instruction-surface:#f3f3f6;--instruction-border:#cbcdd8;--instruction-blue:#0075e9}
 .instruction-icon{display:inline-block;width:1.35em;height:1.35em;flex-shrink:0;vertical-align:middle}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .instruction-command,.instruction-editor-action,.instruction-copy,.instruction-feedback{display:inline-flex;align-items:center;justify-content:center;gap:9px;position:relative;border:1px solid transparent;border-radius:4px;color:var(--instruction-ink);transition:background-color .12s,border-color .12s;max-width:100%;filter:none!important}
-.instruction-command{background:var(--instruction-surface);padding:7px 10px;font:600 14px/1.5 var(--font-ui);text-align:left;align-items:flex-start}
+.instruction-command{background:var(--instruction-surface);padding:7px 10px;font:600 14px/1.5 var(--font-code);text-align:left;align-items:flex-start}
 .instruction-command code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.instruction-command .instruction-icon{width:18px;height:20px;margin-top:1px}
 .instruction-command:hover:not(:disabled){border-color:var(--instruction-border)}
 .instruction-command:disabled{color:var(--instruction-muted);cursor:not-allowed}
@@ -13,7 +13,7 @@
 .instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
 .instruction-command-row{margin:18px 0 22px}
 .instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:22px 0;color:var(--instruction-ink);padding:54px 16px 19px}
-.instruction-code-block pre{font:14px/1.75 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.instruction-code-block pre code{font:inherit}
+.instruction-code-block pre{font:14px/1.75 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.instruction-code-block pre code{font:inherit}
 .instruction-code-actions{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
 .instruction-copy{width:30px;height:30px;background:#fff;border-color:var(--instruction-border);padding:4px}
 .instruction-copy:hover{border-color:#565b5f}.instruction-copy:active{background:#e1e2e8}

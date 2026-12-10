@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 — 2026-12-10
+
+- Applied Google Fonts Roboto Mono to executable command text and instruction code block contents. Other UI text remains Inter.
+
 ## 0.2.3 — 2026-12-10
 
 - Removed added environment and prototype badges, runtime labels, save-status text, run button, Output tab, terminal hints, cursor/encoding labels, and fabricated outline entries.
