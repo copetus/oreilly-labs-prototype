@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.17 — 2026-12-10
+
+- Added a subtly darker border on hover for expandable instruction images and diagrams.
+
 ## 0.2.16 — 2026-12-10
 
 - Added 8px left/right padding to primary controls while preserving matching copy-action heights and a square icon button.

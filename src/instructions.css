@@ -95,7 +95,8 @@
 .profile{padding-left:var(--space-8);padding-right:var(--space-8);width:auto;min-width:48px}
 .instruction-copy,.instruction-code-actions .instruction-copy{padding-left:var(--space-8);padding-right:var(--space-8)}
 .instruction-copy .instruction-icon,.instruction-code-actions .instruction-copy .instruction-icon{width:100%;height:auto;aspect-ratio:1}
-[data-expand-image]{cursor:zoom-in}
+[data-expand-image]{cursor:zoom-in;border:1px solid #e0e3e7}
+[data-expand-image]:hover{border-color:#b8bec7}
 [data-expand-image]:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:4px}
 .instruction-image-viewer{width:min(960px,calc(100vw - var(--space-32)));max-width:calc(100vw - var(--space-32));max-height:calc(100dvh - var(--space-32));padding:var(--space-16);margin:auto;border:0;border-radius:8px;overflow:auto;background:#fff;box-shadow:0 16px 48px #0005}
 .instruction-image-viewer::backdrop{background:#000a;backdrop-filter:none}
