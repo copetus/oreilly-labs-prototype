@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8 — 2026-12-10
+
+- Matched the instruction references with medium-weight lab and step headings, regular step labels and feedback, and medium navigation and copy-to-editor labels.
+- Removed heading letter-spacing compression and aligned feedback/navigation text to the 16px token.
+
 ## 0.2.7 — 2026-12-10
 
 - Introduced shared 12, 14, 16, 24, 32, and 48px typography tokens across the lab and component preview.
