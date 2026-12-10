@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 — 2026-12-10
+
+- Capped the Instructions pane and its desktop grid column at 400px, while allowing the pane to fit narrower screens.
+
 ## 0.2.9 — 2026-12-10
 
 - Applied shared 0, 2, 4, 6, 8, 16, 24, and 32px spacing tokens to margins, padding, gaps, and layout offsets across the lab and component preview.
