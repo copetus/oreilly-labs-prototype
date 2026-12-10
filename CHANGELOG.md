@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 — 2026-12-10
+
+- Imported Outfit from Google Fonts for the Instructions pane header, step labels, timer, feedback, task message, and navigation controls. Scrollable lesson content retains its existing Inter and Roboto Mono fonts.
+
 ## 0.2.5 — 2026-12-10
 
 - Replaced the text recreation of the header logo with the original O’Reilly 2019 SVG from Wikimedia Commons, served locally at its original aspect ratio.

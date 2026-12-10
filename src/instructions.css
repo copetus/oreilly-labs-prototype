@@ -1,5 +1,5 @@
 /* Instruction pane components: shared by the lab and component examples. */
-:root{--font-code:"Roboto Mono",monospace;--instruction-ink:#30312b;--instruction-muted:#85888b;--instruction-surface:#f3f3f6;--instruction-border:#cbcdd8;--instruction-blue:#0075e9}
+:root{--font-instructions:"Outfit",sans-serif;--font-code:"Roboto Mono",monospace;--instruction-ink:#30312b;--instruction-muted:#85888b;--instruction-surface:#f3f3f6;--instruction-border:#cbcdd8;--instruction-blue:#0075e9}
 .instruction-icon{display:inline-block;width:1.35em;height:1.35em;flex-shrink:0;vertical-align:middle}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .instruction-command,.instruction-editor-action,.instruction-copy,.instruction-feedback{display:inline-flex;align-items:center;justify-content:center;gap:9px;position:relative;border:1px solid transparent;border-radius:4px;color:var(--instruction-ink);transition:background-color .12s,border-color .12s;max-width:100%;filter:none!important}
@@ -43,3 +43,6 @@
 .folder-label,.outline>span,.outline p,.status-icons{display:flex;align-items:center;gap:6px}.folder-label .phosphor-icon,.outline .phosphor-icon{width:13px;height:13px}.breadcrumbs [data-icon]{font-size:12px}
 .status-bar .status-icons{gap:5px}.status-bar .phosphor-icon{width:12px;height:12px}.editor-actions button{display:inline-flex;align-items:center;gap:5px}
 .dialog-close{display:flex;align-items:center;justify-content:center;font-size:22px}.component-page>header>a{display:inline-flex;align-items:center;gap:4px}
+
+.lesson-top,.lesson-heading,.lesson-footer,#task-message,.instruction-feedback,.instruction-navigation{font-family:var(--font-instructions)}
+.lesson-top #timer{font-family:var(--font-instructions)}
