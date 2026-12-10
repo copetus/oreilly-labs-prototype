@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.19 — 2026-12-10
+
+- Removed the resting right border on the Instructions back button and the left border on the active explorer icon control. Pane dividers, hover backgrounds, and keyboard focus outlines remain intact.
+
 ## 0.2.18 — 2026-12-10
 
 - Made the app fill the available viewport with proportional workspace and terminal areas.
