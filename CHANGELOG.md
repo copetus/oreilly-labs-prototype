@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.28 — 2026-12-10
+
+- Named the navigation/status/feedback region Instructions toolbar in code and accessibility semantics.
+- Increased its top padding from the 4px token to the 8px token, retaining 4px bottom padding.
+
 ## 0.2.27 — 2026-12-10
 
 - Aligned the Instructions back arrow and status indicator using centered flex containers.
