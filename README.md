@@ -65,7 +65,7 @@ The header uses the original [O’Reilly 2019 SVG from Wikimedia Commons](https:
 
 ## Icons
 
-The UI uses only the selected bold SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies current-color styling and decorative accessibility attributes. `src/icons.css` enforces the shared 24 × 24px icon footprint. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
+The UI uses only the selected bold SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies current-color styling and decorative accessibility attributes. `src/icons.css` enforces the shared 24 × 24px icon footprint, with an explicit 8 × 8px exception for the connected status dot. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
 
 ## Deployment and change tracking
 

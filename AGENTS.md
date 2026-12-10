@@ -25,3 +25,5 @@ Use 4px top/bottom and 8px left/right padding for controls. Preserve matching co
 # Icons
 
 Use only the necessary Phosphor bold SVG icons. All UI icons use a uniform 24 × 24px footprint through `src/icons.css`, unless the user explicitly requests an exception. Keep content illustrations separate from UI icons.
+
+The connected status dot is an explicit exception: keep it 8 × 8px.

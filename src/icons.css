@@ -4,3 +4,6 @@
 .instruction-code-actions{--code-action-size:var(--icon-control-size)}
 .instruction-copy{width:var(--icon-control-size);height:var(--icon-control-size)}
 .instruction-editor-action{min-height:var(--icon-control-size)}
+
+/* Explicit size exception for the connected status dot. */
+.session-status .session-dot{--icon-size:8px}

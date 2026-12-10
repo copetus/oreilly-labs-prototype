@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.26 — 2026-12-10
+
+- Reduced the connected status dot to the explicitly requested 8 × 8px size.
+
 ## 0.2.25 — 2026-12-10
 
 - Made the TENSORFLOW-LAB folder row an accessible expand/collapse button with a matching chevron state.
