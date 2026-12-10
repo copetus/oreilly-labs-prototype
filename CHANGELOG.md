@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.27 — 2026-12-10
+
+- Aligned the Instructions back arrow and status indicator using centered flex containers.
+- Set title-to-step-group spacing to 16px and step-count-to-step-heading spacing to 4px.
+- Saved future embedded VS Code and real-terminal options in docs/real-workspace-options.md.
+
 ## 0.2.26 — 2026-12-10
 
 - Reduced the connected status dot to the explicitly requested 8 × 8px size.
