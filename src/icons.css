@@ -1,0 +1,6 @@
+/* Every UI icon uses the same footprint. Content illustrations are separate. */
+:root{--icon-size:24px;--icon-control-size:calc(var(--icon-size) + var(--space-8) * 2 + 2px)}
+.phosphor-icon,.session-symbol{width:var(--icon-size);height:var(--icon-size);min-width:var(--icon-size);max-width:var(--icon-size);min-height:var(--icon-size);max-height:var(--icon-size);flex-shrink:0}
+.instruction-code-actions{--code-action-size:var(--icon-control-size)}
+.instruction-copy{width:var(--icon-control-size);height:var(--icon-control-size)}
+.instruction-editor-action{min-height:var(--icon-control-size)}

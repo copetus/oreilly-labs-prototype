@@ -1,7 +1,7 @@
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
-import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.14';
+import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.23';
 import { initialFiles, snippet, execute } from './lab.js';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.18';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.23';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

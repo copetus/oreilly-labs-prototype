@@ -1,4 +1,4 @@
-import { icon } from './instructions.js?v=0.2.14';
+import { icon } from './instructions.js?v=0.2.23';
 
 export const sessionStates = ['connecting', 'connected', 'disconnected', 'expired'];
 

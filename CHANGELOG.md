@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.23 — 2026-12-10
+
+- Replaced the selected Phosphor icons with their bold variants at the same pinned upstream revision.
+- Standardized all UI icons and status symbols to 24 × 24px across both pages and responsive states.
+- Kept square Copy Code controls matched to Copy to Editor while accommodating the 24px icons and existing padding.
+
 ## 0.2.22 — 2026-12-10
 
 - Standardized control padding to 4px top/bottom and 8px left/right across navigation, actions, toolbar controls, file controls, and dialogs.
