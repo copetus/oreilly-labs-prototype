@@ -37,7 +37,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('but
 $('#previous').onclick=()=>{if(step>0){step--;renderLesson();persist();}};
 $('#continue').onclick=()=>{if(step<2){step++;renderLesson();persist();}else if(completed)dialog('Lab complete','<p>You declared a neural network with two Dense layers and validated its 16 trainable parameters.</p><button class="primary" id="review-lab">Review the lesson</button>');else toast('Run explore.py successfully to finish this lab.');};
 document.addEventListener('click',e=>{if(e.target.id==='review-lab'){$('#dialog').close();step=0;renderLesson();persist();}});
-$('#editor').addEventListener('input',()=>{files[active]=$('#editor').value;completed=false;renderCode();persist(); const tab=[...$('#editor-tabs').children].find(el=>el.dataset.file===active);if(tab&&!tab.textContent.endsWith('•'))tab.append(' •');});
+$('#editor').addEventListener('input',()=>{files[active]=$('#editor').value;completed=false;if(step===2)renderLesson();renderCode();persist(); const tab=[...$('#editor-tabs').children].find(el=>el.dataset.file===active);if(tab&&!tab.textContent.endsWith('•'))tab.append(' •');});
 $('#editor').addEventListener('scroll',syncScroll);$('#editor').addEventListener('click',cursor);$('#editor').addEventListener('keyup',cursor);
 $('#editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
 $('#terminal-form').onsubmit=e=>{e.preventDefault();run($('#command').value);};

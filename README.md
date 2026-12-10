@@ -26,6 +26,8 @@ Code edits, lesson progress, and the timer persist in browser localStorage. Feed
 
 ## Deployment and change tracking
 
-GitHub Actions validates each pull request and deploys pushes to `main` to GitHub Pages. The workflow publishes only `index.html` and `src/`. Use `codex/` branches for subsequent changes and record significant updates in `CHANGELOG.md`.
+GitHub Pages deploys the static site from the root of `main` after each push. Run `npm run check` and `npm test` before committing changes. Use `codex/` branches for subsequent changes and record significant updates in `CHANGELOG.md`.
+
+An optional Actions workflow is included at `docs/pages-workflow.example.yml`. To enable automated checks and artifact deployment later, move it into `.github/workflows/pages.yml` using credentials with workflow permission and switch Pages to GitHub Actions.
 
 The reference branding is reproduced for prototype evaluation. This project is an independent demonstration and is not an official O’Reilly service.
