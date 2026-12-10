@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.11 — 2026-12-10
+
+- Applied 16px vertical spacing between instruction header elements and lesson content blocks.
+- Applied 8px between consecutive lesson paragraphs.
+- Aligned component-preview vertical spacing to 16px.
+
 ## 0.2.10 — 2026-12-10
 
 - Capped the Instructions pane and its desktop grid column at 400px, while allowing the pane to fit narrower screens.

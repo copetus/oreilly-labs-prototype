@@ -9,3 +9,5 @@ Use only the shared 12, 14, 16, 24, 32, and 48px type tokens from `src/typograph
 # Spacing
 
 Use the shared 0, 2, 4, 6, 8, 16, 24, and 32px spacing tokens from `src/spacing.css` for margins, padding, gaps, and layout offsets, including responsive rules. Keep intrinsic dimensions, borders, radii, and typography separate from spacing.
+
+Use 16px as the default vertical separation between elements, with 8px between consecutive instruction paragraphs.
