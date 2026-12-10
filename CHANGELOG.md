@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.33 — 2026-12-10
+
+- Made the terminal tab bar span the full terminal width and applied 16px horizontal padding to output and command input only.
+- Kept IDE and terminal control hover backgrounds in the dark palette, preserving foreground colors.
+
 ## 0.2.32 — 2026-12-10
 
 - Shifted executable-command arrows down by the 4px spacing token for optical alignment with their labels.
