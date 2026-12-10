@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-10
+
+- Set sessions to 10 minutes, cap legacy longer timers and renew exhausted saved time on normal reload instead of immediately expiring again.
+- Preserve positive remaining time, files, lesson progress and explicit status/seconds fixtures.
+- Ignore empty seconds parameters rather than treating them as zero.
+
 ## 0.3.1 — 2026-12-10
 
 - Added the supplied O’Reilly SVG as a locally bundled favicon on the lab and component-preview pages.

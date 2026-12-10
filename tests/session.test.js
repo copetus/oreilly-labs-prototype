@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSession, transitionSession, formatTime, sessionStatus} from '../src/session.js';
+import {createSession, startSession, transitionSession, formatTime, sessionStatus} from '../src/session.js';
 
 test('connecting and disconnected do not consume session time',()=>{
   for(const state of ['connecting','disconnected']) {
@@ -25,9 +25,38 @@ test('zero time expires the session and prevents network events from reviving it
 });
 test('all four badges have the correct state label and full-strength error semantics',()=>{
   assert.equal(formatTime(3540),'59:00');
-  for(const [state,label] of Object.entries({connecting:'Connecting...',connected:'59:00',disconnected:'Disconnected',expired:'Session Expired'})) {
+  for(const [state,label] of Object.entries({connecting:'Connecting...',connected:'10:00',disconnected:'Disconnected',expired:'Session Expired'})) {
     const html=sessionStatus(createSession({state}));
     assert.ok(html.includes(label));
     assert.ok(!html.includes('disabled'));
   }
+});
+
+
+test('reloading an exhausted session restores usable time while active sessions resume',()=>{
+  const expired=transitionSession(createSession({state:'connected',remaining:1}),'tick');
+  const reloaded=startSession({savedRemaining:expired.remaining});
+  assert.deepEqual(reloaded,{state:'connecting',remaining:600});
+  assert.deepEqual(transitionSession(reloaded,'connected'),{state:'connected',remaining:600});
+  assert.equal(startSession({savedRemaining:128}).remaining,128);
+  for(const savedRemaining of [undefined,null,-1,0,.5,'0',NaN]) {
+    assert.equal(startSession({savedRemaining}).remaining,600);
+  }
+});
+
+test('intentional expiry fixtures take precedence over renewed saved time',()=>{
+  assert.deepEqual(startSession({state:'expired',savedRemaining:100}),{state:'expired',remaining:0});
+  assert.deepEqual(startSession({state:'connected',savedRemaining:0,requestedSeconds:0}),{state:'expired',remaining:0});
+  const short=startSession({state:'connected',savedRemaining:0,requestedSeconds:1});
+  assert.equal(transitionSession(short,'tick').state,'expired');
+  assert.equal(startSession({savedRemaining:100,requestedSeconds:3540}).remaining,600);
+});
+
+
+test('new sessions last ten minutes and legacy timers cannot exceed that limit',()=>{
+  assert.equal(createSession().remaining,600);
+  assert.equal(startSession().remaining,600);
+  assert.equal(startSession({savedRemaining:3540}).remaining,600);
+  assert.equal(startSession({requestedSeconds:3540}).remaining,600);
+  assert.equal(formatTime(startSession().remaining),'10:00');
 });

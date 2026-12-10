@@ -1,14 +1,24 @@
 import { icon } from './instructions.js?v=0.2.24';
 
+export const sessionDuration = 600;
+
 export const sessionStates = ['connecting', 'connected', 'disconnected', 'expired'];
 
-export function createSession({state = 'connecting', remaining = 3540} = {}) {
-  const seconds = Number.isFinite(remaining) ? Math.max(0, Math.floor(remaining)) : 3540;
+export function createSession({state = 'connecting', remaining = sessionDuration} = {}) {
+  const seconds = Number.isFinite(remaining) ? Math.min(sessionDuration, Math.max(0, Math.floor(remaining))) : sessionDuration;
   const validState = sessionStates.includes(state) ? state : 'connecting';
   return {
     state: validState === 'connected' && seconds === 0 ? 'expired' : validState,
     remaining: validState === 'expired' ? 0 : seconds
   };
+}
+
+/** Resume live time, but a new page load renews an exhausted prototype session. */
+export function startSession({state = 'connecting', savedRemaining, requestedSeconds} = {}) {
+  const remaining = Number.isFinite(requestedSeconds) && requestedSeconds >= 0
+    ? requestedSeconds
+    : Number.isFinite(savedRemaining) && savedRemaining >= 1 ? savedRemaining : sessionDuration;
+  return createSession({state, remaining});
 }
 
 export function transitionSession(session, event, elapsed = 1) {

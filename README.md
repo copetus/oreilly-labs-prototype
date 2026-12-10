@@ -41,12 +41,12 @@ The lab fills the viewport. The Instructions pane stays at or below 400px. Works
 
 ## Session status simulation
 
-The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired.
+Sessions last 10 minutes. The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired for the current page session. A normal reload starts a fresh 10-minute session if saved time has run out; positive saved time resumes, capped at 10 minutes. Files and lesson progress are retained. Explicit status/seconds URL fixtures still take precedence within the 10-minute maximum.
 
 No simulation controls are added to the lab UI. Use these URL parameters:
 
 - `?status=connecting`: hold the Connecting state.
-- `?status=connected&seconds=3540`: connected timer, starting at 59:00.
+- `?status=connected&seconds=600`: connected timer, starting at 10:00.
 - `?status=disconnected`: show the red Disconnected badge.
 - `?status=expired`: show Session Expired.
 - `?status=connected&seconds=3`: watch the countdown expire after three seconds.
