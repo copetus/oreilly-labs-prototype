@@ -65,6 +65,8 @@ All text sizes use the shared 12, 14, 16, 24, 32, and 48px tokens in `src/typogr
 
 The header uses the original [O’Reilly 2019 SVG from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:O%27Reilly_Logo_%282019%29.svg), attributed there to O’Reilly Media. The unchanged source is stored locally at `src/assets/oreilly-logo.svg`.
 
+The favicon uses the supplied [O’Reilly SVG from Worldvectorlogo](https://cdn.worldvectorlogo.com/logos/oreilly-2.svg), stored unchanged at `src/assets/oreilly-favicon.svg`.
+
 ## Icons
 
 The UI uses only the selected bold SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies current-color styling and decorative accessibility attributes. `src/icons.css` enforces the shared 24 × 24px icon footprint, with the explicit size exceptions recorded in AGENTS.md. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.

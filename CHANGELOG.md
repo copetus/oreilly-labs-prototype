@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-10
+
+- Added the supplied O’Reilly SVG as a locally bundled favicon on the lab and component-preview pages.
+
 ## 0.3.0 — 2026-12-10
 
 - Simplified the TensorFlow lesson into three basic steps with 3, 2 and 3 executable commands; no editing is required.
