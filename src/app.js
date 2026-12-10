@@ -1,3 +1,4 @@
+import {bindImageViewer} from './image-viewer.js?v=0.2.16';
 import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.14';
 import { initialFiles, snippet, execute } from './lab.js';
 import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.14';
@@ -32,6 +33,7 @@ const steps = [
 function renderNavigation() { $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:step===2?'Finish':'Continue',finish:step===2}); $('#previous').hidden=step===0; }
 function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').textContent=s.title; $('#lesson-content').innerHTML=s.html; renderNavigation(); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
 $('#feedback-action').outerHTML=feedbackAction();
+bindImageViewer($('#lesson-content'));
 bindInstructionActions(document, {
   runCommand: command => run(command),
   copyToEditor: (code,file) => { active=file; files[file]=code; completed=false; renderFiles(); renderNavigation(); clearTaskAlert(); persist(); },

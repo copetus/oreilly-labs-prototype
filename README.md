@@ -15,6 +15,7 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 ## Try the experience
 
 - Navigate the three lesson steps and copy the Keras example into the editor.
+- Click a lesson image or diagram to expand it over the interface. Escape or clicking the overlay closes it; Enter/Space opens a focused image.
 - Edit files, create a Python/Markdown/text file, or change editor font size.
 - Run `python explore.py` in the terminal to validate the example architecture.
 - Try terminal commands `help`, `ls`, `pwd`, `cat README.md`, and `clear`.

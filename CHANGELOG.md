@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16 — 2026-12-10
+
+- Added 8px left/right padding to primary controls while preserving matching copy-action heights and a square icon button.
+- Made instruction images and diagrams expand into a centered modal with an interface-covering overlay.
+- Added Enter/Space activation, Escape/outside-click dismissal, focus restoration, and background scroll locking.
+
 ## 0.2.15 — 2026-12-10
 
 - Matched the square Copy Code button height to the adjacent Copy to Editor control, preserving icon proportions at desktop and mobile sizes.
