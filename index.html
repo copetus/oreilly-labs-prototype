@@ -9,8 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/spacing.css?v=0.2.9">
   <link rel="stylesheet" href="src/typography.css?v=0.2.7">
-  <link rel="stylesheet" href="src/style.css?v=0.2.10">
-  <link rel="stylesheet" href="src/instructions.css?v=0.2.13">
+  <link rel="stylesheet" href="src/style.css?v=0.2.14">
+  <link rel="stylesheet" href="src/instructions.css?v=0.2.14">
+  <link rel="stylesheet" href="src/session.css?v=0.2.14">
 </head>
 <body>
   <header class="global-header">
@@ -22,7 +23,7 @@
   </header>
   <main class="lab-layout">
     <section class="lesson-panel" aria-label="Guided lesson">
-      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning"><span data-icon="previous"></span></button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><span id="feedback-action"></span></div>
+      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning"><span data-icon="previous"></span></button><span id="session-indicator"></span><span id="feedback-action"></span></div>
       <div class="lesson-heading"><h1>Neural Networks: Declare a Neural Network in TensorFlow</h1><div class="step-label"><span id="step-number"></span></div><h2 id="step-title"></h2></div>
       <div id="task-message"></div>
       <div id="lesson-content" class="lesson-content" tabindex="0"></div>
@@ -40,6 +41,6 @@
   </main>
   <div id="toast" role="status"></div>
   <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
-  <script type="module" src="src/app.js?v=0.2.7"></script>
+  <script type="module" src="src/app.js?v=0.2.14"></script>
 </body>
 </html>

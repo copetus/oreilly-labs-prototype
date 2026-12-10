@@ -76,8 +76,8 @@
 
 /* Shared hover treatment for the main interactive controls. */
 :root{--control-hover-bg:#ececee}
-.nav-link,.profile,.icon-button,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,#timer,.activity-bar button,.explorer-title button{border-radius:8px}
-:is(.nav-link,.profile,.icon-button,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,.activity-bar button,.explorer-title button):hover:not(:disabled):not(:active),#timer:hover:not(:disabled):not(:active){background:var(--control-hover-bg);filter:none}
+.nav-link,.profile,.icon-button,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,.activity-bar button,.explorer-title button{border-radius:8px}
+:is(.nav-link,.profile,.icon-button,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,.activity-bar button,.explorer-title button):hover:not(:disabled):not(:active){background:var(--control-hover-bg);filter:none}
 .activity-bar button:hover:not(:disabled):not(:active){color:var(--instruction-ink)}
 .instruction-navigation{padding:var(--space-4) var(--space-8)}
 .instruction-navigation:focus-visible{border-radius:8px}

@@ -1,11 +1,11 @@
 {
   "name": "oreilly-labs-prototype",
-  "version": "0.2.13",
+  "version": "0.2.14",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
     "test": "node --test",
-    "check": "node --check src/app.js && node --check src/lab.js && node --check src/instructions.js && node --check src/components.js && node --check src/phosphor-icons.js"
+    "check": "node --check src/app.js && node --check src/lab.js && node --check src/instructions.js && node --check src/components.js && node --check src/phosphor-icons.js && node --check src/session.js"
   }
 }

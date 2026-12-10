@@ -1,4 +1,4 @@
-import {renderBlocks, commandAction, editorAction, codeBlock, taskAlert, feedbackAction, keyboardHint, navigationAction, bindInstructionActions, escapeHTML, icon, renderIcons} from './instructions.js?v=0.2.3';
+import {renderBlocks, commandAction, editorAction, codeBlock, taskAlert, feedbackAction, keyboardHint, navigationAction, bindInstructionActions, escapeHTML, icon, renderIcons} from './instructions.js?v=0.2.14';
 renderIcons(document);
 const yaml = `apiVersion: v1
 kind: Pod

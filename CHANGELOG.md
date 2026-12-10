@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.14 — 2026-12-10
+
+- Added the four reference status indicators: Connecting, connected countdown, Disconnected, and Session Expired.
+- Added URL-based simulation, browser offline/online transitions, and countdown expiry without new visible controls.
+- Added one filled Phosphor warning icon for the disconnected badge.
+- Fixed terminal help output increasing workspace height by constraining the workspace and terminal flex items and keeping output scrollable.
+
 ## 0.2.13 — 2026-12-10
 
 - Added a shared light gray hover background and 8px rounded corners for navigation, feedback, copy actions, toolbar controls, and the timer.

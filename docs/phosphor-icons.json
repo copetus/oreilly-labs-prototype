@@ -24,6 +24,10 @@
     "close": "x",
     "user": "user-circle",
     "error": "x-circle",
-    "warning": "warning"
+    "warning": "warning",
+    "status-warning": "warning"
+  },
+  "weight_overrides": {
+    "status-warning": "fill"
   }
 }

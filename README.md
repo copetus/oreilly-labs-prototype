@@ -19,16 +19,30 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 - Run `python explore.py` in the terminal to validate the example architecture.
 - Try terminal commands `help`, `ls`, `pwd`, `cat README.md`, and `clear`.
 - Change a layer size or activation and run again to see validation feedback.
-- Pause the timer, search lesson content, or inspect local changes.
+- Search lesson content or inspect local changes.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
 
-Code edits, lesson progress, and the timer persist in browser localStorage. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The countdown advances while the page is active; it does not end access.
+Code edits, lesson progress, and the timer persist in browser localStorage. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The simulated session countdown advances while connected and switches the indicator to Session Expired at zero.
 
 ## Instruction components
 
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
+
+## Session status simulation
+
+The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired.
+
+No simulation controls are added to the lab UI. Use these URL parameters:
+
+- `?status=connecting`: hold the Connecting state.
+- `?status=connected&seconds=3540`: connected timer, starting at 59:00.
+- `?status=disconnected`: show the red Disconnected badge.
+- `?status=expired`: show Session Expired.
+- `?status=connected&seconds=3`: watch the countdown expire after three seconds.
+
+Only the four requested states are implemented. All connection behavior is simulated; this prototype has no remote lab session.
 
 ## Spacing
 
@@ -44,7 +58,7 @@ The header uses the original [O’Reilly 2019 SVG from Wikimedia Commons](https:
 
 ## Icons
 
-The UI uses only 22 regular-weight SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies consistent sizing, current-color styling, and decorative accessibility attributes. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
+The UI uses only 23 SVGs (22 regular and one filled warning) from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies consistent sizing, current-color styling, and decorative accessibility attributes. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
 
 ## Deployment and change tracking
 

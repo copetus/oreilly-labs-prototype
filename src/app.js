@@ -1,5 +1,6 @@
+import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.14';
 import { initialFiles, snippet, execute } from './lab.js';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.3';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.14';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -11,9 +12,14 @@ const priorReadme = initialFiles['README.md'].replace(/\n$/, '') + '\n\nThis pro
 if (files['README.md'] === priorReadme) files['README.md'] = initialFiles['README.md'];
 let active = saved?.active in files ? saved.active : 'explore.py';
 let step = Math.min(2, Math.max(0, Number(saved?.step) || 0));
-let remaining = Number.isFinite(saved?.remaining) ? saved.remaining : 3540;
-let paused = false, completed = Boolean(saved?.completed), history = [], historyIndex = 0, toastTimeout;
-function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, step, remaining, completed})); } catch { /* Storage may be unavailable. */ } }
+const simulation = new URLSearchParams(location.search);
+const forcedStatus = sessionStates.includes(simulation.get('status')) ? simulation.get('status') : null;
+const requestedSeconds = simulation.has('seconds') ? Number(simulation.get('seconds')) : NaN;
+let session = createSession({state: forcedStatus || 'connecting', remaining: Number.isFinite(requestedSeconds) && requestedSeconds >= 0 ? requestedSeconds : (saved?.remaining ?? 3540)});
+let connectionTimeout;
+let lastTick = Date.now();
+let completed = Boolean(saved?.completed), history = [], historyIndex = 0, toastTimeout;
+function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, step, remaining: session.remaining, completed})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
 function showTaskAlert() { $('#task-message').innerHTML=taskAlert(); }
 function clearTaskAlert() { $('#task-message').replaceChildren(); }
@@ -70,10 +76,29 @@ $('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
 document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=name;renderFiles();persist();$('#dialog').close();}});
 document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);}});
-function renderTimer(){ $('#timer-value').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`; }
-$('#timer').onclick=()=>{paused=!paused;$('#timer').setAttribute('aria-pressed',String(paused));$('#timer').style.opacity=paused?'.6':'1';};
-setInterval(()=>{if(!paused&&remaining>0){remaining--;renderTimer();if(remaining%10===0)persist();}},1000);
+function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); }
+function changeSession(event, elapsed = 1) {
+  session = transitionSession(session, event, elapsed);
+  renderSession();
+  persist();
+}
+function connectSession() {
+  clearTimeout(connectionTimeout);
+  if (session.state === 'expired') return;
+  changeSession('connect');
+  connectionTimeout = setTimeout(() => changeSession(navigator.onLine ? 'connected' : 'disconnect'), 1200);
+}
+window.addEventListener('offline', () => { clearTimeout(connectionTimeout); changeSession('disconnect'); });
+window.addEventListener('online', connectSession);
+setInterval(() => {
+  const now = Date.now();
+  const elapsed = Math.floor((now - lastTick) / 1000);
+  if (!elapsed) return;
+  lastTick = now;
+  if (session.state === 'connected') changeSession('tick', elapsed);
+}, 1000);
 $('#search-form').onsubmit=e=>{e.preventDefault();const q=$('#search').value.trim().toLowerCase();const found=steps.map((s,i)=>({...s,i})).filter(s=>(s.title+' '+s.html).toLowerCase().includes(q));dialog('Search this lab',found.length?found.map(s=>`<button class="lesson-choice" data-step="${s.i}">Step ${s.i+1}: ${s.title}</button>`).join(''):'<p>No matching lessons. Try “layers” or “model”.</p>');};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#search').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
-renderLesson();renderFiles();renderTimer();
+renderLesson();renderFiles();renderSession();
+if (!forcedStatus) connectSession();
 appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');
