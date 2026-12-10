@@ -13,11 +13,11 @@ export function createSession({state = 'connecting', remaining = sessionDuration
   };
 }
 
-/** Resume live time, but a new page load renews an exhausted prototype session. */
-export function startSession({state = 'connecting', savedRemaining, requestedSeconds} = {}) {
+/** Every page load starts a new timer; explicit simulation fixtures can shorten it. */
+export function startSession({state = 'connecting', requestedSeconds} = {}) {
   const remaining = Number.isFinite(requestedSeconds) && requestedSeconds >= 0
     ? requestedSeconds
-    : Number.isFinite(savedRemaining) && savedRemaining >= 1 ? savedRemaining : sessionDuration;
+    : sessionDuration;
   return createSession({state, remaining});
 }
 

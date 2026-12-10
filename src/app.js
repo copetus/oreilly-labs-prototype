@@ -1,6 +1,6 @@
 import {bindSidebarResize} from './sidebar-resize.js?v=0.2.24';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
-import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.2';
+import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.3';
 import { initialFiles, execute } from './lab.js?v=0.3.0';
 import {lessonVersion, lessonSteps, restoreProgress, recordCommand, invalidateModelProgress, isStepComplete, isLabComplete} from './lesson.js?v=0.3.0';
 import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.24';
@@ -21,7 +21,7 @@ const simulation = new URLSearchParams(location.search);
 const forcedStatus = sessionStates.includes(simulation.get('status')) ? simulation.get('status') : null;
 const secondsParam = simulation.get('seconds');
 const requestedSeconds = secondsParam !== null && secondsParam.trim() !== '' ? Number(secondsParam) : NaN;
-let session = startSession({state: forcedStatus || 'connecting', savedRemaining: saved?.remaining, requestedSeconds});
+let session = startSession({state: forcedStatus || 'connecting', requestedSeconds});
 let connectionTimeout;
 let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), history = [], historyIndex = 0, toastTimeout;

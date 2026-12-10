@@ -33,13 +33,13 @@ test('all four badges have the correct state label and full-strength error seman
 });
 
 
-test('reloading an exhausted session restores usable time while active sessions resume',()=>{
+test('every reload starts a full ten-minute session regardless of saved time',()=>{
   const expired=transitionSession(createSession({state:'connected',remaining:1}),'tick');
   const reloaded=startSession({savedRemaining:expired.remaining});
   assert.deepEqual(reloaded,{state:'connecting',remaining:600});
   assert.deepEqual(transitionSession(reloaded,'connected'),{state:'connected',remaining:600});
-  assert.equal(startSession({savedRemaining:128}).remaining,128);
-  for(const savedRemaining of [undefined,null,-1,0,.5,'0',NaN]) {
+  assert.equal(startSession({savedRemaining:128}).remaining,600);
+  for(const savedRemaining of [undefined,null,-1,0,.5,'0',NaN,1,128,599,600,3540]) {
     assert.equal(startSession({savedRemaining}).remaining,600);
   }
 });

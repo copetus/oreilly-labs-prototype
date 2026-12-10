@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — 2026-12-10
+
+- Reset the session timer to 10:00 on every normal page reload, retaining files and lesson progress.
+
 ## 0.3.2 — 2026-12-10
 
 - Set sessions to 10 minutes, cap legacy longer timers and renew exhausted saved time on normal reload instead of immediately expiring again.

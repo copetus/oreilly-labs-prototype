@@ -25,7 +25,7 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 - Use Escape then Tab to leave the code editor, or Shift+Tab to move backward; normal Tab still indents code.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
 
-Code edits, lesson progress, and the timer persist in browser localStorage. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The simulated session countdown advances while connected and switches the indicator to Session Expired at zero.
+Code edits and lesson progress persist in browser localStorage. The timer resets to 10:00 on every page reload. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The simulated session countdown advances while connected and switches the indicator to Session Expired at zero.
 
 ## Instruction components
 
@@ -41,7 +41,7 @@ The lab fills the viewport. The Instructions pane stays at or below 400px. Works
 
 ## Session status simulation
 
-Sessions last 10 minutes. The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired for the current page session. A normal reload starts a fresh 10-minute session if saved time has run out; positive saved time resumes, capped at 10 minutes. Files and lesson progress are retained. Explicit status/seconds URL fixtures still take precedence within the 10-minute maximum.
+Sessions last 10 minutes. The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired for the current page session. Every normal reload starts a fresh 10-minute session, regardless of the previously remaining time. Files and lesson progress are retained. Explicit status/seconds URL fixtures still take precedence within the 10-minute maximum.
 
 No simulation controls are added to the lab UI. Use these URL parameters:
 
