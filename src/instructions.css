@@ -1,0 +1,35 @@
+/* Instruction pane components: shared by the lab and component examples. */
+:root{--instruction-ink:#30312b;--instruction-muted:#85888b;--instruction-surface:#f3f3f6;--instruction-border:#cbcdd8;--instruction-blue:#0075e9}
+.instruction-icon{display:inline-block;width:1.35em;height:1.35em;flex-shrink:0;vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-feedback{display:inline-flex;align-items:center;justify-content:center;gap:9px;position:relative;border:1px solid transparent;border-radius:4px;color:var(--instruction-ink);transition:background-color .12s,border-color .12s;max-width:100%;filter:none!important}
+.instruction-command{background:var(--instruction-surface);padding:7px 10px;font:600 14px/1.5 'SFMono-Regular',Consolas,monospace;text-align:left;align-items:flex-start}
+.instruction-command code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.instruction-command .instruction-icon{width:18px;height:20px;margin-top:1px}
+.instruction-command:hover:not(:disabled){border-color:var(--instruction-border)}
+.instruction-command:disabled{color:var(--instruction-muted);cursor:not-allowed}
+.instruction-editor-action{background:#fff;border-color:var(--instruction-border);padding:6px 10px;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap}
+.instruction-editor-action:hover{border-color:#565b5f}
+.instruction-command:focus-visible,.instruction-editor-action:focus-visible,.instruction-copy:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:4px}
+.instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
+.instruction-command-row{margin:18px 0 22px}
+.instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:22px 0;color:var(--instruction-ink);padding:54px 16px 19px}
+.instruction-code-block pre{font:14px/1.75 'SFMono-Regular',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.instruction-code-block pre code{font:inherit}
+.instruction-code-actions{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
+.instruction-copy{width:30px;height:30px;background:#fff;border-color:var(--instruction-border);padding:4px}
+.instruction-copy:hover{border-color:#565b5f}.instruction-copy:active{background:#e1e2e8}
+.instruction-tooltip-anchor{display:inline-flex;position:relative}.instruction-tooltip{position:absolute;right:-8px;bottom:calc(100% + 9px);background:var(--instruction-ink);color:#fff;font:14px/1.4 Arial,Helvetica,sans-serif;white-space:nowrap;padding:5px 9px;border-radius:4px;pointer-events:none;opacity:0;visibility:hidden;z-index:3}
+.instruction-tooltip-anchor:hover .instruction-tooltip,.instruction-tooltip-anchor:focus-within .instruction-tooltip,.instruction-copy.is-copied+.instruction-tooltip{opacity:1;visibility:visible}
+.instruction-token-keyword{color:#a01bc1}.instruction-token-string{color:#2d8629}.instruction-token-comment{color:#617755}.instruction-token-number{color:#a14439}
+.instruction-inline-code,.lesson-content p>code{font:600 .9em/1.5 'SFMono-Regular',Consolas,monospace;background:var(--instruction-surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.instruction-alert{background:#fce5e5;color:#930000;padding:12px 14px;display:flex;gap:10px;align-items:center;border-radius:6px;font-size:15px;line-height:1.45;margin:16px 0}
+.instruction-feedback{background:transparent;padding:7px 8px;font-size:14px;white-space:nowrap;margin-left:auto}
+.instruction-feedback .instruction-icon{width:23px;height:23px}.instruction-feedback:hover{background:var(--instruction-surface)}.instruction-feedback:hover span{text-decoration:underline;text-underline-offset:3px}.instruction-feedback:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:3px}
+.instruction-shortcut{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}.instruction-shortcut kbd{background:#fff;border:2px solid var(--instruction-border);border-bottom-width:4px;border-radius:8px;padding:5px 12px;min-width:36px;text-align:center;font:inherit;color:var(--instruction-ink)}
+.instruction-keyboard-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px;color:#666}
+.instruction-navigation{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--instruction-blue);padding:4px 0;filter:none!important}
+.instruction-navigation-circle{display:grid;place-items:center;background:var(--instruction-blue);color:#fff;border-radius:50%;width:30px;height:30px;box-shadow:0 2px 3px #0002}.instruction-navigation-circle .instruction-icon{width:21px;height:21px}
+.instruction-navigation.is-previous{color:#686d72}.instruction-navigation.is-previous .instruction-icon{width:16px;height:16px}.instruction-navigation:hover>span:first-of-type{text-decoration:underline;text-underline-offset:3px}.instruction-navigation:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:5px;border-radius:3px}.instruction-navigation:active{opacity:.7}
+#toast.success{background:#54595e;color:#fff;border-color:#54595e;display:flex;align-items:center;gap:9px}#toast.error{color:#930000;background:#fce5e5;border-color:#f0c7c7}
+.lesson-heading{border-bottom:1px solid #cbcdd8;padding-bottom:23px}.lesson-heading h1{margin-bottom:32px}.step-label{color:#30312b;font-size:14px}.lesson-heading h2{margin-top:6px}.lesson-content{padding-top:10px}.lesson-footer #previous[hidden]{display:none}.lesson-footer{justify-content:space-between}.lesson-footer #continue{margin-left:auto}.lesson-top{gap:12px}.lesson-top .instruction-feedback{margin-left:auto}
+#task-message:not(:empty){padding:0 24px}#task-message .instruction-alert{margin-top:12px;margin-bottom:4px}
+@media(max-width:450px){.instruction-editor-action{font-size:12px}.instruction-feedback span{display:none}.instruction-code-block pre{font-size:13px}}

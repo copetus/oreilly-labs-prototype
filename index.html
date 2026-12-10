@@ -5,6 +5,7 @@
   <meta name="description" content="An interactive learning lab prototype with guided TensorFlow lessons, a code editor, and a simulated terminal.">
   <title>Neural Networks | O’Reilly Labs Prototype</title>
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/instructions.css">
 </head>
 <body>
   <header class="global-header">
@@ -17,10 +18,11 @@
   </header>
   <main class="lab-layout">
     <section class="lesson-panel" aria-label="Guided lesson">
-      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning">‹</button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><button class="feedback" data-dialog="feedback">▢ <span>Feedback</span></button></div>
-      <div class="lesson-heading"><div class="eyebrow">HANDS-ON LAB <span>•</span> MACHINE LEARNING</div><h1>Neural Networks: Declare a Neural Network in TensorFlow</h1><div class="progress-track"><span id="progress-fill"></span></div><div class="step-label"><span id="step-number"></span><span id="step-duration"></span></div><h2 id="step-title"></h2></div>
+      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning">‹</button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><span id="feedback-action"></span></div>
+      <div class="lesson-heading"><h1>Neural Networks: Declare a Neural Network in TensorFlow</h1><div class="step-label"><span id="step-number"></span></div><h2 id="step-title"></h2></div>
+      <div id="task-message"></div>
       <div id="lesson-content" class="lesson-content" tabindex="0"></div>
-      <footer class="lesson-footer"><button id="previous">‹ <span>Previous</span></button><div id="step-dots" aria-label="Lesson progress"></div><button id="continue">Continue <span class="round-chevron">›</span></button></footer>
+      <footer class="lesson-footer" id="lesson-navigation"></footer>
     </section>
     <section class="workspace" aria-label="Interactive coding workspace">
       <div class="workspace-top"><span><span class="status-dot"></span> Lab environment ready</span><span>Python 3.11 <span class="divider">|</span> <button id="reset">Reset lab</button></span></div>

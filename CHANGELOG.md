@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- Added reusable instruction renderers for commands, code blocks, editor and clipboard copy, inline code, feedback, keyboard hints, task alerts, and navigation.
+- Matched hover, keyboard focus, pressed, disabled, and copied states from the component reference.
+- Replaced one-off lesson controls with shared components and added an interactive component preview.
+- Simplified the instruction header and footer to match the supplied pane states.
+- Added inline task validation before continuing from the model declaration step.
+- Documented the component API and added content escaping and rendering tests.
+
 ## 0.1.0 — 2026-12-10
 
 - Recreated the split lesson, file explorer, code editor, and terminal interface.
