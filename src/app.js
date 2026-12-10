@@ -1,7 +1,7 @@
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
 import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.14';
 import { initialFiles, snippet, execute } from './lab.js';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.14';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.18';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -71,7 +71,7 @@ $('#editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault()
 $('#terminal-form').onsubmit=e=>{e.preventDefault();run($('#command').value);};
 $('#command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(e.key==='ArrowUp'?-1:1)));e.target.value=history[historyIndex]||'';}};
 $('#maximize-terminal').onclick=()=>{const expanded=$('.workspace').classList.toggle('terminal-expanded');$('#maximize-terminal').innerHTML=icon(expanded?'collapse':'expand');$('#maximize-terminal').setAttribute('aria-label',expanded?'Restore terminal':'Expand terminal');};
-$('#toggle-explorer').onclick=()=>$('.workspace').classList.toggle('hide-explorer');
+$('#toggle-explorer').onclick=()=>{const workspace=$('.workspace');const hidden=getComputedStyle($('.explorer')).display==='none';workspace.classList.toggle('hide-explorer',!hidden);workspace.classList.toggle('explorer-open',hidden);};
 $('#show-help').onclick=()=>run('help');
 $('#show-changes').onclick=()=>{const changed=Object.keys(files).filter(name=>files[name]!==initialFiles[name]);dialog('Local changes',`<p>${changed.length?changed.map(escape).join('<br>'):'No files changed from the starter.'}</p><p>These are browser-local edits. Source changes to the prototype itself are tracked in GitHub.</p>`);};
 $('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<button class="lesson-choice" data-file="${escape(name)}" onclick="this.closest('dialog').close()">${escape(name)}</button>`).join(''));

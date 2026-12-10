@@ -31,6 +31,10 @@ Open [the component preview](components.html) to review command buttons, editor 
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
 
+## Responsive layout
+
+The lab fills the viewport. The Instructions pane stays at or below 400px. Workspace/editor and terminal areas share the remaining height proportionally, with scrolling inside each content area. Narrow portrait screens stack the panes; short screens keep them beside each other. The explorer collapses automatically in narrow workspaces and can be reopened with its existing control.
+
 ## Session status simulation
 
 The badge starts in Connecting and automatically becomes connected after 1.2 seconds. The connected state shows the remaining time; disconnected and expired states do not consume time. Browser offline/online events simulate disconnecting and reconnecting. Expired sessions remain expired.

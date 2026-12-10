@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.18 — 2026-12-10
+
+- Made the app fill the available viewport with proportional workspace and terminal areas.
+- Removed fixed mobile heights and pane minimum-height constraints from the app layout.
+- Preserved the 400px Instructions pane cap, kept content scrolling within panes, and adapted compact and short viewports.
+- Kept the file explorer toggle functional when the explorer automatically collapses in narrow workspaces.
+
 ## 0.2.17 — 2026-12-10
 
 - Added a subtly darker border on hover for expandable instruction images and diagrams.

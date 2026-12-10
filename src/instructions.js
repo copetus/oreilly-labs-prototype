@@ -45,7 +45,7 @@ export function codeBlock(code, {language = 'text', editorFile} = {}) {
   const id = `copy-tooltip-${++tooltipId}`;
   return `<div class="instruction-code-block"><div class="instruction-code-actions">${editorFile ? editorAction(code, editorFile) : ''}<span class="instruction-tooltip-anchor"><button type="button" class="instruction-copy" data-instruction-action="clipboard" data-value="${escapeHTML(code)}" aria-label="Copy code" aria-describedby="${id}">${icon('copy')}</button><span role="tooltip" id="${id}" class="instruction-tooltip">Copy Code</span></span></div><pre tabindex="0" aria-label="${escapeHTML(language)} code"><code>${highlightCode(code, language)}</code></pre></div>`;
 }
-export function feedbackAction() { return `<button type="button" class="instruction-feedback" data-dialog="feedback">${icon('feedback')}<span>Feedback</span></button>`; }
+export function feedbackAction() { return `<button type="button" class="instruction-feedback" data-dialog="feedback" aria-label="Feedback">${icon('feedback')}<span>Feedback</span></button>`; }
 export function taskAlert(message = 'Please complete the task before proceeding') {
   return `<div class="instruction-alert" role="alert">${icon('alert')}<span>${escapeHTML(message)}</span></div>`;
 }
