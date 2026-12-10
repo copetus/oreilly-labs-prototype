@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-10
+
+- Simplified the TensorFlow lesson into three basic steps with 3, 2 and 3 executable commands; no editing is required.
+- Added matching Bash/Python terminal output for every lesson command, including version checks and simple arithmetic.
+- Track successful commands per step, preserve progress on refresh, reject incomplete steps, and invalidate model validation after edits.
+- Preserve the optional Copy to Editor recovery example, image expansion, session behavior and existing layout.
+
 ## 0.2.36 — 2026-12-10
 
 - Reduced clipboard-copy and Copy to Editor glyphs to 18 × 18px while preserving button dimensions.

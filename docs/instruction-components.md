@@ -49,7 +49,7 @@ All string content and attribute values are HTML-escaped. `renderBlocks` accepts
 - Clipboard: icon button, hover/focus tooltip “Copy Code”, temporary “Copied!” confirmation after a successful write.
 - Feedback: speech-bubble icon, subtle hover background, visible focus outline.
 - Navigation: Previous hidden on the first step; Continue in intermediate steps; Finish with a checkmark on the final step.
-- Task gate: incomplete required tasks keep the current step and display the red inline warning. In this sample, step 2 and Finish require successful validation of `explore.py`.
+- Task gate: incomplete required tasks keep the current step and display the red inline warning. In this sample, every step requires its two or three executable commands to succeed. A model edit invalidates the model-run requirement without discarding other completed commands.
 - Keyboard hints are explanatory. They preserve normal browser selection and copy shortcuts.
 
 The component gallery includes the reference's YAML content as a separate example. The primary lab remains the coherent TensorFlow exercise.

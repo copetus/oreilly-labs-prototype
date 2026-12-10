@@ -140,3 +140,5 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 .terminal-tab-label{display:inline-flex;align-items:center;padding:var(--space-4) var(--space-8);border-radius:8px}
 .workspace .terminal-tab:hover:not(:disabled):not(:active){background:transparent;border-radius:0}
 .workspace .terminal-tab:hover:not(:disabled):not(:active) .terminal-tab-label{background:var(--control-hover-bg)}
+
+.terminal-output .error{color:#f0a29c}

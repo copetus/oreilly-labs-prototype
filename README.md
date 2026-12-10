@@ -1,6 +1,6 @@
 # O’Reilly Labs interactive prototype
 
-A browser-based prototype of the supplied O’Reilly learning lab interface. It pairs a three-step TensorFlow lesson with a VS Code-inspired workspace, editable files, and a simulated terminal.
+A browser-based prototype of the supplied O’Reilly learning lab interface. It pairs a simple three-step TensorFlow exercise with a VS Code-inspired workspace, editable files, and a simulated Bash terminal.
 
 ## Run locally
 
@@ -14,11 +14,11 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 
 ## Try the experience
 
-- Navigate the three lesson steps and copy the Keras example into the editor.
+- Complete the three steps by running their executable blocks: three commands to explore files, two to run the ready-made model, and three to check parameter counts. No code editing is required.
 - Click a lesson image or diagram to expand it over the interface. Escape or clicking the overlay closes it; Enter/Space opens a focused image.
 - Edit files, create a Python/Markdown/text file, or change editor font size.
 - Run `python explore.py` in the terminal to validate the example architecture.
-- Try terminal commands `help`, `ls`, `pwd`, `cat README.md`, and `clear`.
+- Try terminal commands `help`, `python --version`, `ls`, `pwd`, `cat README.md`, and `clear`. The lesson also includes supported `python -c` examples.
 - Change a layer size or activation and run again to see validation feedback.
 - Search lesson content or inspect local changes.
 - Drag the instructions/workspace boundary between 330–400px on desktop; focus it and use Left/Right or Home/End for keyboard resizing.
@@ -31,7 +31,9 @@ Code edits, lesson progress, and the timer persist in browser localStorage. Feed
 
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
 
-Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
+Each step requires successful execution of its own two or three commands before Continue or Finish. Repeating one command cannot complete the others. Commands may be clicked or entered in the terminal; `python3` is accepted as an alias. Failed runs do not satisfy tasks. Editing or restoring `explore.py` requires running that model again. The optional Copy to Editor example restores the ready-made model if it was changed. Incomplete tasks retain the existing inline warning; no progress badges were added.
+
+Command progress persists per step. The new lesson resets legacy exercise completion once while preserving edited files and session time. It migrates into a new storage version so an older open tab cannot overwrite the new command progress. Simulated Python/TensorFlow versions and arithmetic outputs are explicit fixtures, not a general interpreter; every executable block in `src/lesson.js` has corresponding output in `src/lab.js`.
 
 ## Responsive layout
 
