@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.20 — 2026-12-10
+
+- Removed underline effects from Feedback and navigation hover states and updated the shared component documentation.
+- Recorded the no-underline control-hover rule for future changes.
+
 ## 0.2.19 — 2026-12-10
 
 - Removed the resting right border on the Instructions back button and the left border on the active explorer icon control. Pane dividers, hover backgrounds, and keyboard focus outlines remain intact.

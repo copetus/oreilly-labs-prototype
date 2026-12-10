@@ -15,3 +15,7 @@ Use 16px as the default vertical separation between elements, with 8px between c
 # Layout
 
 Keep the lab within the viewport in both dimensions. Preserve the 400px maximum Instructions pane width, proportional workspace/terminal sizing, and internal pane scrolling. Do not reintroduce fixed mobile pane heights or viewport-exceeding minimum heights.
+
+# Controls
+
+Do not apply text underlines to control hover states. Use the established light gray hover background and 8px rounded corners. Preserve keyboard focus outlines.

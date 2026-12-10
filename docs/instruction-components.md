@@ -45,7 +45,7 @@ All string content and attribute values are HTML-escaped. `renderBlocks` accepts
 - Command: pale surface, hover border, outer keyboard focus ring, dark pressed state, muted native disabled state.
 - Copy to Editor: outlined default, darker hover border, outer focus ring, dark pressed state, success toast with checkmark.
 - Clipboard: icon button, hover/focus tooltip “Copy Code”, temporary “Copied!” confirmation after a successful write.
-- Feedback: speech-bubble icon, subtle hover background and underline, visible focus outline.
+- Feedback: speech-bubble icon, subtle hover background, visible focus outline.
 - Navigation: Previous hidden on the first step; Continue in intermediate steps; Finish with a checkmark on the final step.
 - Task gate: incomplete required tasks keep the current step and display the red inline warning. In this sample, step 2 and Finish require successful validation of `explore.py`.
 - Keyboard hints are explanatory. They preserve normal browser selection and copy shortcuts.
