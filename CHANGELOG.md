@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.31 — 2026-12-10
+
+- Reduced executable-command arrow icons to the explicitly requested 18 × 18px size.
+
 ## 0.2.30 — 2026-12-10
 
 - Set Instructions toolbar bottom padding to 16px, matching its top padding.
