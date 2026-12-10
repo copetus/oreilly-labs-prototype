@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.13 — 2026-12-10
+
+- Added a shared light gray hover background and 8px rounded corners for navigation, feedback, copy actions, toolbar controls, and the timer.
+- Kept disabled controls inactive and retained pressed and keyboard-focus treatments.
+
+## 0.2.12 — 2026-12-10
+
+- Applied the four annotated Instructions pane changes: content-fit utility row with 4px vertical padding, 8px below the lab title, a 24px lab title, and a 16px step heading.
+
 ## 0.2.11 — 2026-12-10
 
 - Applied 16px vertical spacing between instruction header elements and lesson content blocks.
