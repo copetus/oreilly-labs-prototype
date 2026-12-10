@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-10
+
+- Imported Inter from Google Fonts and applied it throughout the lab and component preview, including controls, code, editor, terminal, tooltips, and diagrams.
+
 ## 0.2.0 — 2026-12-10
 
 - Added reusable instruction renderers for commands, code blocks, editor and clipboard copy, inline code, feedback, keyboard hints, task alerts, and navigation.

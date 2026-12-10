@@ -3,7 +3,7 @@
 .instruction-icon{display:inline-block;width:1.35em;height:1.35em;flex-shrink:0;vertical-align:middle}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .instruction-command,.instruction-editor-action,.instruction-copy,.instruction-feedback{display:inline-flex;align-items:center;justify-content:center;gap:9px;position:relative;border:1px solid transparent;border-radius:4px;color:var(--instruction-ink);transition:background-color .12s,border-color .12s;max-width:100%;filter:none!important}
-.instruction-command{background:var(--instruction-surface);padding:7px 10px;font:600 14px/1.5 'SFMono-Regular',Consolas,monospace;text-align:left;align-items:flex-start}
+.instruction-command{background:var(--instruction-surface);padding:7px 10px;font:600 14px/1.5 var(--font-ui);text-align:left;align-items:flex-start}
 .instruction-command code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.instruction-command .instruction-icon{width:18px;height:20px;margin-top:1px}
 .instruction-command:hover:not(:disabled){border-color:var(--instruction-border)}
 .instruction-command:disabled{color:var(--instruction-muted);cursor:not-allowed}
@@ -13,14 +13,14 @@
 .instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
 .instruction-command-row{margin:18px 0 22px}
 .instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:22px 0;color:var(--instruction-ink);padding:54px 16px 19px}
-.instruction-code-block pre{font:14px/1.75 'SFMono-Regular',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.instruction-code-block pre code{font:inherit}
+.instruction-code-block pre{font:14px/1.75 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.instruction-code-block pre code{font:inherit}
 .instruction-code-actions{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
 .instruction-copy{width:30px;height:30px;background:#fff;border-color:var(--instruction-border);padding:4px}
 .instruction-copy:hover{border-color:#565b5f}.instruction-copy:active{background:#e1e2e8}
-.instruction-tooltip-anchor{display:inline-flex;position:relative}.instruction-tooltip{position:absolute;right:-8px;bottom:calc(100% + 9px);background:var(--instruction-ink);color:#fff;font:14px/1.4 Arial,Helvetica,sans-serif;white-space:nowrap;padding:5px 9px;border-radius:4px;pointer-events:none;opacity:0;visibility:hidden;z-index:3}
+.instruction-tooltip-anchor{display:inline-flex;position:relative}.instruction-tooltip{position:absolute;right:-8px;bottom:calc(100% + 9px);background:var(--instruction-ink);color:#fff;font:14px/1.4 var(--font-ui);white-space:nowrap;padding:5px 9px;border-radius:4px;pointer-events:none;opacity:0;visibility:hidden;z-index:3}
 .instruction-tooltip-anchor:hover .instruction-tooltip,.instruction-tooltip-anchor:focus-within .instruction-tooltip,.instruction-copy.is-copied+.instruction-tooltip{opacity:1;visibility:visible}
 .instruction-token-keyword{color:#a01bc1}.instruction-token-string{color:#2d8629}.instruction-token-comment{color:#617755}.instruction-token-number{color:#a14439}
-.instruction-inline-code,.lesson-content p>code{font:600 .9em/1.5 'SFMono-Regular',Consolas,monospace;background:var(--instruction-surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.instruction-inline-code,.lesson-content p>code{font:600 .9em/1.5 var(--font-ui);background:var(--instruction-surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
 .instruction-alert{background:#fce5e5;color:#930000;padding:12px 14px;display:flex;gap:10px;align-items:center;border-radius:6px;font-size:15px;line-height:1.45;margin:16px 0}
 .instruction-feedback{background:transparent;padding:7px 8px;font-size:14px;white-space:nowrap;margin-left:auto}
 .instruction-feedback .instruction-icon{width:23px;height:23px}.instruction-feedback:hover{background:var(--instruction-surface)}.instruction-feedback:hover span{text-decoration:underline;text-underline-offset:3px}.instruction-feedback:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:3px}
