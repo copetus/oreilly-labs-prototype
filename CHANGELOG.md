@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.36 — 2026-12-10
+
+- Reduced clipboard-copy and Copy to Editor glyphs to 18 × 18px while preserving button dimensions.
+
 ## 0.2.35 — 2026-12-10
 
 - Moved executable-command enter arrows up 2px by reducing their optical offset from 4px to the 2px spacing token.

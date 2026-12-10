@@ -10,3 +10,6 @@
 
 /* Explicit size exception for executable-command arrows. */
 .instruction-command .instruction-icon{--icon-size:18px;width:var(--icon-size);height:var(--icon-size);transform:translateY(var(--space-2))}
+
+/* Keep copy-action hit areas unchanged while reducing their glyphs. */
+.instruction-copy .instruction-icon,.instruction-editor-action .instruction-icon{--icon-size:18px;width:var(--icon-size);height:var(--icon-size)}
