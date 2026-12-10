@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.15 — 2026-12-10
+
+- Matched the square Copy Code button height to the adjacent Copy to Editor control, preserving icon proportions at desktop and mobile sizes.
+- Reduced instruction code blocks to 12px and instruction paragraphs to 14px.
+
 ## 0.2.14 — 2026-12-10
 
 - Added the four reference status indicators: Connecting, connected countdown, Disconnected, and Session Expired.

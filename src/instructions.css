@@ -13,7 +13,7 @@
 .instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
 .instruction-command-row{margin:var(--space-16) var(--space-0) var(--space-24)}
 .instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:var(--space-24) var(--space-0);color:var(--instruction-ink);padding:var(--space-32) var(--space-16) var(--space-16)}
-.instruction-code-block pre{font:var(--type-14)/1.75 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--space-0)}.instruction-code-block pre code{font:inherit}
+.instruction-code-block pre{font:var(--type-12)/1.75 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--space-0)}.instruction-code-block pre code{font:inherit}
 .instruction-code-actions{position:absolute;right:var(--space-16);top:var(--space-16);display:flex;align-items:center;gap:var(--space-8)}
 .instruction-copy{width:30px;height:30px;background:#fff;border-color:var(--instruction-border);padding:var(--space-4)}
 .instruction-copy:hover{border-color:#565b5f}.instruction-copy:active{background:#e1e2e8}
@@ -81,3 +81,11 @@
 .activity-bar button:hover:not(:disabled):not(:active){color:var(--instruction-ink)}
 .instruction-navigation{padding:var(--space-4) var(--space-8)}
 .instruction-navigation:focus-visible{border-radius:8px}
+
+/* Copy actions share a height while the icon-only action stays square. */
+.instruction-code-actions{--code-action-font-size:var(--type-14);--code-action-size:calc(var(--code-action-font-size) * 1.4 + var(--space-6) * 2 + 2px)}
+.instruction-code-actions>.instruction-editor-action{font-size:var(--code-action-font-size);height:var(--code-action-size)}
+.instruction-code-actions .instruction-copy{width:var(--code-action-size);height:var(--code-action-size);padding:var(--space-0)}
+.instruction-code-actions .instruction-copy .instruction-icon{width:calc(var(--code-action-size) * .72);height:calc(var(--code-action-size) * .72)}
+.lesson-content p{font-size:var(--type-14)}
+@media(max-width:450px){.instruction-code-actions{--code-action-font-size:var(--type-12)}}
