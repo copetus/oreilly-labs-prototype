@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive learning lab prototype with guided TensorFlow lessons, a code editor, and a simulated terminal.">
+  <title>Neural Networks | O’Reilly Labs Prototype</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="global-header">
+    <a class="brand" href="./" aria-label="O’Reilly Labs home">O’REILLY</a>
+    <button class="nav-link" data-dialog="topics">Topics</button>
+    <button class="nav-link" data-dialog="learning">Start Learning</button>
+    <form id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search lessons" placeholder="Search courses, events, titles, and more"><kbd>/</kbd></form>
+    <span class="prototype-tag">INTERACTIVE PROTOTYPE</span>
+    <button class="profile" data-dialog="profile" aria-label="Your profile">S</button>
+  </header>
+  <main class="lab-layout">
+    <section class="lesson-panel" aria-label="Guided lesson">
+      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning">‹</button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><button class="feedback" data-dialog="feedback">▢ <span>Feedback</span></button></div>
+      <div class="lesson-heading"><div class="eyebrow">HANDS-ON LAB <span>•</span> MACHINE LEARNING</div><h1>Neural Networks: Declare a Neural Network in TensorFlow</h1><div class="progress-track"><span id="progress-fill"></span></div><div class="step-label"><span id="step-number"></span><span id="step-duration"></span></div><h2 id="step-title"></h2></div>
+      <div id="lesson-content" class="lesson-content" tabindex="0"></div>
+      <footer class="lesson-footer"><button id="previous">‹ <span>Previous</span></button><div id="step-dots" aria-label="Lesson progress"></div><button id="continue">Continue <span class="round-chevron">›</span></button></footer>
+    </section>
+    <section class="workspace" aria-label="Interactive coding workspace">
+      <div class="workspace-top"><span><span class="status-dot"></span> Lab environment ready</span><span>Python 3.11 <span class="divider">|</span> <button id="reset">Reset lab</button></span></div>
+      <div class="ide">
+        <nav class="activity-bar" aria-label="Workspace tools"><button id="toggle-explorer" class="active" aria-label="Toggle file explorer">▱</button><button id="find-file" aria-label="Search files">⌕</button><button id="show-changes" aria-label="Show source changes">⑂</button><button id="show-help" aria-label="Terminal help">▷</button><div class="activity-spacer"></div><button data-dialog="settings" aria-label="Settings">⚙</button></nav>
+        <aside class="explorer"><div class="explorer-title">EXPLORER <button id="new-file" aria-label="Create file">＋</button></div><div class="folder-label">⌄ &nbsp; TENSORFLOW-LAB</div><div id="file-list"></div><div class="explorer-note">Your changes are saved<br>in this browser.</div><div class="outline"><span>⌄ &nbsp; OUTLINE</span><p>◇ &nbsp; model</p><p>◇ &nbsp; predictions</p></div></aside>
+        <div class="editor-area"><div id="editor-tabs" class="editor-tabs"></div><div class="breadcrumbs">tensorflow-lab <span>›</span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div><div class="editor-actions"><span id="save-state">All changes saved</span><button id="run-code">▷ &nbsp; Run Python File</button></div></div>
+      </div>
+      <div class="status-bar"><span>⑂ main &nbsp; ✓ &nbsp; 0 errors, 0 warnings</span><span id="cursor-position">Ln 1, Col 1</span><span>UTF-8 &nbsp; Python &nbsp; ◉</span></div>
+      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div><button class="terminal-tab active" id="terminal-tab">TERMINAL</button><button class="terminal-tab" id="output-tab">OUTPUT <span id="output-badge"></span></button></div><div><span class="simulation-label">SIMULATED RUNTIME</span><button id="clear-terminal" class="icon-button" aria-label="Clear terminal">⌫</button><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal">⛶</button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command"><span>learner</span><span class="terminal-path"> ~/tensorflow-lab</span> $</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form><div class="terminal-hint">Try <button data-command="help">help</button>, <button data-command="ls">ls</button>, or <button data-command="python explore.py">python explore.py</button></div></section>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog">×</button></form><div id="dialog-content"></div></dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
