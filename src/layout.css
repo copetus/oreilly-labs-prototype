@@ -80,3 +80,6 @@
 @supports selector(::-webkit-scrollbar){
   .lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-color:auto}
 }
+
+/* Control label/icon insets align with the terminal content at 16px. */
+.lab-app .terminal-header{padding-left:var(--space-8);padding-right:var(--space-8)}

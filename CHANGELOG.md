@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.34 — 2026-12-10
+
+- Aligned terminal tab-bar text and control icons with the 16px content insets below.
+- Scoped terminal tab hover backgrounds to a padded label container while retaining the active tab underline and full-width tab-bar border.
+
 ## 0.2.33 — 2026-12-10
 
 - Made the terminal tab bar span the full terminal width and applied 16px horizontal padding to output and command input only.
