@@ -3,3 +3,5 @@
 #terminal-form[hidden]{display:none}
 
 code,kbd,pre,samp{font-family:var(--font-ui)}
+
+.brand{display:flex;align-items:center;flex-shrink:0}.brand img{display:block;width:174px;height:auto}@media(max-width:800px){.brand img{width:145px}}@media(max-width:450px){.brand img{width:128px}}

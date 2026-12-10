@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 — 2026-12-10
+
+- Replaced the text recreation of the header logo with the original O’Reilly 2019 SVG from Wikimedia Commons, served locally at its original aspect ratio.
+
 ## 0.2.4 — 2026-12-10
 
 - Applied Google Fonts Roboto Mono to executable command text and instruction code block contents. Other UI text remains Inter.

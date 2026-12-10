@@ -30,6 +30,10 @@ Open [the component preview](components.html) to review command buttons, editor 
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
 
+## Logo
+
+The header uses the original [O’Reilly 2019 SVG from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:O%27Reilly_Logo_%282019%29.svg), attributed there to O’Reilly Media. The unchanged source is stored locally at `src/assets/oreilly-logo.svg`.
+
 ## Icons
 
 The UI uses only 22 regular-weight SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies consistent sizing, current-color styling, and decorative accessibility attributes. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
