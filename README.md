@@ -30,6 +30,10 @@ Open [the component preview](components.html) to review command buttons, editor 
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
 
+## Spacing
+
+Layout spacing uses shared 0, 2, 4, 6, 8, 16, 24, and 32px tokens in `src/spacing.css`. Margins, padding, gaps, and layout offsets use these tokens across both pages and responsive layouts. Intrinsic dimensions, borders, radii, and typography remain separate.
+
 ## Typography
 
 All text sizes use the shared 12, 14, 16, 24, 32, and 48px tokens in `src/typography.css`, including responsive rules and the editor size setting. Inter remains the base UI font, Outfit applies to the Instructions pane header and navigation, and Roboto Mono applies to instruction commands and code blocks.

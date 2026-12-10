@@ -5,3 +5,7 @@ Implement only the interface elements shown in the user's supplied screenshots o
 # Typography
 
 Use only the shared 12, 14, 16, 24, 32, and 48px type tokens from `src/typography.css` for text sizes, including responsive rules and interactive settings. The explicit six-size list is authoritative; 14px is an intentional exception to divisibility by four. Preserve the existing Inter, Outfit, and Roboto Mono font scopes.
+
+# Spacing
+
+Use the shared 0, 2, 4, 6, 8, 16, 24, and 32px spacing tokens from `src/spacing.css` for margins, padding, gaps, and layout offsets, including responsive rules. Keep intrinsic dimensions, borders, radii, and typography separate from spacing.

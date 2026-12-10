@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.9 — 2026-12-10
+
+- Applied shared 0, 2, 4, 6, 8, 16, 24, and 32px spacing tokens to margins, padding, gaps, and layout offsets across the lab and component preview.
+- Made code-block actions participate in layout to preserve separation from code with the shared spacing scale.
+- Aligned selected editor tabs without padding compensation outside the spacing scale.
+
 ## 0.2.8 — 2026-12-10
 
 - Matched the instruction references with medium-weight lab and step headings, regular step labels and feedback, and medium navigation and copy-to-editor labels.
