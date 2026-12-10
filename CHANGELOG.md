@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.30 — 2026-12-10
+
+- Set Instructions toolbar bottom padding to 16px, matching its top padding.
+
 ## 0.2.29 — 2026-12-10
 
 - Increased Instructions toolbar top padding to the 16px spacing token.
