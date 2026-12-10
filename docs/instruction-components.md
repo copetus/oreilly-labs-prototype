@@ -27,8 +27,10 @@ The caller supplies terminal execution and editor replacement. Commands run only
 
 | Export | Purpose |
 | --- | --- |
-| `renderBlocks(blocks)` | Compose paragraphs, commands, code, keyboard hints, and alerts |
+| `renderBlocks(blocks)` | Compose paragraphs, commands, code, quotes, keyboard hints, and alerts |
 | `commandAction(command, {disabled})` | Terminal command button with return icon |
+| `setCommandAvailability(root, ready)` | Enable execution when the local resource is ready; hide the return arrow otherwise |
+| `blockQuote(text)` | Escaped excerpt with the reference left border and inset |
 | `editorAction(code, file)` | Copy to Editor action |
 | `codeBlock(code, {language, editorFile})` | Highlighted Python/YAML or plain code, clipboard tooltip, optional editor action |
 | `inlineCode(text)` | Technical identifiers within prose |
@@ -42,7 +44,7 @@ All string content and attribute values are HTML-escaped. `renderBlocks` accepts
 
 ## Interaction contract
 
-- Command: pale surface, hover border, outer keyboard focus ring, dark pressed state, muted native disabled state.
+- Command: pale surface, hover border, outer keyboard focus ring, dark pressed state, native disabled state with hidden arrow and reduced-motion-aware pending pulse.
 - Copy to Editor: outlined default, darker hover border, outer focus ring, dark pressed state, success toast with checkmark.
 - Clipboard: icon button, hover/focus tooltip “Copy Code”, temporary “Copied!” confirmation after a successful write.
 - Feedback: speech-bubble icon, subtle hover background, visible focus outline.
@@ -51,3 +53,5 @@ All string content and attribute values are HTML-escaped. `renderBlocks` accepts
 - Keyboard hints are explanatory. They preserve normal browser selection and copy shortcuts.
 
 The component gallery includes the reference's YAML content as a separate example. The primary lab remains the coherent TensorFlow exercise.
+
+Quotes can be composed with `{type: 'quote', text: 'Excerpt'}`. They add only a 4px #CACBD6 left border and 24px text inset. The component preview contains the reference excerpt; no quote is inserted into the TensorFlow lesson.

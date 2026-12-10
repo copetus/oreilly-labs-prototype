@@ -105,3 +105,21 @@
 /* Shared control padding: 4px vertically and 8px horizontally. */
 .nav-link,.profile,.icon-button,.dialog-close,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,.activity-bar button,.explorer-title button,.terminal-tab,#file-list button,.editor-tabs button,.editor-tabs button.selected,.instruction-code-actions .instruction-copy,dialog .primary,dialog .lesson-choice,.component-page>header>a{padding:var(--space-4) var(--space-8)}
 .profile{height:auto;min-height:40px}
+
+/* Annotated LAB references, within the current typography/control constraints. */
+:root{--instruction-ink:#302f2a;--instruction-surface:#f3f2f5;--instruction-border:#cacbd6}
+.instruction-command{font:500 var(--type-14)/24px var(--font-code);color:#54595e}
+.instruction-command .instruction-icon{margin-top:var(--space-0)}
+.instruction-command:disabled{color:#54595e;animation:command-pending 1.2s ease-in-out infinite alternate}
+.instruction-command:disabled .instruction-icon{display:none}
+.instruction-command:active:not(:disabled),.instruction-editor-action:active{background:#302f2a;color:#fff}
+.instruction-editor-action:hover,.instruction-copy:hover{border-color:#54595e}
+.instruction-code-block pre{font-weight:500;line-height:24px}
+.instruction-quote{border:0;border-left:4px solid #cacbd6;padding:var(--space-0) var(--space-0) var(--space-0) var(--space-24);margin:var(--space-16) var(--space-0);background:transparent;font:inherit}
+:where(.lab-app,.component-page) :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-8)}
+/* Leave room around the editor so its 8px focus gap is not clipped. */
+.lab-app .editor-surface{padding-top:var(--space-16);padding-right:var(--space-16);padding-bottom:var(--space-16)}
+.lab-app .code-stack{overflow:visible}
+.lab-app .workspace :is(button,input,textarea,[tabindex]):focus-visible{outline-color:#cacbd6}
+@keyframes command-pending{from{opacity:1}to{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.instruction-command:disabled{animation:none;opacity:.8}}

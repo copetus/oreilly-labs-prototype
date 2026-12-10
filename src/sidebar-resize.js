@@ -1,0 +1,43 @@
+// Keep the current repository's 400px cap; compact layouts retain their own rules.
+export const clampSidebarWidth = width => Math.min(400, Math.max(330, width));
+
+export function bindSidebarResize(layout, separator) {
+  const compact = matchMedia('(max-width:800px)');
+  let pointer;
+  function update(width) {
+    const value = clampSidebarWidth(width);
+    layout.style.setProperty('--instructions-width', `${value}px`);
+    layout.style.setProperty('--instructions-current-width', `${value}px`);
+    separator.setAttribute('aria-valuenow', String(Math.round(value)));
+  }
+  function sync() {
+    separator.hidden = compact.matches;
+    const width = layout.querySelector('.lesson-panel').getBoundingClientRect().width;
+    layout.style.setProperty('--instructions-current-width', `${width}px`);
+    separator.setAttribute('aria-valuenow', String(Math.round(width)));
+  }
+  separator.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || compact.matches) return;
+    event.preventDefault();
+    pointer = event.pointerId;
+    separator.setPointerCapture(pointer);
+    layout.classList.add('is-resizing');
+  });
+  separator.addEventListener('pointermove', event => {
+    if (event.pointerId === pointer) update(event.clientX - layout.getBoundingClientRect().left);
+  });
+  function end() { pointer = undefined; layout.classList.remove('is-resizing'); }
+  separator.addEventListener('pointerup', end);
+  separator.addEventListener('pointercancel', end);
+  separator.addEventListener('lostpointercapture', end);
+  separator.addEventListener('keydown', event => {
+    const current = layout.querySelector('.lesson-panel').getBoundingClientRect().width;
+    const next = {ArrowLeft: current - 8, ArrowRight: current + 8, Home: 330, End: 400}[event.key];
+    if (next === undefined || compact.matches) return;
+    event.preventDefault();
+    update(next);
+  });
+  compact.addEventListener('change', sync);
+  new ResizeObserver(sync).observe(layout);
+  sync();
+}

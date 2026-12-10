@@ -1,4 +1,4 @@
-import { icon } from './instructions.js?v=0.2.23';
+import { icon } from './instructions.js?v=0.2.24';
 
 export const sessionStates = ['connecting', 'connected', 'disconnected', 'expired'];
 
@@ -29,7 +29,7 @@ export function formatTime(seconds) {
 
 export function sessionStatus(session) {
   const labels = {connecting: 'Connecting...', connected: formatTime(session.remaining), disconnected: 'Disconnected', expired: 'Session Expired'};
-  const symbol = session.state === 'disconnected'
+  const symbol = ['disconnected', 'expired'].includes(session.state)
     ? icon('status-warning')
     : `<span class="session-symbol ${session.state === 'connecting' ? 'session-spinner' : session.state === 'expired' ? 'session-ring' : 'session-dot'}" aria-hidden="true"></span>`;
   return `<span class="session-status" data-state="${session.state}" role="${session.state === 'connected' ? 'timer' : 'status'}" aria-live="${session.state === 'connected' ? 'off' : 'polite'}"${session.state === 'connected' ? ' aria-label="Connected"' : ''}>${symbol}<span>${labels[session.state]}</span></span>`;

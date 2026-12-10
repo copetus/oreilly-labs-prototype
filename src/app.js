@@ -1,7 +1,8 @@
+import {bindSidebarResize} from './sidebar-resize.js?v=0.2.24';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
-import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.23';
+import {createSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.2.24';
 import { initialFiles, snippet, execute } from './lab.js';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.23';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.24';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -31,11 +32,11 @@ const steps = [
   {title:'Inspect and validate your model', html:`<p>Your model is ready to inspect. Run the Python file with this command:</p>${renderBlocks([{type:'command',command:'python explore.py'}])}<p>The hidden layer has <strong>12 parameters</strong>: 3 × 3 weights plus 3 biases. The output layer adds <strong>4 parameters</strong>: 3 weights plus 1 bias.</p>`}
 ];
 function renderNavigation() { $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:step===2?'Finish':'Continue',finish:step===2}); $('#previous').hidden=step===0; }
-function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').textContent=s.title; $('#lesson-content').innerHTML=s.html; renderNavigation(); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
+function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').textContent=s.title; $('#lesson-content').innerHTML=s.html; renderNavigation(); setCommandAvailability($('#lesson-content'), session.state === 'connected'); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
 $('#feedback-action').outerHTML=feedbackAction();
 bindImageViewer($('#lesson-content'));
 bindInstructionActions(document, {
-  runCommand: command => run(command),
+  runCommand: command => { if(session.state === 'connected') run(command); },
   copyToEditor: (code,file) => { active=file; files[file]=code; completed=false; renderFiles(); renderNavigation(); clearTaskAlert(); persist(); },
   notify: toast
 });
@@ -67,7 +68,8 @@ $('#lesson-navigation').addEventListener('click', event => {
 document.addEventListener('click',e=>{if(e.target.id==='review-lab'){$('#dialog').close();step=0;renderLesson();persist();}});
 $('#editor').addEventListener('input',()=>{files[active]=$('#editor').value;if(active==='explore.py')completed=false;clearTaskAlert();renderCode();persist(); const tab=[...$('#editor-tabs').children].find(el=>el.dataset.file===active);if(tab&&!tab.textContent.endsWith('•'))tab.append(' •');});
 $('#editor').addEventListener('scroll',syncScroll);
-$('#editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
+let editorTabNavigation = false;
+$('#editor').addEventListener('keydown',e=>{if(e.key==='Escape')editorTabNavigation=true; if(e.key==='Tab' && !e.shiftKey && !editorTabNavigation){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if(e.key==='Tab')editorTabNavigation=false;if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
 $('#terminal-form').onsubmit=e=>{e.preventDefault();run($('#command').value);};
 $('#command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(e.key==='ArrowUp'?-1:1)));e.target.value=history[historyIndex]||'';}};
 $('#maximize-terminal').onclick=()=>{const expanded=$('.workspace').classList.toggle('terminal-expanded');$('#maximize-terminal').innerHTML=icon(expanded?'collapse':'expand');$('#maximize-terminal').setAttribute('aria-label',expanded?'Restore terminal':'Expand terminal');};
@@ -78,7 +80,7 @@ $('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
 document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=name;renderFiles();persist();$('#dialog').close();}});
 document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);}});
-function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); }
+function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); setCommandAvailability($('#lesson-content'), session.state === 'connected'); }
 function changeSession(event, elapsed = 1) {
   session = transitionSession(session, event, elapsed);
   renderSession();
@@ -101,6 +103,7 @@ setInterval(() => {
 }, 1000);
 $('#search-form').onsubmit=e=>{e.preventDefault();const q=$('#search').value.trim().toLowerCase();const found=steps.map((s,i)=>({...s,i})).filter(s=>(s.title+' '+s.html).toLowerCase().includes(q));dialog('Search this lab',found.length?found.map(s=>`<button class="lesson-choice" data-step="${s.i}">Step ${s.i+1}: ${s.title}</button>`).join(''):'<p>No matching lessons. Try “layers” or “model”.</p>');};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#search').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
+bindSidebarResize($('.lab-layout'), $('#resize-instructions'));
 renderLesson();renderFiles();renderSession();
 if (!forcedStatus) connectSession();
 appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');

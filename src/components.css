@@ -3,3 +3,6 @@
 .component-page main{row-gap:var(--space-16)}.component-card h2{margin-bottom:var(--space-16)}.component-card textarea,.component-card details,.state-examples{margin-top:var(--space-16)}
 
 .state-examples [data-preview-state=hover]{background:var(--control-hover-bg);border-radius:8px}
+.state-examples [data-preview-state=focus]{outline-offset:var(--space-8)}
+.state-examples [data-preview-state=hover]{border-color:#54595e}
+.state-examples [data-preview-state=pressed]{background:#302f2a}

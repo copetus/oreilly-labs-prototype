@@ -21,6 +21,8 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 - Try terminal commands `help`, `ls`, `pwd`, `cat README.md`, and `clear`.
 - Change a layer size or activation and run again to see validation feedback.
 - Search lesson content or inspect local changes.
+- Drag the instructions/workspace boundary between 330–400px on desktop; focus it and use Left/Right or Home/End for keyboard resizing.
+- Use Escape then Tab to leave the code editor, or Shift+Tab to move backward; normal Tab still indents code.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
 
 Code edits, lesson progress, and the timer persist in browser localStorage. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The simulated session countdown advances while connected and switches the indicator to Session Expired at zero.
@@ -72,3 +74,7 @@ GitHub Pages deploys the static site from the root of `main` after each push. Ru
 An optional Actions workflow is included at `docs/pages-workflow.example.yml`. To enable automated checks and artifact deployment later, move it into `.github/workflows/pages.yml` using credentials with workflow permission and switch Pages to GitHub Actions.
 
 The reference branding is reproduced for prototype evaluation. This project is an independent demonstration and is not an official O’Reilly service.
+
+## Annotated requirements audit
+
+See [the LAB audit and verification report](docs/lab-requirements-audit.md) for the baseline classifications, scoped changes, repository-precedence exceptions and deferred items against [the requirements brief](docs/figma-implementation-brief.md). Command affordances follow simulated session readiness; no external execution resource is required.

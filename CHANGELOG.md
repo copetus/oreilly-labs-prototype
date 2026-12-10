@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.24 — 2026-12-10
+
+- Audited LAB-01 through LAB-12 against code, interactive states and the Figma references; recorded exceptions and exclusions outside the lab.
+- Added keyboard/pointer sidebar resizing within the current 330–400px limits and persistent overflow-only instruction scrollbars.
+- Bound executable commands to simulated resource readiness and aligned code/control states with the references.
+- Corrected expired-session warning presentation; added sidebar-first focus order, 8px focus gaps and a keyboard escape from editor indentation.
+- Added a reusable unornamented quote component in the developer preview; preserved copying, image expansion, terminal and validation workflows.
+
 ## 0.2.23 — 2026-12-10
 
 - Replaced the selected Phosphor icons with their bold variants at the same pinned upstream revision.

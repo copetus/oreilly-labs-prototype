@@ -1,7 +1,6 @@
 .session-status{display:inline-flex;align-items:center;gap:var(--space-8);padding:var(--space-4) var(--space-8);border:1px solid transparent;border-radius:999px;white-space:nowrap;font:400 var(--type-14)/1.5 var(--font-instructions);color:#30312b;background:#f3f3f6}
 .session-status[data-state="connected"]{background:#f0faed;border-color:#ccebc3;color:#2d8121;font-family:var(--font-code);font-weight:600}
-.session-status[data-state="disconnected"]{background:#fff8f8;border-color:#ecabad;color:#b00000}
-.session-status[data-state="expired"]{background:#fff;border-color:#cccdd8}
+.session-status[data-state="disconnected"],.session-status[data-state="expired"]{background:#fff8f8;border-color:#ecabad;color:#b00000}
 .session-symbol,.session-status .phosphor-icon{width:16px;height:16px;flex:none}
 .session-dot{background:#2d8121;border-radius:50%}
 .session-ring,.session-spinner{border:3px solid #cccdd8;border-radius:50%}

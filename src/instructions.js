@@ -35,7 +35,19 @@ export function keyboardHint(keys, label = 'Keyboard shortcut') {
   return `<span class="instruction-shortcut" role="group" aria-label="${escapeHTML(label)}">${keys.map(key => `<kbd>${escapeHTML(key)}</kbd>`).join('<span class="sr-only"> + </span>')}</span>`;
 }
 export function commandAction(command, {disabled = false} = {}) {
-  return `<button type="button" class="instruction-command" data-instruction-action="command" data-value="${escapeHTML(command)}" aria-label="Run command: ${escapeHTML(command)}"${disabled ? ' disabled' : ''}><code>${escapeHTML(command)}</code>${icon('return')}</button>`;
+  return `<button type="button" class="instruction-command" data-instruction-action="command" data-value="${escapeHTML(command)}" aria-label="Run command: ${escapeHTML(command)}"${disabled ? ' disabled' : ''}><code>${escapeHTML(command)}</code>${disabled ? '' : icon('return')}</button>`;
+}
+/** Reflect resource readiness without replacing buttons or losing keyboard focus. */
+export function setCommandAvailability(root, ready) {
+  root.querySelectorAll('[data-instruction-action="command"]').forEach(button => {
+    button.disabled = !ready;
+    const arrow = button.querySelector('svg');
+    if (!ready) arrow?.remove();
+    else if (!arrow) button.insertAdjacentHTML('beforeend', icon('return'));
+  });
+}
+export function blockQuote(text) {
+  return `<blockquote class="instruction-quote">${escapeHTML(text)}</blockquote>`;
 }
 export function editorAction(code, file = 'explore.py') {
   return `<button type="button" class="instruction-editor-action" data-instruction-action="editor" data-value="${escapeHTML(code)}" data-file="${escapeHTML(file)}">${icon('terminal')}<span>Copy to Editor</span></button>`;
@@ -54,6 +66,7 @@ export function navigationAction({label = 'Continue', finish = false, previous =
 }
 export function renderBlocks(blocks) {
   return blocks.map(block => {
+    if (block.type === 'quote') return blockQuote(block.text);
     if (block.type === 'paragraph') return `<p>${(block.parts || [block.text]).map(part => typeof part === 'string' ? escapeHTML(part) : inlineCode(part.code)).join('')}</p>`;
     if (block.type === 'command') return `<div class="instruction-command-row">${commandAction(block.command, block)}</div>`;
     if (block.type === 'code') return codeBlock(block.code, block);

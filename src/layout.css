@@ -60,3 +60,22 @@
 @media(max-width:450px){
   .lab-app .profile{display:none}
 }
+
+/* Source order starts with the lab; the global header keeps its visual position. */
+.lab-app .global-header{grid-row:1;grid-column:1}
+.lab-app .lab-layout{grid-row:2;grid-column:1}
+.lab-app .lab-layout{position:relative}
+#resize-instructions{position:absolute;left:var(--instructions-current-width);top:var(--space-0);bottom:var(--space-0);width:8px;cursor:ew-resize;touch-action:none;z-index:2}
+#resize-instructions[hidden]{display:none}
+#resize-instructions:hover,.is-resizing #resize-instructions{box-shadow:inset 2px 0 var(--blue)}
+.is-resizing,.is-resizing *{cursor:ew-resize!important;user-select:none}
+@media(min-width:801px){.lab-app .lab-layout{grid-template-columns:var(--instructions-width,clamp(350px,29vw,400px)) minmax(0,1fr)}}
+/* Custom tracks remain visible for overflowing panes, and disappear when content fits. */
+.lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-width:auto;scrollbar-color:#9699a2 #f3f2f5}
+.lab-app .lesson-content::-webkit-scrollbar,.lab-app .lesson-heading::-webkit-scrollbar{width:8px;height:8px}
+.lab-app .lesson-content::-webkit-scrollbar-track,.lab-app .lesson-heading::-webkit-scrollbar-track{background:#f3f2f5}
+.lab-app .lesson-content::-webkit-scrollbar-thumb,.lab-app .lesson-heading::-webkit-scrollbar-thumb{background:#9699a2;border-radius:8px}
+/* Non-auto standard colors override WebKit custom scrollbars on macOS. */
+@supports selector(::-webkit-scrollbar){
+  .lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-color:auto}
+}

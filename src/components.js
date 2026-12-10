@@ -1,4 +1,4 @@
-import {renderBlocks, commandAction, editorAction, codeBlock, taskAlert, feedbackAction, keyboardHint, navigationAction, bindInstructionActions, escapeHTML, icon, renderIcons} from './instructions.js?v=0.2.23';
+import {renderBlocks, commandAction, editorAction, codeBlock, taskAlert, feedbackAction, keyboardHint, navigationAction, bindInstructionActions, escapeHTML, icon, renderIcons} from './instructions.js?v=0.2.24';
 renderIcons(document);
 const yaml = `apiVersion: v1
 kind: Pod
@@ -26,6 +26,7 @@ document.querySelector('#component-examples').innerHTML =
   card('Feedback',`${feedbackAction()}<p class="component-description">A light gray background indicates hover. Keyboard focus remains clearly visible.</p><div id="feedback-preview" hidden><label for="demo-feedback">Your feedback</label><textarea id="demo-feedback"></textarea><p class="component-description">Example only; this form does not submit feedback.</p></div>`) +
   card('Syntax-highlighted code and clipboard copy',`${codeBlock(yaml,{language:'yaml'})}<p class="component-description">Hover or focus the copy icon for “Copy Code”. Successful clipboard copying temporarily changes the tooltip to “Copied!”.</p>`) +
   card('Keyboard hints and navigation',`${keyboardHint(['Ctrl','C'],'Copy keyboard shortcut')}<p class="component-description">A semantic keyboard hint; normal text selection and browser copy behavior are preserved.</p><div class="navigation-examples">${navigationAction({label:'Previous',previous:true})}${navigationAction()}${navigationAction({label:'Finish',finish:true})}</div><div class="component-status" id="navigation-result" role="status"></div>`) +
+  card('Block quote',renderBlocks([{type:'quote',text:'The minimum recommended configuration for a replica set is a three-member set—one primary and two secondary members.'}])) +
   card('Compose a lesson from data',renderBlocks([{type:'paragraph',parts:['Inspect the ',{code:'StorageClass'},' and copy this example into your mock lab.']},{type:'command',command:'kubectl get storageclass'},{type:'code',code:'kind: PersistentVolumeClaim\nmetadata:\n  name: my-claim',language:'yaml',editorFile:'pvc.yaml'}]));
 let timeout;
 function notify(text,kind='') { const toast=document.querySelector('#toast');toast.className=`visible ${kind}`;toast.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(text);clearTimeout(timeout);timeout=setTimeout(()=>toast.classList.remove('visible'),2200); }
