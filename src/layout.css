@@ -95,3 +95,15 @@
 .is-rebounding #resize-instructions{box-shadow:inset 2px 0 var(--blue)}
 .lab-app .is-rebounding>.lesson-panel{border-right-color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.is-rebounding{transition:none}}
+
+/* The existing blue status strip carries the horizontal resize boundary. */
+@property --ide-share{syntax:"<number>";inherits:false;initial-value:.6666667}
+.lab-app .workspace{grid-template-rows:minmax(0,calc((100% - 24px) * var(--ide-share))) 24px minmax(0,1fr)}
+.lab-app .workspace.terminal-expanded{grid-template-rows:24px minmax(0,1fr)}
+.status-bar{position:relative}
+#resize-workspace{position:absolute;left:var(--space-0);right:var(--space-0);bottom:calc(-1 * var(--space-4));height:8px;cursor:ns-resize;touch-action:none;z-index:2}
+#resize-workspace[hidden]{display:none}
+#resize-workspace:hover,.is-split-resizing #resize-workspace,.is-split-rebounding #resize-workspace{box-shadow:inset 0 2px var(--blue)}
+.is-split-resizing,.is-split-resizing *{cursor:ns-resize!important;user-select:none}
+.is-split-rebounding{transition:--ide-share .22s cubic-bezier(.2,1.6,.5,1)}
+@media(prefers-reduced-motion:reduce){.is-split-rebounding{transition:none}}

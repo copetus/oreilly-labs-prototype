@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6 — 2026-12-10
+
+- Make the IDE/terminal horizontal boundary draggable and keyboard accessible, retaining the existing initial 2:1 split.
+- Stretch both panes with elastic resistance at the height limits and spring back on release; preserve proportions across viewport resizing and terminal maximize/restore.
+
 ## 0.3.5 — 2026-12-10
 
 - Apply elastic drag feedback to the whole pane width and its wrapping content, then spring back to the 330–600px limits on release.
