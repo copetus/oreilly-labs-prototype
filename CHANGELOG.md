@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.21 — 2026-12-10
+
+- Set the header logo width to 120px across all viewport sizes, preserving its aspect ratio.
+
 ## 0.2.20 — 2026-12-10
 
 - Removed underline effects from Feedback and navigation hover states and updated the shared component documentation.
