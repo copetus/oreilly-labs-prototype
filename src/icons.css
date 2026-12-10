@@ -9,4 +9,4 @@
 .session-status .session-dot{--icon-size:8px}
 
 /* Explicit size exception for executable-command arrows. */
-.instruction-command .instruction-icon{--icon-size:18px;width:var(--icon-size);height:var(--icon-size);transform:translateY(var(--space-4))}
+.instruction-command .instruction-icon{--icon-size:18px;width:var(--icon-size);height:var(--icon-size);transform:translateY(var(--space-2))}

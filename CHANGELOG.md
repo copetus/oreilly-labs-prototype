@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.35 — 2026-12-10
+
+- Moved executable-command enter arrows up 2px by reducing their optical offset from 4px to the 2px spacing token.
+
 ## 0.2.34 — 2026-12-10
 
 - Aligned terminal tab-bar text and control icons with the 16px content insets below.
