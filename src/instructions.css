@@ -101,3 +101,7 @@
 .instruction-image-viewer{width:min(960px,calc(100vw - var(--space-32)));max-width:calc(100vw - var(--space-32));max-height:calc(100dvh - var(--space-32));padding:var(--space-16);margin:auto;border:0;border-radius:8px;overflow:auto;background:#fff;box-shadow:0 16px 48px #0005}
 .instruction-image-viewer::backdrop{background:#000a;backdrop-filter:none}
 .instruction-image-viewer>img,.instruction-image-viewer>svg{display:block;width:100%;height:auto;max-height:calc(100dvh - var(--space-32) - var(--space-32));object-fit:contain;margin:var(--space-0)}
+
+/* Shared control padding: 4px vertically and 8px horizontally. */
+.nav-link,.profile,.icon-button,.dialog-close,.instruction-feedback,.instruction-command,.instruction-editor-action,.instruction-copy,.instruction-navigation,.activity-bar button,.explorer-title button,.terminal-tab,#file-list button,.editor-tabs button,.editor-tabs button.selected,.instruction-code-actions .instruction-copy,dialog .primary,dialog .lesson-choice,.component-page>header>a{padding:var(--space-4) var(--space-8)}
+.profile{height:auto;min-height:40px}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.22 — 2026-12-10
+
+- Standardized control padding to 4px top/bottom and 8px left/right across navigation, actions, toolbar controls, file controls, and dialogs.
+- Preserved matching copy-action heights and the square icon-only copy button.
+
 ## 0.2.21 — 2026-12-10
 
 - Set the header logo width to 120px across all viewport sizes, preserving its aspect ratio.

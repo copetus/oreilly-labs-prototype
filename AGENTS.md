@@ -19,3 +19,5 @@ Keep the lab within the viewport in both dimensions. Preserve the 400px maximum 
 # Controls
 
 Do not apply text underlines to control hover states. Use the established light gray hover background and 8px rounded corners. Preserve keyboard focus outlines.
+
+Use 4px top/bottom and 8px left/right padding for controls. Preserve matching copy-action heights.
