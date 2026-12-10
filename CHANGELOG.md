@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.32 — 2026-12-10
+
+- Shifted executable-command arrows down by the 4px spacing token for optical alignment with their labels.
+
 ## 0.2.31 — 2026-12-10
 
 - Reduced executable-command arrow icons to the explicitly requested 18 × 18px size.
