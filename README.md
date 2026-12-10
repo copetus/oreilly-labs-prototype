@@ -30,6 +30,10 @@ Open [the component preview](components.html) to review command buttons, editor 
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
 
+## Typography
+
+All text sizes use the shared 12, 14, 16, 24, 32, and 48px tokens in `src/typography.css`, including responsive rules and the editor size setting. Inter remains the base UI font, Outfit applies to the Instructions pane header and navigation, and Roboto Mono applies to instruction commands and code blocks.
+
 ## Logo
 
 The header uses the original [O’Reilly 2019 SVG from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:O%27Reilly_Logo_%282019%29.svg), attributed there to O’Reilly Media. The unchanged source is stored locally at `src/assets/oreilly-logo.svg`.

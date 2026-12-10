@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7 — 2026-12-10
+
+- Introduced shared 12, 14, 16, 24, 32, and 48px typography tokens across the lab and component preview.
+- Replaced off-scale text sizes in base styles, responsive rules, and the editor size control.
+- Preserved the existing Inter, Outfit, and Roboto Mono font scopes.
+
 ## 0.2.6 — 2026-12-10
 
 - Imported Outfit from Google Fonts for the Instructions pane header, step labels, timer, feedback, task message, and navigation controls. Scrollable lesson content retains its existing Inter and Roboto Mono fonts.

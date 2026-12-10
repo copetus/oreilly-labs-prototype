@@ -1,0 +1,11 @@
+/* Shared type scale. Use these tokens for every text size, including responsive states. */
+:root {
+  --type-12: 12px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-24: 24px;
+  --type-32: 32px;
+  --type-48: 48px;
+}
+
+small{font-size:var(--type-12)}

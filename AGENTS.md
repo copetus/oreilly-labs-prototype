@@ -1,3 +1,7 @@
 # Reference fidelity
 
 Implement only the interface elements shown in the user's supplied screenshots or explicitly requested by the user. Do not infer additional labels, metadata, progress indicators, help text, badges, controls, or other visible elements. Keep technical prototype details in repository documentation, outside the lab interface. Ask for missing design specifications only when necessary to perform the requested change.
+
+# Typography
+
+Use only the shared 12, 14, 16, 24, 32, and 48px type tokens from `src/typography.css` for text sizes, including responsive rules and interactive settings. The explicit six-size list is authoritative; 14px is an intentional exception to divisibility by four. Preserve the existing Inter, Outfit, and Roboto Mono font scopes.
