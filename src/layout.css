@@ -29,6 +29,7 @@
 }
 @container instructions (max-width:340px){
   .lesson-top,.lesson-heading,.lesson-content,.lesson-footer{padding-left:var(--space-16);padding-right:var(--space-16)}
+  .lesson-top{padding-left:var(--space-8);padding-right:var(--space-8)}
   .instruction-feedback span{display:none}
 }
 @container instructions (max-width:240px){

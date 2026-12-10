@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.25 — 2026-12-10
+
+- Made the TENSORFLOW-LAB folder row an accessible expand/collapse button with a matching chevron state.
+- Reduced Instructions top-row horizontal padding to align the controls with surrounding content.
+- Reduced the gap between the step count and lesson heading to 8px.
+
 ## 0.2.24 — 2026-12-10
 
 - Audited LAB-01 through LAB-12 against code, interactive states and the Figma references; recorded exceptions and exclusions outside the lab.

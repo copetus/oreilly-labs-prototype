@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="src/spacing.css?v=0.2.9">
   <link rel="stylesheet" href="src/typography.css?v=0.2.7">
   <link rel="stylesheet" href="src/style.css?v=0.2.21">
-  <link rel="stylesheet" href="src/instructions.css?v=0.2.24">
+  <link rel="stylesheet" href="src/instructions.css?v=0.2.25">
   <link rel="stylesheet" href="src/session.css?v=0.2.24">
-  <link rel="stylesheet" href="src/layout.css?v=0.2.24">
+  <link rel="stylesheet" href="src/layout.css?v=0.2.25">
   <link rel="stylesheet" href="src/icons.css?v=0.2.23">
 </head>
 <body class="lab-app">
@@ -28,7 +28,7 @@
     <section class="workspace" aria-label="Interactive coding workspace">
       <div class="ide">
         <nav class="activity-bar" aria-label="Workspace tools"><button id="toggle-explorer" class="active" aria-label="Toggle file explorer"><span data-icon="files"></span></button><button id="find-file" aria-label="Search files"><span data-icon="search"></span></button><button id="show-changes" aria-label="Show source changes"><span data-icon="branch"></span></button><button id="show-help" aria-label="Terminal help"><span data-icon="terminal"></span></button><div class="activity-spacer"></div><button data-dialog="settings" aria-label="Settings"><span data-icon="settings"></span></button></nav>
-        <aside class="explorer"><div class="explorer-title">EXPLORER <button id="new-file" aria-label="Create file"><span data-icon="plus"></span></button></div><div class="folder-label"><span data-icon="down" aria-hidden="true"></span> TENSORFLOW-LAB</div><div id="file-list"></div><div class="outline"><span><span data-icon="next" aria-hidden="true"></span> OUTLINE</span></div></aside>
+        <aside class="explorer"><div class="explorer-title">EXPLORER <button id="new-file" aria-label="Create file"><span data-icon="plus"></span></button></div><button type="button" class="folder-label" id="toggle-folder" aria-expanded="true" aria-controls="file-list"><span data-icon="down" aria-hidden="true"></span> TENSORFLOW-LAB</button><div id="file-list"></div><div class="outline"><span><span data-icon="next" aria-hidden="true"></span> OUTLINE</span></div></aside>
         <div class="editor-area"><div id="editor-tabs" class="editor-tabs"></div><div class="breadcrumbs">tensorflow-lab <span data-icon="next" aria-hidden="true"></span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div></div>
       </div>
       <div class="status-bar"><span class="status-icons"><span data-icon="error" aria-hidden="true"></span><span data-icon="warning" aria-hidden="true"></span></span></div>
@@ -44,6 +44,6 @@
   </header>
   <div id="toast" role="status"></div>
   <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
-  <script type="module" src="src/app.js?v=0.2.24"></script>
+  <script type="module" src="src/app.js?v=0.2.25"></script>
 </body>
 </html>
