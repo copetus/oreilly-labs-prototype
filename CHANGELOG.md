@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.3 — 2026-12-10
+
+- Removed added environment and prototype badges, runtime labels, save-status text, run button, Output tab, terminal hints, cursor/encoding labels, and fabricated outline entries.
+- Removed instructional callouts and prototype guidance not present in the supplied references.
+- Recorded the requirement to implement only supplied or explicitly requested visible elements in AGENTS.md.
+
+## 0.2.2 — 2026-12-10
+
+- Replaced placeholder symbols and custom icons with a local subset of 22 Phosphor regular SVG icons.
+- Applied shared icons across instruction controls, workspace navigation, file lists, terminal controls, dialogs, and the component preview.
+- Retained the upstream license and pinned source revision; no full icon library or icon font is loaded.
+
 ## 0.2.1 — 2026-12-10
 
 - Imported Inter from Google Fonts and applied it throughout the lab and component preview, including controls, code, editor, terminal, tooltips, and diagrams.

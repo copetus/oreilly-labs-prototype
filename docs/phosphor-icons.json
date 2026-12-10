@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/phosphor-icons/core",
+  "revision": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+  "weight": "regular",
+  "icons": {
+    "terminal": "terminal",
+    "return": "arrow-elbow-down-left",
+    "copy": "copy",
+    "check": "check",
+    "alert": "warning-circle",
+    "feedback": "chat",
+    "next": "caret-right",
+    "previous": "caret-left",
+    "search": "magnifying-glass",
+    "files": "files",
+    "branch": "git-branch",
+    "settings": "gear-six",
+    "plus": "plus",
+    "down": "caret-down",
+    "code": "file-code",
+    "text": "file-text",
+    "expand": "corners-out",
+    "collapse": "corners-in",
+    "close": "x",
+    "user": "user-circle",
+    "error": "x-circle",
+    "warning": "warning"
+  }
+}

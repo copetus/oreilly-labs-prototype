@@ -7,39 +7,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/style.css">
-  <link rel="stylesheet" href="src/instructions.css">
+  <link rel="stylesheet" href="src/style.css?v=0.2.3">
+  <link rel="stylesheet" href="src/instructions.css?v=0.2.3">
 </head>
 <body>
   <header class="global-header">
     <a class="brand" href="./" aria-label="O’Reilly Labs home">O’REILLY</a>
     <button class="nav-link" data-dialog="topics">Topics</button>
     <button class="nav-link" data-dialog="learning">Start Learning</button>
-    <form id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search lessons" placeholder="Search courses, events, titles, and more"><kbd>/</kbd></form>
-    <span class="prototype-tag">INTERACTIVE PROTOTYPE</span>
-    <button class="profile" data-dialog="profile" aria-label="Your profile">S</button>
+    <form id="search-form" role="search"><span data-icon="search" aria-hidden="true"></span><input id="search" aria-label="Search lessons" placeholder="Search 50,000+ courses, events, titles, and more"></form>
+    <button class="profile" data-dialog="profile" aria-label="Your profile"><span data-icon="user"></span></button>
   </header>
   <main class="lab-layout">
     <section class="lesson-panel" aria-label="Guided lesson">
-      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning">‹</button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><span id="feedback-action"></span></div>
+      <div class="lesson-top"><button class="icon-button" data-dialog="learning" aria-label="Back to learning"><span data-icon="previous"></span></button><button id="timer" title="Pause or resume lab timer"><span class="status-dot"></span><span id="timer-value">59:00</span></button><span id="feedback-action"></span></div>
       <div class="lesson-heading"><h1>Neural Networks: Declare a Neural Network in TensorFlow</h1><div class="step-label"><span id="step-number"></span></div><h2 id="step-title"></h2></div>
       <div id="task-message"></div>
       <div id="lesson-content" class="lesson-content" tabindex="0"></div>
       <footer class="lesson-footer" id="lesson-navigation"></footer>
     </section>
     <section class="workspace" aria-label="Interactive coding workspace">
-      <div class="workspace-top"><span><span class="status-dot"></span> Lab environment ready</span><span>Python 3.11 <span class="divider">|</span> <button id="reset">Reset lab</button></span></div>
       <div class="ide">
-        <nav class="activity-bar" aria-label="Workspace tools"><button id="toggle-explorer" class="active" aria-label="Toggle file explorer">▱</button><button id="find-file" aria-label="Search files">⌕</button><button id="show-changes" aria-label="Show source changes">⑂</button><button id="show-help" aria-label="Terminal help">▷</button><div class="activity-spacer"></div><button data-dialog="settings" aria-label="Settings">⚙</button></nav>
-        <aside class="explorer"><div class="explorer-title">EXPLORER <button id="new-file" aria-label="Create file">＋</button></div><div class="folder-label">⌄ &nbsp; TENSORFLOW-LAB</div><div id="file-list"></div><div class="explorer-note">Your changes are saved<br>in this browser.</div><div class="outline"><span>⌄ &nbsp; OUTLINE</span><p>◇ &nbsp; model</p><p>◇ &nbsp; predictions</p></div></aside>
-        <div class="editor-area"><div id="editor-tabs" class="editor-tabs"></div><div class="breadcrumbs">tensorflow-lab <span>›</span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div><div class="editor-actions"><span id="save-state">All changes saved</span><button id="run-code">▷ &nbsp; Run Python File</button></div></div>
+        <nav class="activity-bar" aria-label="Workspace tools"><button id="toggle-explorer" class="active" aria-label="Toggle file explorer"><span data-icon="files"></span></button><button id="find-file" aria-label="Search files"><span data-icon="search"></span></button><button id="show-changes" aria-label="Show source changes"><span data-icon="branch"></span></button><button id="show-help" aria-label="Terminal help"><span data-icon="terminal"></span></button><div class="activity-spacer"></div><button data-dialog="settings" aria-label="Settings"><span data-icon="settings"></span></button></nav>
+        <aside class="explorer"><div class="explorer-title">EXPLORER <button id="new-file" aria-label="Create file"><span data-icon="plus"></span></button></div><div class="folder-label"><span data-icon="down" aria-hidden="true"></span> TENSORFLOW-LAB</div><div id="file-list"></div><div class="outline"><span><span data-icon="next" aria-hidden="true"></span> OUTLINE</span></div></aside>
+        <div class="editor-area"><div id="editor-tabs" class="editor-tabs"></div><div class="breadcrumbs">tensorflow-lab <span data-icon="next" aria-hidden="true"></span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div></div>
       </div>
-      <div class="status-bar"><span>⑂ main &nbsp; ✓ &nbsp; 0 errors, 0 warnings</span><span id="cursor-position">Ln 1, Col 1</span><span>UTF-8 &nbsp; Python &nbsp; ◉</span></div>
-      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div><button class="terminal-tab active" id="terminal-tab">TERMINAL</button><button class="terminal-tab" id="output-tab">OUTPUT <span id="output-badge"></span></button></div><div><span class="simulation-label">SIMULATED RUNTIME</span><button id="clear-terminal" class="icon-button" aria-label="Clear terminal">⌫</button><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal">⛶</button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command"><span>learner</span><span class="terminal-path"> ~/tensorflow-lab</span> $</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form><div class="terminal-hint">Try <button data-command="help">help</button>, <button data-command="ls">ls</button>, or <button data-command="python explore.py">python explore.py</button></div></section>
+      <div class="status-bar"><span class="status-icons"><span data-icon="error" aria-hidden="true"></span><span data-icon="warning" aria-hidden="true"></span></span></div>
+      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div><button class="terminal-tab active" id="terminal-tab">Terminal</button></div><div><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal"><span data-icon="expand"></span></button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command">$</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form></section>
     </section>
   </main>
   <div id="toast" role="status"></div>
-  <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog">×</button></form><div id="dialog-content"></div></dialog>
-  <script type="module" src="src/app.js"></script>
+  <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
+  <script type="module" src="src/app.js?v=0.2.3"></script>
 </body>
 </html>

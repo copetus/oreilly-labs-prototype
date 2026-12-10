@@ -16,10 +16,10 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 
 - Navigate the three lesson steps and copy the Keras example into the editor.
 - Edit files, create a Python/Markdown/text file, or change editor font size.
-- Run `python explore.py` or click **Run Python File** to validate the example architecture.
+- Run `python explore.py` in the terminal to validate the example architecture.
 - Try terminal commands `help`, `ls`, `pwd`, `cat README.md`, and `clear`.
 - Change a layer size or activation and run again to see validation feedback.
-- Pause the timer, search lesson content, inspect local changes, or reset the lab.
+- Pause the timer, search lesson content, or inspect local changes.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
 
 Code edits, lesson progress, and the timer persist in browser localStorage. Feedback is stored locally. This is a visual and interaction prototype: Python and Bash output are simulated, with a narrow pattern check of the sample Keras structure. No interpreter, container, package installation, authentication service, or cloud lab is included. The countdown advances while the page is active; it does not end access.
@@ -29,6 +29,10 @@ Code edits, lesson progress, and the timer persist in browser localStorage. Feed
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
 
 Step 2 requires a successful run of `explore.py` before continuing. Incomplete tasks display an inline warning. The instruction header and footer follow the supplied pane references.
+
+## Icons
+
+The UI uses only 22 regular-weight SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies consistent sizing, current-color styling, and decorative accessibility attributes. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
 
 ## Deployment and change tracking
 

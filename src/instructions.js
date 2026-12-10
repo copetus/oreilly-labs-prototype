@@ -1,20 +1,18 @@
+import { phosphorIcons } from './phosphor-icons.js?v=0.2.3';
+
 /** Shared instruction components. All lesson-provided strings are rendered as text. */
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
 
-const paths = {
-  terminal: '<path d="m4 5 6 6-6 6M12 19h8"/>',
-  return: '<path d="M20 5v7H4m5-5-5 5 5 5"/>',
-  copy: '<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M4 7v14h12"/>',
-  check: '<path d="m4 12 5 5L20 6"/>',
-  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/>',
-  feedback: '<path d="M3 3h18v14H8l-5 4Z"/>',
-  next: '<path d="m9 5 7 7-7 7"/>',
-  previous: '<path d="m15 5-7 7 7 7"/>'
-};
 export function icon(name) {
-  return `<svg class="instruction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+  const svg = phosphorIcons[name];
+  if (!svg) throw new Error(`Unknown UI icon: ${name}`);
+  return svg.replace('<svg ', '<svg class="instruction-icon phosphor-icon" aria-hidden="true" focusable="false" ');
+}
+
+export function renderIcons(root) {
+  root.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
 }
 
 export function highlightCode(code, language = 'text') {

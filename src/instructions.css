@@ -33,3 +33,13 @@
 .lesson-heading{border-bottom:1px solid #cbcdd8;padding-bottom:23px}.lesson-heading h1{margin-bottom:32px}.step-label{color:#30312b;font-size:14px}.lesson-heading h2{margin-top:6px}.lesson-content{padding-top:10px}.lesson-footer #previous[hidden]{display:none}.lesson-footer{justify-content:space-between}.lesson-footer #continue{margin-left:auto}.lesson-top{gap:12px}.lesson-top .instruction-feedback{margin-left:auto}
 #task-message:not(:empty){padding:0 24px}#task-message .instruction-alert{margin-top:12px;margin-bottom:4px}
 @media(max-width:450px){.instruction-editor-action{font-size:12px}.instruction-feedback span{display:none}.instruction-code-block pre{font-size:13px}}
+
+/* Locally bundled Phosphor SVGs inherit the control's current color. */
+.phosphor-icon{width:1.25em;height:1.25em;fill:currentColor;vertical-align:middle;flex-shrink:0;pointer-events:none}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;pointer-events:none}
+.activity-bar button{display:flex;align-items:center;justify-content:center}.activity-bar .phosphor-icon{width:25px;height:25px}
+.global-header form>[data-icon]{font-size:22px;line-height:1}.profile{display:grid;place-items:center;padding:0;background:none;color:#30312b}.profile .phosphor-icon{width:32px;height:32px}
+.lesson-top>.icon-button{font-size:20px}.explorer-title button{display:inline-flex;padding:0;font-size:16px}.file-icon{display:inline-flex;align-items:center}.file-icon .phosphor-icon{width:16px;height:16px}
+.folder-label,.outline>span,.outline p,.status-icons{display:flex;align-items:center;gap:6px}.folder-label .phosphor-icon,.outline .phosphor-icon{width:13px;height:13px}.breadcrumbs [data-icon]{font-size:12px}
+.status-bar .status-icons{gap:5px}.status-bar .phosphor-icon{width:12px;height:12px}.editor-actions button{display:inline-flex;align-items:center;gap:5px}
+.dialog-close{display:flex;align-items:center;justify-content:center;font-size:22px}.component-page>header>a{display:inline-flex;align-items:center;gap:4px}
