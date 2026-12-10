@@ -1,4 +1,4 @@
-import {bindSidebarResize} from './sidebar-resize.js?v=0.2.24';
+import {bindSidebarResize} from './sidebar-resize.js?v=0.3.4';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
 import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.3';
 import { initialFiles, execute } from './lab.js?v=0.3.0';

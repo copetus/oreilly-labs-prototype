@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 — 2026-12-10
+
+- Expanded Instructions sidebar resizing to 330–600px, including keyboard and accessibility limits.
+- Highlighted the actual sidebar border on hover/drag, prevented pickup jumps and added elastic edge feedback with a reduced-motion-aware rebound at both limits.
+- Retained the initial width, compact responsive layouts, internal scrolling and proportional workspace sizing.
+
 ## 0.3.3 — 2026-12-10
 
 - Reset the session timer to 10:00 on every normal page reload, retaining files and lesson progress.

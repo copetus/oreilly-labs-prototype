@@ -14,7 +14,7 @@ Use 16px as the default vertical separation between elements, with 8px between c
 
 # Layout
 
-Keep the lab within the viewport in both dimensions. Preserve the 400px maximum Instructions pane width, proportional workspace/terminal sizing, and internal pane scrolling. Do not reintroduce fixed mobile pane heights or viewport-exceeding minimum heights.
+Keep the lab within the viewport in both dimensions. Allow Instructions pane dragging from 330px to 600px on layouts with a resize boundary. Preserve the existing initial width, proportional workspace/terminal sizing, internal pane scrolling, and compact responsive layouts. Do not reintroduce fixed mobile pane heights or viewport-exceeding minimum heights.
 
 # Controls
 

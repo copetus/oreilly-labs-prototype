@@ -41,3 +41,7 @@ Preserve the 400px pane cap, 8px control corners, 24px bold icons, 4px/8px contr
 Responsive regressions: 1004×985 desktop, 390×844 portrait, 844×390 short landscape. Body dimensions matched the viewport; internal panes retained scrolling and proportional sizing. Reference screenshots inspected for resize, session status, focus order, command states, copy actions, quotes and solutions. No Figma writes.
 
 Existing checks: `npm run check` passes; `npm test` passes all 15 tests, including meaningful readiness transitions, asynchronous clipboard confirmation, escaped quote content and pointer capture/keyboard/compact resize behavior. Mouse hover/pressed styling was compared in source and the component-state preview; no claim of a production backend or accessibility certification is made.
+
+## Follow-up: updated resize specification (0.3.4)
+
+The user subsequently explicitly requested the full LAB-01 range of 330–600px. This supersedes the earlier 400px cap and its deferral recorded above. The drag/keyboard clamp, pane maximum, accessibility maximum and current repository rules now use 600px. Default width and compact responsive behavior remain in place. The actual right border highlights in the primary color on boundary hover or drag, and dragging preserves the pointer grab offset.

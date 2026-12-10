@@ -21,7 +21,7 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 - Try terminal commands `help`, `python --version`, `ls`, `pwd`, `cat README.md`, and `clear`. The lesson also includes supported `python -c` examples.
 - Change a layer size or activation and run again to see validation feedback.
 - Search lesson content or inspect local changes.
-- Drag the instructions/workspace boundary between 330–400px on desktop; focus it and use Left/Right or Home/End for keyboard resizing.
+- Drag the instructions/workspace boundary between 330–600px on desktop; focus it and use Left/Right or Home/End for keyboard resizing.
 - Use Escape then Tab to leave the code editor, or Shift+Tab to move backward; normal Tab still indents code.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
 
@@ -37,7 +37,7 @@ Command progress persists per step. The new lesson resets legacy exercise comple
 
 ## Responsive layout
 
-The lab fills the viewport. The Instructions pane stays at or below 400px. Workspace/editor and terminal areas share the remaining height proportionally, with scrolling inside each content area. Narrow portrait screens stack the panes; short screens keep them beside each other. The explorer collapses automatically in narrow workspaces and can be reopened with its existing control.
+The lab fills the viewport. The Instructions pane can be dragged between 330px and 600px on desktop, with a primary-color border highlight and horizontal resize cursor. Dragging beyond either limit gives a resisted edge movement that springs back on release; the actual pane width remains clamped. Reduced-motion preferences disable the rebound animation. Its initial width remains unchanged. Compact layouts retain their responsive sizing. Workspace/editor and terminal areas share the remaining height proportionally, with scrolling inside each content area. Narrow portrait screens stack the panes; short screens keep them beside each other. The explorer collapses automatically in narrow workspaces and can be reopened with its existing control.
 
 ## Session status simulation
 
