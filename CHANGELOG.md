@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.10 — 2026-12-12
+
+- Center icon-only button glyphs with flex alignment, removing the text-baseline offset from terminal add and expand/restore controls while preserving icon sizes and control padding.
+
 ## 0.3.9 — 2026-12-12
 
 - Add an accessible X control inside each added terminal’s label container. Closing discards its simulated output, history and draft, while retaining other sessions and selecting a neighbor if the active terminal closes.
