@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.25 — 2026-12-12
+
+- Reveal terminal and editor tab close buttons on tab hover or keyboard focus only. Reserve their existing space while hidden to prevent layout shifts.
+
 ## 0.3.24 — 2026-12-12
 
 - Size the editor input and highlighting overlay to their text content with 8px padding instead of stretching the input across the full canvas.
