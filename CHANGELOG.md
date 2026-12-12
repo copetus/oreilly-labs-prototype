@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.13 — 2026-12-12
+
+- Lighten resting code borders to #e0e3e7 while retaining the darker #cacbd6 executable-command hover border.
+
 ## 0.3.12 — 2026-12-12
 
 - Add the shared 1px light gray border to executable commands, non-executable code blocks and inline code, preserving pressed and keyboard-focus states.
