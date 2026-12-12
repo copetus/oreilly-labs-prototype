@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.11 — 2026-12-12
+
+- Reduce terminal-close glyphs to 16px while preserving centered 40 × 32px hit areas.
+- Give close controls a lighter dark hover surface distinct from their containing tab.
+
 ## 0.3.10 — 2026-12-12
 
 - Center icon-only button glyphs with flex alignment, removing the text-baseline offset from terminal add and expand/restore controls while preserving icon sizes and control padding.
