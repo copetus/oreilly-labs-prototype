@@ -15,7 +15,7 @@
 .instruction-command:focus-visible,.instruction-editor-action:focus-visible,.instruction-copy:focus-visible{outline:2px solid var(--instruction-ink);outline-offset:var(--space-2)}
 .instruction-command:active:not(:disabled),.instruction-editor-action:active{color:#fff;background:var(--instruction-ink);border-color:var(--instruction-ink)}
 .instruction-command-row{margin:var(--space-16) var(--space-0) var(--space-24)}
-.instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:5px;margin:var(--space-24) var(--space-0);color:var(--instruction-ink);padding:var(--space-32) var(--space-16) var(--space-16)}
+.instruction-code-block{position:relative;background:var(--instruction-surface);border-radius:8px;margin:var(--space-24) var(--space-0);color:var(--instruction-ink);padding:var(--space-32) var(--space-16) var(--space-16)}
 .instruction-code-block pre{font:var(--type-12)/1.75 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--space-0)}.instruction-code-block pre code{font:inherit}
 .instruction-code-actions{position:absolute;right:var(--space-16);top:var(--space-16);display:flex;align-items:center;gap:var(--space-8)}
 .instruction-copy{width:30px;height:30px;background:#fff;border-color:var(--instruction-border);padding:var(--space-4)}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.21 — 2026-12-12
+
+- Match non-executable code block corners to the executable commands’ 8px radius.
+
 ## 0.3.20 — 2026-12-12
 
 - Match the supplied VS Code file-tab presentation: muted inactive tabs on a continuous strip, brighter active text, rounded active top corners and a matching editor surface.
