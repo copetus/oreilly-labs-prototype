@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18 — 2026-12-12
+
+- Anchor executable-command return icons to the final wrapped line at the lower right, preserving their single-line optical position and 18px size.
+
 ## 0.3.17 — 2026-12-12
 
 - Remove the extra right inset from closable terminal label groups, retaining the close button’s own 8px horizontal padding and hit area.
