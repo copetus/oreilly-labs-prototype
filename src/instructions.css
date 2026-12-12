@@ -136,8 +136,9 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 .workspace button:hover:not(:disabled):not(:active){background:var(--control-hover-bg);filter:none;border-radius:8px;text-decoration:none}
 
 /* Tab selection stays on the full-height tab; hover belongs to its label. */
-.workspace .terminal-tab{padding:var(--space-0);border-radius:0}
-.terminal-tab-label{display:inline-flex;align-items:center;padding:var(--space-4) var(--space-8);border-radius:8px}
+.workspace .terminal-tab{position:relative;display:inline-flex;align-items:center;padding:var(--space-8);border-radius:0;font-size:var(--type-16);font-weight:600;line-height:24px;letter-spacing:0;border-bottom:0}
+.terminal-tab-label{display:inline-flex;align-items:center;padding:var(--space-8) var(--space-16);border-radius:8px}
+.workspace .terminal-tab.active::after{content:"";position:absolute;bottom:var(--space-0);left:50%;transform:translateX(-50%);width:24px;height:2px;border-radius:2px;background:#ddd}
 .workspace .terminal-tab:hover:not(:disabled):not(:active){background:transparent;border-radius:0}
 .workspace .terminal-tab:hover:not(:disabled):not(:active) .terminal-tab-label{background:var(--control-hover-bg)}
 

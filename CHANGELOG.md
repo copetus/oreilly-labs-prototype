@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7 — 2026-12-12
+
+- Increase terminal tab labels to 16px with 8px vertical / 16px horizontal inner padding and a larger outer tab.
+- Keep hover on the rounded inner label and use a short centered active underline, retaining the dark theme and full-width tab-bar border.
+
 ## 0.3.6 — 2026-12-10
 
 - Make the IDE/terminal horizontal boundary draggable and keyboard accessible, retaining the existing initial 2:1 split.
