@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.16 — 2026-12-12
+
+- Match the active terminal label-and-icon outline to the terminal control bar border (#44463f), reducing its visual prominence.
+
 ## 0.3.15 — 2026-12-12
 
 - Lighten the active terminal outline to #e0e3e7 and retain its full label-and-close-icon group scope.
