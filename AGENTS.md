@@ -32,4 +32,4 @@ Executable-command arrow icons are an explicit exception: keep them 18 × 18px.
 
 Clipboard-copy and Copy to Editor action icons are an explicit exception: keep them 18 × 18px, preserving their button hit areas.
 
-Terminal-tab close icons are an explicit exception: keep them 16 × 16px, preserving their button hit areas and distinct hover background.
+Terminal-tab and editor-file-tab close icons are an explicit exception: keep them 16 × 16px, preserving their button hit areas and distinct hover background.

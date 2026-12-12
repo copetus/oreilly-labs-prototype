@@ -135,10 +135,19 @@
 /* File tabs follow the supplied VS Code surface hierarchy. */
 .lab-app .editor-area{background:#1f1f1f}
 .lab-app .editor-tabs{background:#2b2b2b;min-height:40px}
-.workspace .editor-tabs button{display:inline-flex;align-items:center;gap:var(--space-8);flex-shrink:0;min-height:40px;background:transparent;color:#9d9d9d;border:0;border-radius:0;box-shadow:none;font-size:var(--type-14);padding:var(--space-4) var(--space-8)}
-.workspace .editor-tabs button.selected{background:#1f1f1f;color:#ccc;border-radius:8px 8px 0 0;box-shadow:none}
-.workspace .editor-tabs button:hover:not(:disabled):not(:active){background:#343434;border-radius:8px 8px 0 0}
-.workspace .editor-tabs button.selected:hover:not(:disabled):not(:active){background:#1f1f1f}
+.editor-file-tab{display:inline-flex;align-items:center;flex-shrink:0;min-height:40px;color:#9d9d9d;border-radius:8px 8px 0 0;padding-right:var(--space-4)}
+.editor-file-tab.selected{background:#1f1f1f;color:#ccc}
+.editor-file-tab:hover{background:#343434}
+.editor-file-tab.selected:hover{background:#1f1f1f}
+.workspace .editor-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);background:transparent;color:inherit;border:0;box-shadow:none;font-size:var(--type-14);padding:var(--space-4) var(--space-8);white-space:nowrap}
+.workspace .editor-tabs .editor-file-select{min-height:40px;border-radius:8px 8px 0 0}
+.editor-file-select .file-icon{display:flex;align-items:center}
+.editor-file-name{line-height:24px}
+.editor-file-dirty:empty{display:none}
+.workspace .editor-tabs .editor-file-select:hover:not(:disabled):not(:active){background:transparent;border-radius:8px 8px 0 0}
+.workspace .editor-tabs .editor-file-close{min-width:40px;min-height:32px;border-radius:8px}
+.workspace .editor-tabs .editor-file-close:hover:not(:disabled):not(:active){background:#44463f;color:#fff}
+.editor-area.is-editor-empty .breadcrumbs,.editor-area.is-editor-empty .editor-surface{visibility:hidden}
 
 /* Terminal icon controls brighten their glyphs on hover. */
 .terminal-panel :is(.icon-button,.terminal-tab-close):hover:not(:disabled){color:#fff}

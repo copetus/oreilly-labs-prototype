@@ -20,3 +20,6 @@
 
 /* Explicit size exception for terminal tab close glyphs; preserve their hit areas. */
 .terminal-tab-close{--icon-size:16px;min-width:40px;min-height:32px}
+
+/* Editor close icons follow the terminal close glyph size and hit area. */
+.editor-file-close{--icon-size:16px}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.23 — 2026-12-12
+
+- Separate open editor tabs from Explorer files. Add X controls that close viewers without deleting files or edits; reopening from Explorer appends and selects the file.
+- Persist open tabs, select a neighbor on close, support closing every tab, and retain Copy to Editor/new-file opening.
+- Center file icons, labels and close buttons in a shared flex row while preserving VS Code-style selected surfaces.
+
 ## 0.3.22 — 2026-12-12
 
 - Turn terminal add, close and expand/restore glyphs white on hover, retaining their existing background treatments.

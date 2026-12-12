@@ -1,3 +1,4 @@
+import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
 import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.9';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
@@ -15,7 +16,8 @@ try { saved = JSON.parse(localStorage.getItem(key) || localStorage.getItem('orei
 let files = {...initialFiles, ...(saved?.files || {})};
 const legacyReadme = '# TensorFlow lab\n\nLearn to declare a simple neural network.\n\n1. Explore the network architecture.\n2. Declare weights and biases with Keras.\n3. Inspect your model.\n\nRun: python explore.py\n';
 if ([legacyReadme, legacyReadme.replace(/\n$/, '') + '\n\nThis prototype simulates Python output.\nIt does not execute Python or install packages.\n'].includes(files['README.md'])) files['README.md'] = initialFiles['README.md'];
-let active = saved?.active in files ? saved.active : 'explore.py';
+const editorTabs = createEditorTabs(files, saved || {});
+let active = editorTabs.active;
 const currentLesson = saved?.lessonVersion === lessonVersion;
 let step = currentLesson ? Math.min(2, Math.max(0, Number(saved?.step) || 0)) : 0;
 let taskProgress = restoreProgress(currentLesson ? saved?.taskProgress : null);
@@ -28,7 +30,7 @@ let connectionTimeout;
 let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), toastTimeout;
 const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome')});
-function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
+function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
 function showTaskAlert() { $('#task-message').innerHTML=taskAlert(); }
 function clearTaskAlert() { $('#task-message').replaceChildren(); }
@@ -41,13 +43,40 @@ $('#feedback-action').outerHTML=feedbackAction();
 bindImageViewer($('#lesson-content'));
 bindInstructionActions(document, {
   runCommand: command => { if(session.state === 'connected') run(command); },
-  copyToEditor: (code,file) => { active=file; files[file]=code; if(file==='explore.py')invalidateModel(); renderFiles(); renderNavigation(); clearTaskAlert(); persist(); },
+  copyToEditor: (code,file) => { files[file]=code; active=editorTabs.open(file); if(file==='explore.py')invalidateModel(); renderFiles(); renderNavigation(); clearTaskAlert(); persist(); },
   notify: toast
 });
 function colorize(text) { return text.split(/(#[^\n]*|'[^'\n]*'|"[^"\n]*"|\b(?:import|from|as|for|in|def|return|True|False|None)\b|\b\d+\b)/g).map(part=>{const cls=part.startsWith('#')?'comment':/^['"]/.test(part)?'string':/^(import|from|as|for|in|def|return|True|False|None)$/.test(part)?'keyword':/^\d+$/.test(part)?'number':'';return cls?`<span class="token-${cls}">${escape(part)}</span>`:escape(part);}).join(''); }
-function renderCode() { const code=$('#editor').value; $('#highlighted-code').innerHTML=active.endsWith('.py')?colorize(code):escape(code); $('#line-numbers').innerHTML=code.split('\n').map((_,i)=>i+1).join('<br>'); syncScroll(); }
+function renderCode() { const code=$('#editor').value; $('#highlighted-code').innerHTML=active?.endsWith('.py')?colorize(code):escape(code); $('#line-numbers').innerHTML=code.split('\n').map((_,i)=>i+1).join('<br>'); syncScroll(); }
 function syncScroll() { $('#highlighted-code').scrollTop=$('#editor').scrollTop; $('#highlighted-code').scrollLeft=$('#editor').scrollLeft; $('#line-numbers').scrollTop=$('#editor').scrollTop; }
-function renderFiles() { const fileIcon=name=>`<span class="file-icon ${name.split('.').at(-1)}">${icon(name.endsWith('.py')?'code':'text')}</span>`; $('#file-list').innerHTML=Object.keys(files).map(name=>`<button data-file="${escape(name)}" class="${active===name?'selected':''}">${fileIcon(name)}${escape(name)}</button>`).join(''); $('#editor-tabs').innerHTML=Object.keys(files).map(name=>`<button data-file="${escape(name)}" class="${active===name?'selected':''}">${fileIcon(name)}${escape(name)} ${files[name]!==initialFiles[name]?'•':''}</button>`).join(''); $('#breadcrumb-file').textContent=active; $('#editor').value=files[active]; renderCode(); }
+function renderFiles() {
+  const fileIcon = name => `<span class="file-icon ${escape(name.split('.').at(-1))}">${icon(name.endsWith('.py')?'code':'text')}</span>`;
+  $('#file-list').innerHTML = Object.keys(files).map(name => `<button data-file="${escape(name)}" class="${active===name?'selected':''}">${fileIcon(name)}${escape(name)}</button>`).join('');
+  $('#editor-tabs').innerHTML = editorTabs.openFiles.map((name,index) => `<div class="editor-file-tab ${active===name?'selected':''}"><button type="button" role="tab" id="file-tab-${index}" aria-selected="${active===name}" aria-controls="editor" aria-label="${escape(name)}" tabindex="${active===name?0:-1}" data-file="${escape(name)}" class="editor-file-select">${fileIcon(name)}<span class="editor-file-name">${escape(name)}</span><span class="editor-file-dirty" aria-hidden="true">${files[name]!==initialFiles[name]?'•':''}</span></button><button type="button" class="editor-file-close" data-close-file="${escape(name)}" aria-label="Close ${escape(name)}">${icon('close')}</button></div>`).join('');
+  $('.editor-area').classList.toggle('is-editor-empty', !active);
+  $('#breadcrumb-file').textContent = active || '';
+  $('#editor').disabled = !active;
+  $('#editor').value = active ? files[active] : '';
+  renderCode();
+}
+function focusActiveFile() {
+  const selected = $('#editor-tabs [aria-selected="true"]');
+  if (selected) { selected.focus({preventScroll:true}); selected.scrollIntoView({block:'nearest',inline:'nearest'}); }
+  else $('#toggle-folder').focus({preventScroll:true});
+}
+$('#editor-tabs').addEventListener('click', event => {
+  const close = event.target.closest('[data-close-file]');
+  if (!close) return;
+  active = editorTabs.close(close.dataset.closeFile);
+  renderFiles(); persist(); focusActiveFile();
+});
+$('#editor-tabs').addEventListener('keydown', event => {
+  if (!event.target.matches('[role="tab"]')) return;
+  const names = editorTabs.openFiles, index = names.indexOf(event.target.dataset.file);
+  const next = {ArrowLeft:(index+names.length-1)%names.length,ArrowRight:(index+1)%names.length,Home:0,End:names.length-1}[event.key];
+  if (next===undefined) return;
+  event.preventDefault(); active=editorTabs.open(names[next]); renderFiles(); persist(); focusActiveFile();
+});
 function appendOutput(text, cls='') {const div=document.createElement('div'); div.className=cls; div.textContent=text; $('#terminal-output').append(div); $('#terminal-output').scrollTop=$('#terminal-output').scrollHeight;}
 function terminalMode() { $('#terminal-form').hidden=false; }
 function run(command) {
@@ -72,7 +101,7 @@ function showDialog(type) {
   if(type==='profile')dialog('Your learning workspace',`<p>Signed in as a prototype learner.</p><p>Progress: <strong>${completed?'Lab complete':`Step ${step+1} of 3`}</strong><br>Changes and progress are saved on this device.</p>`);
   if(type==='settings')dialog('Lab settings','<p>Choose a comfortable code size.</p><label for="font-size">Editor font size</label><input id="font-size" type="range" min="0" max="5" step="1" value="1" aria-valuetext="14 pixels"><p>This prototype uses a simulated runtime. No cloud environment is provisioned.</p>');
 }
-document.addEventListener('click',event=>{const button=event.target.closest('button'); if(!button)return; if(button.dataset.dialog)showDialog(button.dataset.dialog); if(button.dataset.step!==undefined){step=Number(button.dataset.step);renderLesson();persist();$('#dialog').close();} if(button.dataset.file){active=button.dataset.file;renderFiles();persist();} if(button.dataset.command)run(button.dataset.command); if(button.id==='save-feedback'){try{localStorage.setItem('lab-feedback',$('#feedback-text').value);$('#dialog').close();toast('Feedback saved in this browser');}catch{toast('Browser storage unavailable');}}});
+document.addEventListener('click',event=>{const button=event.target.closest('button'); if(!button)return; if(button.dataset.dialog)showDialog(button.dataset.dialog); if(button.dataset.step!==undefined){step=Number(button.dataset.step);renderLesson();persist();$('#dialog').close();} if(button.dataset.file){active=editorTabs.open(button.dataset.file);renderFiles();persist();focusActiveFile();} if(button.dataset.command)run(button.dataset.command); if(button.id==='save-feedback'){try{localStorage.setItem('lab-feedback',$('#feedback-text').value);$('#dialog').close();toast('Feedback saved in this browser');}catch{toast('Browser storage unavailable');}}});
 $('#lesson-navigation').addEventListener('click', event => {
   const button=event.target.closest('button');
   if(button?.id==='previous' && step>0) { step--; renderLesson(); persist(); }
@@ -84,7 +113,7 @@ $('#lesson-navigation').addEventListener('click', event => {
   }
 });
 document.addEventListener('click',e=>{if(e.target.id==='review-lab'){$('#dialog').close();step=0;renderLesson();persist();}});
-$('#editor').addEventListener('input',()=>{files[active]=$('#editor').value;if(active==='explore.py')invalidateModel();clearTaskAlert();renderCode();persist(); const tab=[...$('#editor-tabs').children].find(el=>el.dataset.file===active);if(tab&&!tab.textContent.endsWith('•'))tab.append(' •');});
+$('#editor').addEventListener('input',()=>{if(!active)return;files[active]=$('#editor').value;if(active==='explore.py')invalidateModel();clearTaskAlert();renderCode();persist(); const tab=[...$('#editor-tabs [data-file]')].find(el=>el.dataset.file===active);if(tab)tab.querySelector('.editor-file-dirty').textContent=files[active]!==initialFiles[active]?'•':'';});
 $('#editor').addEventListener('scroll',syncScroll);
 let editorTabNavigation = false;
 $('#editor').addEventListener('keydown',e=>{if(e.key==='Escape')editorTabNavigation=true; if(e.key==='Tab' && !e.shiftKey && !editorTabNavigation){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if(e.key==='Tab')editorTabNavigation=false;if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
@@ -97,7 +126,7 @@ $('#show-help').onclick=()=>run('help');
 $('#show-changes').onclick=()=>{const changed=Object.keys(files).filter(name=>files[name]!==initialFiles[name]);dialog('Local changes',`<p>${changed.length?changed.map(escape).join('<br>'):'No files changed from the starter.'}</p><p>These are browser-local edits. Source changes to the prototype itself are tracked in GitHub.</p>`);};
 $('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<button class="lesson-choice" data-file="${escape(name)}" onclick="this.closest('dialog').close()">${escape(name)}</button>`).join(''));
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
-document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=name;renderFiles();persist();$('#dialog').close();}});
+document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=editorTabs.open(name);renderFiles();persist();$('#dialog').close();}});
 document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);}});
 function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); setCommandAvailability($('#lesson-content'), session.state === 'connected'); }
 function changeSession(event, elapsed = 1) {
