@@ -31,7 +31,7 @@ export function createTerminalStore() {
   };
 }
 
-export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
+export function bindTerminalTabs({list, addButton, output, input, onCreate, onChange}) {
   const store = createTerminalStore();
   const buffers = new Map();
   function save() {
@@ -78,6 +78,7 @@ export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
     output.scrollTop = store.active.scroll;
     selected.scrollIntoView({block:'nearest', inline:'nearest'});
     if (focus) selected.focus({preventScroll:true});
+    onChange?.();
   }
   function select(id) {
     if (id === store.active.id) return;
@@ -112,6 +113,7 @@ export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
     event.preventDefault();
     select(store.tabs[next].id);
   });
+  store.activate = select;
   render();
   return store;
 }

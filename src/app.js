@@ -1,13 +1,14 @@
+import {bindWorkspaceViews} from './workspace-views.js?v=0.3.26';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
-import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.9';
+import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.26';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
-import {bindImageViewer} from './image-viewer.js?v=0.2.16';
+import {bindImageViewer} from './image-viewer.js?v=0.3.26';
 import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.3';
 import { initialFiles, execute } from './lab.js?v=0.3.0';
 import {lessonVersion, lessonSteps, restoreProgress, recordCommand, invalidateModelProgress, isStepComplete, isLabComplete} from './lesson.js?v=0.3.0';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.24';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.3.26';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const fitEditorInput = bindEditorInputSize({editor:$('#editor'),highlight:$('#highlighted-code'),container:$('.code-stack')});
@@ -31,16 +32,26 @@ let session = startSession({state: forcedStatus || 'connecting', requestedSecond
 let connectionTimeout;
 let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), toastTimeout;
-const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome')});
+let workspaceViews;
+const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome'),onChange:()=>workspaceViews?.refresh()});
 function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
 function showTaskAlert() { $('#task-message').innerHTML=taskAlert(); }
 function clearTaskAlert() { $('#task-message').replaceChildren(); }
 const network = `<svg class="network" viewBox="0 0 360 175" role="img" aria-label="Three RGB inputs connect to three hidden neurons and one output neuron"><g>${[48,88,128].flatMap(y=>[48,88,128].map(z=>`<line x1="65" y1="${y}" x2="180" y2="${z}"/>`)).join('')}${[48,88,128].map(y=>`<line x1="180" y1="${y}" x2="295" y2="88"/>`).join('')}</g>${[65,180].flatMap(x=>[48,88,128].map(y=>`<circle cx="${x}" cy="${y}" r="12"/>`)).join('')}<circle class="output" cx="295" cy="88" r="16"/><text x="39" y="160">RGB inputs</text><text x="145" y="160">ReLU layer</text><text x="265" y="160">Sigmoid</text></svg>`;
 const steps = lessonSteps.map(lesson => ({...lesson,html:`${lesson.diagram ? network : ''}${renderBlocks(lesson.blocks)}`}));
-function invalidateModel() { taskProgress = invalidateModelProgress(taskProgress); completed = isLabComplete(taskProgress); }
+function invalidateModel() { taskProgress = invalidateModelProgress(taskProgress); completed = isLabComplete(taskProgress); renderStepStatus(); }
+function renderStepStatus() {
+  const status = $('#step-status');
+  if (!status) return;
+  const done = isStepComplete(taskProgress, step), label = done ? 'Step complete' : 'Step incomplete';
+  if (status.getAttribute('aria-label') === label) return;
+  status.setAttribute('aria-label', label);
+  status.dataset.complete = String(done);
+  status.innerHTML = icon(done ? 'check' : 'circle');
+}
 function renderNavigation() { $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:step===2?'Finish':'Continue',finish:step===2}); $('#previous').hidden=step===0; }
-function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').textContent=s.title; $('#lesson-content').innerHTML=s.html; renderNavigation(); setCommandAvailability($('#lesson-content'), session.state === 'connected'); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
+function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').innerHTML=`<span>${escape(s.title)}</span><span id="step-status" class="step-status" role="img" aria-live="polite"></span>`; renderStepStatus(); $('#lesson-content').innerHTML=s.html; renderNavigation(); setCommandAvailability($('#lesson-content'), session.state === 'connected'); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
 $('#feedback-action').outerHTML=feedbackAction();
 bindImageViewer($('#lesson-content'));
 bindInstructionActions(document, {
@@ -60,6 +71,7 @@ function renderFiles() {
   $('#editor').disabled = !active;
   $('#editor').value = active ? files[active] : '';
   renderCode();
+  workspaceViews?.refresh();
 }
 function focusActiveFile() {
   const selected = $('#editor-tabs [aria-selected="true"]');
@@ -92,6 +104,7 @@ function run(command) {
   else appendOutput(result.output,result.ok===false?'error':(result.kind || ''));
   taskProgress=recordCommand(taskProgress,step,command,result.ok===true);
   completed=isLabComplete(taskProgress);
+  renderStepStatus();
   if (isStepComplete(taskProgress,step)) clearTaskAlert();
   persist();
   $('#command').value='';
@@ -115,18 +128,14 @@ $('#lesson-navigation').addEventListener('click', event => {
   }
 });
 document.addEventListener('click',e=>{if(e.target.id==='review-lab'){$('#dialog').close();step=0;renderLesson();persist();}});
-$('#editor').addEventListener('input',()=>{if(!active)return;files[active]=$('#editor').value;if(active==='explore.py')invalidateModel();clearTaskAlert();renderCode();persist(); const tab=[...$('#editor-tabs [data-file]')].find(el=>el.dataset.file===active);if(tab)tab.querySelector('.editor-file-dirty').textContent=files[active]!==initialFiles[active]?'•':'';});
+$('#editor').addEventListener('input',()=>{if(!active)return;files[active]=$('#editor').value;workspaceViews?.refresh();if(active==='explore.py')invalidateModel();clearTaskAlert();renderCode();persist(); const tab=[...$('#editor-tabs [data-file]')].find(el=>el.dataset.file===active);if(tab)tab.querySelector('.editor-file-dirty').textContent=files[active]!==initialFiles[active]?'•':'';});
 $('#editor').addEventListener('scroll',syncScroll);
 let editorTabNavigation = false;
 $('#editor').addEventListener('keydown',e=>{if(e.key==='Escape')editorTabNavigation=true; if(e.key==='Tab' && !e.shiftKey && !editorTabNavigation){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if(e.key==='Tab')editorTabNavigation=false;if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
 $('#terminal-form').onsubmit=e=>{e.preventDefault();run($('#command').value);};
 $('#command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const terminal=terminalTabs.active;terminal.historyIndex=Math.max(0,Math.min(terminal.history.length,terminal.historyIndex+(e.key==='ArrowUp'?-1:1)));e.target.value=terminal.history[terminal.historyIndex]||'';}};
 $('#maximize-terminal').onclick=()=>{const expanded=$('.workspace').classList.toggle('terminal-expanded');$('#maximize-terminal').innerHTML=icon(expanded?'collapse':'expand');$('#maximize-terminal').setAttribute('aria-label',expanded?'Restore terminal':'Expand terminal');syncWorkspaceResize();};
-$('#toggle-explorer').onclick=()=>{const workspace=$('.workspace');const hidden=getComputedStyle($('.explorer')).display==='none';workspace.classList.toggle('hide-explorer',!hidden);workspace.classList.toggle('explorer-open',hidden);};
 $('#toggle-folder').onclick=()=>{const folder=$('#toggle-folder');const expanded=folder.getAttribute('aria-expanded')!=='true';folder.setAttribute('aria-expanded',String(expanded));$('#file-list').hidden=!expanded;folder.querySelector('[data-icon]').innerHTML=icon(expanded?'down':'next');};
-$('#show-help').onclick=()=>run('help');
-$('#show-changes').onclick=()=>{const changed=Object.keys(files).filter(name=>files[name]!==initialFiles[name]);dialog('Local changes',`<p>${changed.length?changed.map(escape).join('<br>'):'No files changed from the starter.'}</p><p>These are browser-local edits. Source changes to the prototype itself are tracked in GitHub.</p>`);};
-$('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<button class="lesson-choice" data-file="${escape(name)}" onclick="this.closest('dialog').close()">${escape(name)}</button>`).join(''));
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
 document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=editorTabs.open(name);renderFiles();persist();$('#dialog').close();}});
 document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);fitEditorInput();}});
@@ -155,6 +164,7 @@ $('#search-form').onsubmit=e=>{e.preventDefault();const q=$('#search').value.tri
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#search').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
 bindSidebarResize($('.lab-layout'), $('#resize-instructions'));
 const syncWorkspaceResize = bindWorkspaceResize($('.workspace'), $('#resize-workspace'));
+workspaceViews = bindWorkspaceViews($('.workspace'), {getFiles:()=>files,baseline:initialFiles,terminals:terminalTabs});
 renderLesson();renderFiles();renderSession();persist();
 setTimeout(() => {
   const panel = $('.lesson-panel');

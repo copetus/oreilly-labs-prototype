@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.26 — 2026-12-12
+
+- Center breadcrumb contents and align sidebar headings with the first activity icon.
+- Switch activity controls between exclusive Explorer, Search, Source Control, Terminal and Settings panes with local file search, change lists and terminal selection.
+- Animate instruction images from their source position into the lightbox and back, respecting reduced motion.
+- Add a functional outlined-circle/check step marker to the right of the step label, driven by existing required-command progress.
+
 ## 0.3.25 — 2026-12-12
 
 - Reveal terminal and editor tab close buttons on tab hover or keyboard focus only. Reserve their existing space while hidden to prevent layout shifts.

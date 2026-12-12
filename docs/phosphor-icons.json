@@ -25,6 +25,7 @@
     "user": "user-circle",
     "error": "x-circle",
     "warning": "warning",
-    "status-warning": "warning"
+    "status-warning": "warning",
+    "circle": "circle"
   }
 }

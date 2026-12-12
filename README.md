@@ -15,13 +15,13 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 ## Try the experience
 
 - Complete the three steps by running their executable blocks: three commands to explore files, two to run the ready-made model, and three to check parameter counts. No code editing is required.
-- Click a lesson image or diagram to expand it over the interface. Escape or clicking the overlay closes it; Enter/Space opens a focused image.
+- Click a lesson image or diagram to expand it over the interface. The image animates from its source into the centered lightbox and back, unless reduced motion is preferred. Escape or clicking the overlay closes it; Enter/Space opens a focused image.
 - Edit files, create a Python/Markdown/text file, or change editor font size. Explorer opens files as tabs; the X appears on tab hover or keyboard focus and closes only the viewer, preserving the file and its edits. Closed files can be reopened from Explorer. The open tab list persists on reload, including an empty editor. The editor input fits its content with 8px padding, growing and shrinking as text changes; larger files scroll within the available editor viewport.
 - Run `python explore.py` in the terminal to validate the example architecture.
 - Use the plus after the terminal tab group to append and select a terminal. Tabs retain separate output, command history, input drafts and scroll positions for the current page; files and lesson progress are shared. Left/Right and Home/End switch focused tabs. Added terminals reveal an X inside the label container on hover or keyboard focus, with its space always reserved; closing discards that terminal’s simulated session and selects a neighboring tab when needed. The original terminal remains available.
 - Try terminal commands `help`, `python --version`, `ls`, `pwd`, `cat README.md`, and `clear`. The lesson also includes supported `python -c` examples.
 - Change a layer size or activation and run again to see validation feedback.
-- Search lesson content or inspect local changes.
+- Search lessons from the header. Activity icons switch one sidebar between Explorer, file/content Search, Source Control, Terminal sessions and Settings. Changes and search results open files in the editor.
 - Drag the instructions/workspace boundary between 330–600px on desktop; focus it and use Left/Right or Home/End for keyboard resizing.
 - Use Escape then Tab to leave the code editor, or Shift+Tab to move backward; normal Tab still indents code.
 - Use Ctrl/Cmd+Enter to run the active file, Ctrl/Cmd+S to save, and `/` to focus search.
@@ -33,6 +33,8 @@ The Instructions pane shows sparse, static gray skeleton placeholders for 2.5 se
 ## Instruction components
 
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
+
+An outlined-circle marker beside the step heading changes to a check when that step’s required commands are complete, including restored progress. Editing the model revokes its step’s completion marker until a successful rerun.
 
 Each step requires successful execution of its own two or three commands before Continue or Finish. Repeating one command cannot complete the others. Commands may be clicked or entered in the terminal; `python3` is accepted as an alias. Failed runs do not satisfy tasks. Editing or restoring `explore.py` requires running that model again. The optional Copy to Editor example restores the ready-made model if it was changed. Incomplete tasks retain the existing inline warning; no progress badges were added.
 

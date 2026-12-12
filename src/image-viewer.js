@@ -8,6 +8,20 @@ export function bindImageViewer(root) {
   document.body.append(viewer);
   let opener;
   let previousOverflow;
+  let motion, closing = false;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const collapsedTransform = () => {
+    const source = opener.getBoundingClientRect(), target = viewer.getBoundingClientRect();
+    return `translate(${source.left-target.left}px,${source.top-target.top}px) scale(${source.width/target.width},${source.height/target.height})`;
+  };
+  const close = () => {
+    if (!viewer.open || closing) return;
+    if (reducedMotion() || !opener?.isConnected) { viewer.close(); return; }
+    closing = true;
+    motion?.cancel();
+    motion = viewer.animate([{transform:'none',opacity:1},{transform:collapsedTransform(),opacity:0}], {duration:220,easing:'cubic-bezier(.4,0,.8,.2)'});
+    motion.finished.then(() => viewer.close()).catch(() => {});
+  };
 
   const enhance = () => {
     root.querySelectorAll('img, svg[role="img"]').forEach(image => {
@@ -36,6 +50,8 @@ export function bindImageViewer(root) {
     document.documentElement.style.overflow = 'hidden';
     viewer.showModal();
     viewer.focus();
+    closing = false;
+    if (!reducedMotion()) motion = viewer.animate([{transform:collapsedTransform(),opacity:.8},{transform:'none',opacity:1}], {duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
   };
   const click = event => {
     const image = event.target.closest('[data-expand-image]');
@@ -49,9 +65,12 @@ export function bindImageViewer(root) {
   };
   viewer.addEventListener('click', event => {
     const bounds = viewer.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
   });
+  viewer.addEventListener('cancel', event => { event.preventDefault(); close(); });
   viewer.addEventListener('close', () => {
+    motion?.cancel();
+    closing = false;
     document.documentElement.style.overflow = previousOverflow;
     viewer.replaceChildren();
     if (opener?.isConnected) opener.focus({preventScroll: true});

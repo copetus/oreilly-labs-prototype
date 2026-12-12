@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = {
     'terminal': 'terminal', 'return': 'arrow-elbow-down-left',
-    'copy': 'copy', 'check': 'check', 'alert': 'warning-circle',
+    'copy': 'copy', 'check': 'check', 'circle': 'circle', 'alert': 'warning-circle',
     'feedback': 'chat', 'next': 'caret-right', 'previous': 'caret-left',
     'search': 'magnifying-glass', 'files': 'files', 'branch': 'git-branch',
     'settings': 'gear-six', 'plus': 'plus',

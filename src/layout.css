@@ -160,3 +160,26 @@
 /* Keep close-button space reserved, revealing the action on hover or keyboard focus. */
 .terminal-tab-close,.editor-file-close{visibility:hidden}
 .terminal-tab:is(:hover,:focus-within) .terminal-tab-close,.editor-file-tab:is(:hover,:focus-within) .editor-file-close{visibility:visible}
+
+/* Breadcrumb text and chevron share the same center line. */
+.breadcrumbs{align-items:center;line-height:24px}
+.breadcrumbs>[data-icon]{display:flex;align-items:center;line-height:1}
+/* The sidebar heading aligns with the first 57px activity button. */
+.lab-app .explorer-title{height:57px;min-height:57px;flex-shrink:0;padding:var(--space-0) var(--space-16)}
+.explorer-title #new-file[hidden]{display:none}
+.workspace-pane{min-height:0;overflow:auto;flex:1;padding:var(--space-8)}
+.workspace-pane[hidden]{display:none}
+.explorer-files{display:flex;flex-direction:column;padding:var(--space-0)}
+.workspace-pane input{width:100%;min-width:0;background:#22231f;color:#eee;border:1px solid #54564d;border-radius:4px;padding:var(--space-4) var(--space-8);font-size:var(--type-14)}
+.workspace-pane-list{display:flex;flex-direction:column;gap:var(--space-4)}
+.workspace-pane-list button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:var(--space-4) var(--space-8);font-size:var(--type-12);border-radius:8px}
+.workspace-pane-list button[aria-current=true]{background:#41433a;color:#fff}
+.workspace-pane p{margin:var(--space-8);font-size:var(--type-12)}
+.workspace-settings{font-size:var(--type-12)}
+.workspace-settings input{margin-top:var(--space-16)}
+#workspace-search-results{margin-top:var(--space-16)}
+/* The completion marker reports the existing per-step task gate. */
+.lesson-heading #step-title{display:flex;align-items:center;gap:var(--space-8)}
+.step-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;color:#85888b}
+.step-status[data-complete=true]{color:#2d8629}
+.instruction-image-viewer{transform-origin:top left}
