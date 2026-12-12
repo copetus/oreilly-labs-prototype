@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.12 — 2026-12-12
+
+- Add the shared 1px light gray border to executable commands, non-executable code blocks and inline code, preserving pressed and keyboard-focus states.
+
 ## 0.3.11 — 2026-12-12
 
 - Reduce terminal-close glyphs to 16px while preserving centered 40 × 32px hit areas.

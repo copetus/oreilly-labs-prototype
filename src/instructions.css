@@ -4,6 +4,8 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:var(--space-0);margin:var(--space-0);overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .instruction-command,.instruction-editor-action,.instruction-copy,.instruction-feedback{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);position:relative;border:1px solid transparent;border-radius:4px;color:var(--instruction-ink);transition:background-color .12s,border-color .12s;max-width:100%;filter:none!important}
 .instruction-command{background:var(--instruction-surface);padding:var(--space-8) var(--space-8);font:600 var(--type-14)/1.5 var(--font-code);text-align:left;align-items:flex-start}
+/* Shared light gray boundary for executable, block and inline code. */
+.instruction-command,.instruction-code-block,.instruction-inline-code,.lesson-content p>code{border:1px solid var(--instruction-border)}
 .instruction-command code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.instruction-command .instruction-icon{width:18px;height:20px;margin-top:var(--space-2)}
 .instruction-command:hover:not(:disabled){border-color:var(--instruction-border)}
 .instruction-command:disabled{color:var(--instruction-muted);cursor:not-allowed}
