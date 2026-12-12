@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.19 — 2026-12-12
+
+- Restore 4px right padding on closable terminal label groups, matching their 4px top and bottom insets.
+
 ## 0.3.18 — 2026-12-12
 
 - Anchor executable-command return icons to the final wrapped line at the lower right, preserving their single-line optical position and 18px size.
