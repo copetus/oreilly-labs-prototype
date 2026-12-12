@@ -1,3 +1,4 @@
+import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
 import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.9';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
@@ -9,6 +10,7 @@ import {lessonVersion, lessonSteps, restoreProgress, recordCommand, invalidateMo
 import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.2.24';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
+const fitEditorInput = bindEditorInputSize({editor:$('#editor'),highlight:$('#highlighted-code'),container:$('.code-stack')});
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const key = 'oreilly-labs-prototype-v2';
 let saved;
@@ -47,7 +49,7 @@ bindInstructionActions(document, {
   notify: toast
 });
 function colorize(text) { return text.split(/(#[^\n]*|'[^'\n]*'|"[^"\n]*"|\b(?:import|from|as|for|in|def|return|True|False|None)\b|\b\d+\b)/g).map(part=>{const cls=part.startsWith('#')?'comment':/^['"]/.test(part)?'string':/^(import|from|as|for|in|def|return|True|False|None)$/.test(part)?'keyword':/^\d+$/.test(part)?'number':'';return cls?`<span class="token-${cls}">${escape(part)}</span>`:escape(part);}).join(''); }
-function renderCode() { const code=$('#editor').value; $('#highlighted-code').innerHTML=active?.endsWith('.py')?colorize(code):escape(code); $('#line-numbers').innerHTML=code.split('\n').map((_,i)=>i+1).join('<br>'); syncScroll(); }
+function renderCode() { const code=$('#editor').value; $('#highlighted-code').innerHTML=active?.endsWith('.py')?colorize(code):escape(code); $('#line-numbers').innerHTML=code.split('\n').map((_,i)=>i+1).join('<br>'); fitEditorInput(); syncScroll(); }
 function syncScroll() { $('#highlighted-code').scrollTop=$('#editor').scrollTop; $('#highlighted-code').scrollLeft=$('#editor').scrollLeft; $('#line-numbers').scrollTop=$('#editor').scrollTop; }
 function renderFiles() {
   const fileIcon = name => `<span class="file-icon ${escape(name.split('.').at(-1))}">${icon(name.endsWith('.py')?'code':'text')}</span>`;
@@ -127,7 +129,7 @@ $('#show-changes').onclick=()=>{const changed=Object.keys(files).filter(name=>fi
 $('#find-file').onclick=()=>dialog('Open a file',Object.keys(files).map(name=>`<button class="lesson-choice" data-file="${escape(name)}" onclick="this.closest('dialog').close()">${escape(name)}</button>`).join(''));
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
 document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=editorTabs.open(name);renderFiles();persist();$('#dialog').close();}});
-document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);}});
+document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);fitEditorInput();}});
 function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); setCommandAvailability($('#lesson-content'), session.state === 'connected'); }
 function changeSession(event, elapsed = 1) {
   session = transitionSession(session, event, elapsed);

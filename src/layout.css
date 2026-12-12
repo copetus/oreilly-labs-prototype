@@ -151,3 +151,8 @@
 
 /* Terminal icon controls brighten their glyphs on hover. */
 .terminal-panel :is(.icon-button,.terminal-tab-close):hover:not(:disabled){color:#fff}
+
+/* Input and syntax overlay fit the code, capped by the editor viewport. */
+.lab-app .code-stack textarea,.lab-app .code-stack pre{inset:auto;top:var(--space-0);left:var(--space-0);padding:var(--space-8);box-sizing:border-box}
+.lab-app .code-stack textarea{width:auto;height:auto}
+.lab-app .editor-surface #line-numbers{padding-top:var(--space-8);padding-bottom:var(--space-8)}

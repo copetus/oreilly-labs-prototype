@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.24 — 2026-12-12
+
+- Size the editor input and highlighting overlay to their text content with 8px padding instead of stretching the input across the full canvas.
+- Recalculate for typing, file changes, fonts and pane resizing; cap at the editor viewport and retain synchronized scrolling and line numbers.
+
 ## 0.3.23 — 2026-12-12
 
 - Separate open editor tabs from Explorer files. Add X controls that close viewers without deleting files or edits; reopening from Explorer appends and selects the file.
