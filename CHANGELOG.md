@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.14 — 2026-12-12
+
+- Outline the active terminal tab’s rounded label container with a light 1px inset boundary, retaining the underline, hover states and existing dimensions.
+
 ## 0.3.13 — 2026-12-12
 
 - Lighten resting code borders to #e0e3e7 while retaining the darker #cacbd6 executable-command hover border.

@@ -128,3 +128,6 @@
 
 /* The close control remains distinct from its containing tab on hover. */
 .workspace .terminal-tab-close:hover:not(:disabled):not(:active){background:#56594d}
+
+/* Selection outlines only the rounded label container, without shifting tab geometry. */
+.workspace .terminal-tab.active .terminal-tab-label{box-shadow:inset 0 0 0 1px #cacbd6}
