@@ -124,7 +124,7 @@
 .workspace .terminal-tab-select{padding:var(--space-0);font:inherit;color:inherit;border-radius:4px}
 .workspace .terminal-tab-select:hover:not(:disabled):not(:active){background:transparent}
 .terminal-tab-close{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:8px;color:inherit}
-#terminal-tabs .terminal-tab:has(.terminal-tab-close) .terminal-tab-label{padding-top:var(--space-4);padding-bottom:var(--space-4);padding-right:var(--space-8)}
+#terminal-tabs .terminal-tab:has(.terminal-tab-close) .terminal-tab-label{padding-top:var(--space-4);padding-bottom:var(--space-4);padding-right:var(--space-0)}
 
 /* The close control remains distinct from its containing tab on hover. */
 .workspace .terminal-tab-close:hover:not(:disabled):not(:active){background:#56594d}

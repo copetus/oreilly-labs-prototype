@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.17 — 2026-12-12
+
+- Remove the extra right inset from closable terminal label groups, retaining the close button’s own 8px horizontal padding and hit area.
+
 ## 0.3.16 — 2026-12-12
 
 - Match the active terminal label-and-icon outline to the terminal control bar border (#44463f), reducing its visual prominence.
