@@ -24,3 +24,23 @@ test('new terminals append and select independently while preserving previous te
   store.select(999);
   assert.equal(store.active.id, 3);
 });
+
+test('closing terminals discards the closed session, preserves neighbors and never reuses identifiers', () => {
+  const store = createTerminalStore();
+  const second = store.add();
+  second.history.push('ls'); second.draft = 'pwd';
+  const third = store.add();
+  store.select(1);
+  assert.equal(store.close(second.id), true);
+  assert.equal(store.active.id, 1);
+  assert.deepEqual(second.history, []);
+  assert.equal(second.draft, '');
+  assert.equal(store.add().id, 4);
+  assert.equal(store.close(4), true);
+  assert.equal(store.active, third);
+  assert.equal(store.close(third.id), true);
+  assert.equal(store.active.id, 1);
+  assert.equal(store.close(1), false);
+  assert.equal(store.close(999), false);
+  assert.equal(store.tabs.length, 1);
+});

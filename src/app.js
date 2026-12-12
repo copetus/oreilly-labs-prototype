@@ -1,4 +1,4 @@
-import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.8';
+import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.9';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';

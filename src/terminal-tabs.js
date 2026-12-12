@@ -1,13 +1,28 @@
+import {icon} from './instructions.js?v=0.2.24';
+
 export function createTerminalStore() {
   const tabs = [{id:1, label:'Terminal', history:[], historyIndex:0, draft:'', scroll:0}];
   let active = tabs[0];
+  let nextId = 2;
   return {
     tabs,
     get active() { return active; },
     add() {
-      active = {id:tabs.length + 1, label:`Terminal ${tabs.length + 1}`, history:[], historyIndex:0, draft:'', scroll:0};
+      const id = nextId++;
+      active = {id, label:`Terminal ${id}`, history:[], historyIndex:0, draft:'', scroll:0};
       tabs.push(active);
       return active;
+    },
+    close(id) {
+      const index = tabs.findIndex(tab => tab.id === id);
+      if (index < 0 || id === 1) return false;
+      const [closed] = tabs.splice(index, 1);
+      if (active === closed) active = tabs[Math.min(index, tabs.length - 1)];
+      closed.history.length = 0;
+      closed.historyIndex = 0;
+      closed.draft = '';
+      closed.scroll = 0;
+      return true;
     },
     select(id) {
       active = tabs.find(tab => tab.id === id) || active;
@@ -28,10 +43,13 @@ export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
   }
   function render(focus = false) {
     list.replaceChildren(...store.tabs.map(tab => {
+      const container = document.createElement('div');
+      container.className = `terminal-tab${tab === store.active ? ' active' : ''}`;
+      container.dataset.terminal = String(tab.id);
       const button = document.createElement('button');
       button.type = 'button';
       button.id = tab.id === 1 ? 'terminal-tab' : `terminal-tab-${tab.id}`;
-      button.className = `terminal-tab${tab === store.active ? ' active' : ''}`;
+      button.className = 'terminal-tab-select';
       button.dataset.terminal = String(tab.id);
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-selected', String(tab === store.active));
@@ -39,9 +57,19 @@ export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
       button.tabIndex = tab === store.active ? 0 : -1;
       const label = document.createElement('span');
       label.className = 'terminal-tab-label';
-      label.textContent = tab.label;
-      button.append(label);
-      return button;
+      button.textContent = tab.label;
+      label.append(button);
+      if (tab.id !== 1) {
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'terminal-tab-close';
+        close.dataset.closeTerminal = String(tab.id);
+        close.setAttribute('aria-label', `Close ${tab.label}`);
+        close.innerHTML = icon('close');
+        label.append(close);
+      }
+      container.append(label);
+      return container;
     }));
     const selected = list.querySelector('[aria-selected="true"]');
     output.setAttribute('aria-labelledby', selected.id);
@@ -64,10 +92,20 @@ export function bindTerminalTabs({list, addButton, output, input, onCreate}) {
     onCreate();
   });
   list.addEventListener('click', event => {
+    const close = event.target.closest('[data-close-terminal]');
+    if (close) {
+      save();
+      const id = Number(close.dataset.closeTerminal);
+      store.close(id);
+      buffers.delete(id);
+      render(true);
+      return;
+    }
     const button = event.target.closest('[data-terminal]');
     if (button) select(Number(button.dataset.terminal));
   });
   list.addEventListener('keydown', event => {
+    if (!event.target.closest('[role="tab"]')) return;
     const index = store.tabs.indexOf(store.active);
     const next = {ArrowLeft:(index + store.tabs.length - 1) % store.tabs.length, ArrowRight:(index + 1) % store.tabs.length, Home:0, End:store.tabs.length - 1}[event.key];
     if (next === undefined) return;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.9 — 2026-12-12
+
+- Add an accessible X control inside each added terminal’s label container. Closing discards its simulated output, history and draft, while retaining other sessions and selecting a neighbor if the active terminal closes.
+- Keep terminal identifiers unique after removal and addition; retain the original terminal.
+
 ## 0.3.8 — 2026-12-12
 
 - Add a bold Phosphor plus control after the terminal tabs with the existing dark hover treatment.
