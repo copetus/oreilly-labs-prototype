@@ -18,6 +18,7 @@ Open http://127.0.0.1:4173. Run `npm run check` and `npm test` for validation.
 - Click a lesson image or diagram to expand it over the interface. Escape or clicking the overlay closes it; Enter/Space opens a focused image.
 - Edit files, create a Python/Markdown/text file, or change editor font size.
 - Run `python explore.py` in the terminal to validate the example architecture.
+- Use the plus after the terminal tab group to append and select a terminal. Tabs retain separate output, command history, input drafts and scroll positions for the current page; files and lesson progress are shared. Left/Right and Home/End switch focused tabs.
 - Try terminal commands `help`, `python --version`, `ls`, `pwd`, `cat README.md`, and `clear`. The lesson also includes supported `python -c` examples.
 - Change a layer size or activation and run again to see validation feedback.
 - Search lesson content or inspect local changes.

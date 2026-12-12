@@ -110,3 +110,13 @@
 
 /* Larger tab label, with separate hover surface and centered active marker. */
 @media(min-height:551px){.lab-app .terminal-header,.lab-app .terminal-tab{height:64px}}
+
+/* New terminals append before the add control; long tab groups scroll internally. */
+.terminal-header>.terminal-tab-group{gap:var(--space-0);min-width:0;flex:0 1 auto}
+#terminal-tabs{display:flex;align-items:center;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#terminal-tabs::-webkit-scrollbar{display:none}
+#terminal-tabs .terminal-tab{flex-shrink:0;white-space:nowrap}
+#add-terminal{flex-shrink:0}
+.terminal-header>div:last-child{flex-shrink:0}
+/* Keep keyboard outlines inside the scrolling tab group. */
+.workspace #terminal-tabs .terminal-tab:focus-visible{outline-offset:calc(-1 * var(--space-2))}

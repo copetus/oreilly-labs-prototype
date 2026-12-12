@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="src/style.css?v=0.3.5">
   <link rel="stylesheet" href="src/instructions.css?v=0.3.7">
   <link rel="stylesheet" href="src/session.css?v=0.2.24">
-  <link rel="stylesheet" href="src/layout.css?v=0.3.7">
+  <link rel="stylesheet" href="src/layout.css?v=0.3.8">
   <link rel="stylesheet" href="src/icons.css?v=0.2.36">
 </head>
 <body class="lab-app">
@@ -34,7 +34,7 @@
         <div class="editor-area"><div id="editor-tabs" class="editor-tabs"></div><div class="breadcrumbs">tensorflow-lab <span data-icon="next" aria-hidden="true"></span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div></div>
       </div>
       <div class="status-bar"><div id="resize-workspace" role="separator" aria-label="Resize IDE and terminal" aria-orientation="horizontal" tabindex="0"></div><span class="status-icons"><span data-icon="error" aria-hidden="true"></span><span data-icon="warning" aria-hidden="true"></span></span></div>
-      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div><button class="terminal-tab active" id="terminal-tab"><span class="terminal-tab-label">Terminal</span></button></div><div><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal"><span data-icon="expand"></span></button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command">$</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form></section>
+      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div class="terminal-tab-group"><div id="terminal-tabs" role="tablist" aria-label="Terminals"></div><button type="button" id="add-terminal" class="icon-button" aria-label="Add terminal"><span data-icon="plus"></span></button></div><div><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal"><span data-icon="expand"></span></button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command">$</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form></section>
     </section>
   </main>
   <header class="global-header">
@@ -46,6 +46,6 @@
   </header>
   <div id="toast" role="status"></div>
   <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
-  <script type="module" src="src/app.js?v=0.3.6"></script>
+  <script type="module" src="src/app.js?v=0.3.8"></script>
 </body>
 </html>

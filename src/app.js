@@ -1,3 +1,4 @@
+import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.8';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
 import {bindImageViewer} from './image-viewer.js?v=0.2.16';
@@ -25,7 +26,8 @@ const requestedSeconds = secondsParam !== null && secondsParam.trim() !== '' ? N
 let session = startSession({state: forcedStatus || 'connecting', requestedSeconds});
 let connectionTimeout;
 let lastTick = Date.now();
-let completed = isLabComplete(taskProgress), history = [], historyIndex = 0, toastTimeout;
+let completed = isLabComplete(taskProgress), toastTimeout;
+const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome')});
 function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
 function showTaskAlert() { $('#task-message').innerHTML=taskAlert(); }
@@ -51,7 +53,8 @@ function terminalMode() { $('#terminal-form').hidden=false; }
 function run(command) {
   terminalMode();
   if (!command.trim() || session.state !== 'connected') return;
-  history.push(command); historyIndex=history.length;
+  const terminal = terminalTabs.active;
+  terminal.history.push(command); terminal.historyIndex=terminal.history.length;
   appendOutput(`$ ${command}`,'command-line');
   const result=execute(command,files);
   if (result.clear) $('#terminal-output').replaceChildren();
@@ -86,7 +89,7 @@ $('#editor').addEventListener('scroll',syncScroll);
 let editorTabNavigation = false;
 $('#editor').addEventListener('keydown',e=>{if(e.key==='Escape')editorTabNavigation=true; if(e.key==='Tab' && !e.shiftKey && !editorTabNavigation){e.preventDefault();const el=e.target,start=el.selectionStart,end=el.selectionEnd;el.setRangeText('    ',start,end,'end');el.dispatchEvent(new Event('input'));}if(e.key==='Tab')editorTabNavigation=false;if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run(`python ${active}`);}});
 $('#terminal-form').onsubmit=e=>{e.preventDefault();run($('#command').value);};
-$('#command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(e.key==='ArrowUp'?-1:1)));e.target.value=history[historyIndex]||'';}};
+$('#command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const terminal=terminalTabs.active;terminal.historyIndex=Math.max(0,Math.min(terminal.history.length,terminal.historyIndex+(e.key==='ArrowUp'?-1:1)));e.target.value=terminal.history[terminal.historyIndex]||'';}};
 $('#maximize-terminal').onclick=()=>{const expanded=$('.workspace').classList.toggle('terminal-expanded');$('#maximize-terminal').innerHTML=icon(expanded?'collapse':'expand');$('#maximize-terminal').setAttribute('aria-label',expanded?'Restore terminal':'Expand terminal');syncWorkspaceResize();};
 $('#toggle-explorer').onclick=()=>{const workspace=$('.workspace');const hidden=getComputedStyle($('.explorer')).display==='none';workspace.classList.toggle('hide-explorer',!hidden);workspace.classList.toggle('explorer-open',hidden);};
 $('#toggle-folder').onclick=()=>{const folder=$('#toggle-folder');const expanded=folder.getAttribute('aria-expanded')!=='true';folder.setAttribute('aria-expanded',String(expanded));$('#file-list').hidden=!expanded;folder.querySelector('[data-icon]').innerHTML=icon(expanded?'down':'next');};

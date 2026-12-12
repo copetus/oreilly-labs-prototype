@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8 — 2026-12-12
+
+- Add a bold Phosphor plus control after the terminal tabs with the existing dark hover treatment.
+- Append/select new terminals and preserve each tab’s output, history, draft and scroll position. Support keyboard tab switching and horizontal overflow without expanding the layout.
+
 ## 0.3.7 — 2026-12-12
 
 - Increase terminal tab labels to 16px with 8px vertical / 16px horizontal inner padding and a larger outer tab.
