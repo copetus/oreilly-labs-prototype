@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.22 — 2026-12-12
+
+- Turn terminal add, close and expand/restore glyphs white on hover, retaining their existing background treatments.
+
 ## 0.3.21 — 2026-12-12
 
 - Match non-executable code block corners to the executable commands’ 8px radius.

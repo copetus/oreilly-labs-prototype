@@ -139,3 +139,6 @@
 .workspace .editor-tabs button.selected{background:#1f1f1f;color:#ccc;border-radius:8px 8px 0 0;box-shadow:none}
 .workspace .editor-tabs button:hover:not(:disabled):not(:active){background:#343434;border-radius:8px 8px 0 0}
 .workspace .editor-tabs button.selected:hover:not(:disabled):not(:active){background:#1f1f1f}
+
+/* Terminal icon controls brighten their glyphs on hover. */
+.terminal-panel :is(.icon-button,.terminal-tab-close):hover:not(:disabled){color:#fff}
