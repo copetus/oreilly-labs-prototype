@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.20 — 2026-12-12
+
+- Match the supplied VS Code file-tab presentation: muted inactive tabs on a continuous strip, brighter active text, rounded active top corners and a matching editor surface.
+- Remove the blue active-tab accent and hard tab dividers; use the shared 14px text token and retain file switching and dark hover states.
+
 ## 0.3.19 — 2026-12-12
 
 - Restore 4px right padding on closable terminal label groups, matching their 4px top and bottom insets.
