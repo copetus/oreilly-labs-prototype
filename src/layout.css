@@ -115,7 +115,7 @@
 .terminal-header>.terminal-tab-group{gap:var(--space-0);min-width:0;flex:0 1 auto}
 #terminal-tabs{display:flex;align-items:center;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 #terminal-tabs::-webkit-scrollbar{display:none}
-#terminal-tabs .terminal-tab{flex-shrink:0;white-space:nowrap}
+#terminal-tabs .terminal-tab{flex-shrink:0;white-space:nowrap;padding-left:var(--space-6);padding-right:var(--space-6)}
 #add-terminal{flex-shrink:0}
 .terminal-header>div:last-child{flex-shrink:0}
 /* Keep keyboard outlines inside the scrolling tab group. */
@@ -180,6 +180,20 @@
 #workspace-search-results{margin-top:var(--space-16)}
 /* The completion marker reports the existing per-step task gate. */
 .lesson-heading #step-title{display:flex;align-items:center;gap:var(--space-8)}
-.step-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;color:#85888b}
+.step-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;color:#d1d3d6}
 .step-status[data-complete=true]{color:#2d8629}
 .instruction-image-viewer{transform-origin:top left}
+
+/* Task feedback floats over the content without moving the footer or lesson. */
+.lesson-content-region{position:relative;display:flex;flex-direction:column;flex:1 1 0;min-height:0;min-width:0}
+.lab-app #task-message{position:absolute;z-index:2;left:var(--space-16);right:var(--space-16);bottom:var(--space-8);pointer-events:none}
+.lab-app #task-message:not(:empty){padding:var(--space-0)}
+.lab-app #task-message .instruction-alert{margin:var(--space-0);box-shadow:0 4px 16px #0002;animation:task-alert-shake 360ms ease-in-out}
+@keyframes task-alert-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(calc(-1 * var(--space-4)))}40%,80%{transform:translateX(var(--space-4))}}
+@media(prefers-reduced-motion:reduce){.lab-app #task-message .instruction-alert{animation:none}}
+
+/* Feedback wipes down across the full content viewport before fading out. */
+.instruction-task-pulse{position:absolute;inset:var(--space-0);z-index:1;pointer-events:none;opacity:0;background:linear-gradient(to bottom,#ef5b5b54 0%,#f58b8b00 76%,#ffb5b542 100%)}
+
+/* Standard dialogs begin one fifth of the viewport down; tall dialogs scroll. */
+#dialog{inset:20dvh var(--space-0) auto;margin:var(--space-0) auto;max-height:calc(80dvh - var(--space-16));overflow:auto}

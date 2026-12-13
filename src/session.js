@@ -1,4 +1,4 @@
-import { icon } from './instructions.js?v=0.2.24';
+import { icon } from './instructions.js?v=0.3.29';
 
 export const sessionDuration = 600;
 
@@ -42,5 +42,15 @@ export function sessionStatus(session) {
   const symbol = ['disconnected', 'expired'].includes(session.state)
     ? icon('status-warning')
     : `<span class="session-symbol ${session.state === 'connecting' ? 'session-spinner' : session.state === 'expired' ? 'session-ring' : 'session-dot'}" aria-hidden="true"></span>`;
-  return `<span class="session-status" data-state="${session.state}" role="${session.state === 'connected' ? 'timer' : 'status'}" aria-live="${session.state === 'connected' ? 'off' : 'polite'}"${session.state === 'connected' ? ' aria-label="Connected"' : ''}>${symbol}<span>${labels[session.state]}</span></span>`;
+  return `<span class="session-status" data-state="${session.state}" role="${session.state === 'connected' ? 'timer' : 'status'}" aria-live="${session.state === 'connected' ? 'off' : 'polite'}"${session.state === 'connected' ? ' aria-label="Connected"' : ''}><span class="session-readout">${symbol}<span data-session-time>${labels[session.state]}</span></span><button type="button" class="session-restart" aria-label="Restart lab" title="Restart lab">${icon('restart')}</button></span>`;
+}
+
+/** Clear only this lab's saved work, and discard status simulation overrides. */
+export function resetSavedLab(storage, href) {
+  storage.removeItem('oreilly-labs-prototype-v2');
+  storage.removeItem('oreilly-labs-prototype-v1');
+  const url = new URL(href);
+  url.searchParams.delete('status');
+  url.searchParams.delete('seconds');
+  return url.href;
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSession, startSession, transitionSession, formatTime, sessionStatus} from '../src/session.js';
+import {createSession, startSession, transitionSession, formatTime, sessionStatus, resetSavedLab} from '../src/session.js';
 
 test('connecting and disconnected do not consume session time',()=>{
   for(const state of ['connecting','disconnected']) {
@@ -59,4 +59,14 @@ test('new sessions last ten minutes and legacy timers cannot exceed that limit',
   assert.equal(startSession({savedRemaining:3540}).remaining,600);
   assert.equal(startSession({requestedSeconds:3540}).remaining,600);
   assert.equal(formatTime(startSession().remaining),'10:00');
+});
+
+test('restart clears current and legacy lab work without deleting unrelated browser data',()=>{
+  const values=new Map([['oreilly-labs-prototype-v2','saved files and progress'],['oreilly-labs-prototype-v1','legacy progress'],['lab-feedback','keep this']]);
+  const href=resetSavedLab({removeItem:key=>values.delete(key)},'https://example.com/lab/?v=0.3.29&status=expired&seconds=0#lesson');
+  assert.deepEqual([...values],[['lab-feedback','keep this']]);
+  assert.equal(href,'https://example.com/lab/?v=0.3.29#lesson');
+  const badge=sessionStatus(startSession());
+  assert.match(badge,/aria-label="Restart lab"/);
+  assert.equal(startSession().remaining,600);
 });

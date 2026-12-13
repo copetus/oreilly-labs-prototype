@@ -159,3 +159,11 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 .skeleton-content .skeleton-bar{width:100%;height:14px}
 .skeleton-content .skeleton-short{width:39%;margin-top:var(--space-16)}
 .is-loading .lesson-footer::after{content:"";display:block;width:94px;height:24px;border-radius:999px;background:#ececec;margin-left:auto}
+
+/* Code blocks retain their roomier inset; code text matches commands. */
+.instruction-code-block{padding:var(--space-16)}
+.instruction-command,.instruction-code-block pre{font-size:var(--type-14)}
+
+/* Compact feedback, with an optical inset for the leading success icon. */
+#toast{padding:var(--space-4) var(--space-8)}
+#toast.success{padding-left:var(--space-4)}

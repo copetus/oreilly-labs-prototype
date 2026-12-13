@@ -7,8 +7,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = {
-    'terminal': 'terminal', 'return': 'arrow-elbow-down-left',
-    'copy': 'copy', 'check': 'check', 'circle': 'circle', 'alert': 'warning-circle',
+    'restart': 'arrow-clockwise', 'terminal': 'terminal', 'return': 'arrow-elbow-down-left',
+    'copy': 'copy', 'check': 'check', 'step-check': 'check-circle', 'alert': 'warning-circle',
     'feedback': 'chat', 'next': 'caret-right', 'previous': 'caret-left',
     'search': 'magnifying-glass', 'files': 'files', 'branch': 'git-branch',
     'settings': 'gear-six', 'plus': 'plus',
@@ -29,8 +29,8 @@ base = f'https://raw.githubusercontent.com/phosphor-icons/core/{revision}'
 
 def download(item):
     alias, name = item
-    weight = 'bold'
-    filename = f'{name}-bold.svg'
+    weight = 'fill' if alias == 'step-check' else 'bold'
+    filename = f'{name}-{weight}.svg'
     svg = fetch(f'{base}/assets/{weight}/{filename}').strip()
     root = ET.fromstring(svg)
     if root.tag != '{http://www.w3.org/2000/svg}svg':
@@ -50,6 +50,6 @@ license_text = fetch(f'{base}/LICENSE')
 (ROOT / 'docs/PHOSPHOR-LICENSE.txt').write_text(license_text)
 (ROOT / 'docs/phosphor-icons.json').write_text(json.dumps({
     'repository': 'https://github.com/phosphor-icons/core',
-    'revision': revision, 'weight': 'bold', 'icons': ICONS,
+    'revision': revision, 'weight': 'bold', 'weightOverrides': {'step-check': 'fill'}, 'icons': ICONS,
 }, indent=2) + '\n')
 print(f'Imported {len(icons)} selected SVGs at {revision}.')

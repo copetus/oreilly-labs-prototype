@@ -34,7 +34,7 @@ The Instructions pane shows sparse, static gray skeleton placeholders for 2.5 se
 
 Open [the component preview](components.html) to review command buttons, editor and clipboard copying, YAML highlighting, task warnings, feedback, keyboard hints, and navigation. The same components are used in the mock lab. See [the component API](docs/instruction-components.md) to compose new lessons from reusable content blocks.
 
-An outlined-circle marker beside the step heading changes to a check when that step’s required commands are complete, including restored progress. Editing the model revokes its step’s completion marker until a successful rerun.
+A muted filled check beside the step heading turns green when that step’s required commands are complete, including restored progress. Editing the model revokes its step’s completion marker until a successful rerun.
 
 Each step requires successful execution of its own two or three commands before Continue or Finish. Repeating one command cannot complete the others. Commands may be clicked or entered in the terminal; `python3` is accepted as an alias. Failed runs do not satisfy tasks. Editing or restoring `explore.py` requires running that model again. The optional Copy to Editor example restores the ready-made model if it was changed. Incomplete tasks retain the existing inline warning; no progress badges were added.
 
@@ -76,7 +76,7 @@ The favicon uses the supplied [O’Reilly SVG from Worldvectorlogo](https://cdn.
 
 ## Icons
 
-The UI uses only the selected bold SVGs from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies current-color styling and decorative accessibility attributes. `src/icons.css` enforces the shared 24 × 24px icon footprint, with the explicit size exceptions recorded in AGENTS.md. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
+The UI uses only the selected bold SVGs and the explicitly requested filled step check from [Phosphor Icons](https://phosphoricons.com/), bundled locally in `src/phosphor-icons.js`. There is no icon font, CDN runtime, or full-library dependency. `docs/phosphor-icons.json` records the exact source revision and selected names; the MIT license is retained in `docs/PHOSPHOR-LICENSE.txt`. The shared `icon(name)` renderer supplies current-color styling and decorative accessibility attributes. `src/icons.css` enforces the shared 24 × 24px icon footprint, with the explicit size exceptions recorded in AGENTS.md. To refresh the subset from upstream, run `python3 scripts/vendor-icons.py` and review the resulting diff.
 
 ## Deployment and change tracking
 
@@ -89,3 +89,7 @@ The reference branding is reproduced for prototype evaluation. This project is a
 ## Annotated requirements audit
 
 See [the LAB audit and verification report](docs/lab-requirements-audit.md) for the baseline classifications, scoped changes, repository-precedence exceptions and deferred items against [the requirements brief](docs/figma-implementation-brief.md). Command affordances follow simulated session readiness; no external execution resource is required.
+
+The restart icon inside the session pill opens a confirmation dialog. Cancel preserves the lab; Restart lab clears this lab’s saved progress and file changes, reloads the default workspace and terminal, and starts a fresh ten-minute session. It also removes status/time simulation parameters while preserving unrelated browser data.
+
+Open `animation-playground.html` for an isolated wireframe to tune the task feedback wipe. Adjust direction, wipe/hold/fade timing, easing, three colors and their opacity, and the middle gradient position. Replay or click Continue to preview, then Copy settings to share the exact JSON configuration. Reset settings returns to the current lab defaults. The preview and lab share `src/task-feedback.js`; the playground does not modify lab settings or progress. Its explicit replay control allows motion inspection even if the system requests reduced motion, while the lab continues respecting that preference.

@@ -26,6 +26,10 @@
     "error": "x-circle",
     "warning": "warning",
     "status-warning": "warning",
-    "circle": "circle"
+    "step-check": "check-circle",
+    "restart": "arrow-clockwise"
+  },
+  "weightOverrides": {
+    "step-check": "fill"
   }
 }

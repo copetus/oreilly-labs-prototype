@@ -23,3 +23,8 @@
 
 /* Editor close icons follow the terminal close glyph size and hit area. */
 .editor-file-close{--icon-size:16px}
+
+/* Compact copy actions share one height; the icon-only action stays square. */
+.instruction-code-actions{--code-action-size:calc(max(18px, var(--code-action-font-size) * 1.4) + var(--space-2) * 2 + 2px)}
+.instruction-editor-action{min-height:var(--code-action-size);padding-top:var(--space-2);padding-bottom:var(--space-2)}
+.instruction-code-actions .instruction-copy{width:var(--code-action-size);height:var(--code-action-size);padding:var(--space-2)}

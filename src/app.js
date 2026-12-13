@@ -1,3 +1,4 @@
+import {playTaskFeedback} from './task-feedback.js?v=0.3.46';
 import {bindWorkspaceViews} from './workspace-views.js?v=0.3.26';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
@@ -5,10 +6,10 @@ import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.26';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
 import {bindImageViewer} from './image-viewer.js?v=0.3.26';
-import {startSession, transitionSession, sessionStatus, sessionStates} from './session.js?v=0.3.3';
+import {startSession, transitionSession, sessionStatus, sessionStates, formatTime, resetSavedLab} from './session.js?v=0.3.29';
 import { initialFiles, execute } from './lab.js?v=0.3.0';
 import {lessonVersion, lessonSteps, restoreProgress, recordCommand, invalidateModelProgress, isStepComplete, isLabComplete} from './lesson.js?v=0.3.0';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.3.26';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.3.29';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const fitEditorInput = bindEditorInputSize({editor:$('#editor'),highlight:$('#highlighted-code'),container:$('.code-stack')});
@@ -34,10 +35,18 @@ let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), toastTimeout;
 let workspaceViews;
 const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome'),onChange:()=>workspaceViews?.refresh()});
-function persist() { try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
+let restarting = false;
+function persist() { if(restarting)return; try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
-function showTaskAlert() { $('#task-message').innerHTML=taskAlert(); }
-function clearTaskAlert() { $('#task-message').replaceChildren(); }
+let taskPulse;
+function showTaskAlert() {
+  $('#task-message').innerHTML=taskAlert();
+  taskPulse?.cancel();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    taskPulse=playTaskFeedback($('.instruction-task-pulse'));
+  }
+}
+function clearTaskAlert() { taskPulse?.cancel(); $('#task-message').replaceChildren(); }
 const network = `<svg class="network" viewBox="0 0 360 175" role="img" aria-label="Three RGB inputs connect to three hidden neurons and one output neuron"><g>${[48,88,128].flatMap(y=>[48,88,128].map(z=>`<line x1="65" y1="${y}" x2="180" y2="${z}"/>`)).join('')}${[48,88,128].map(y=>`<line x1="180" y1="${y}" x2="295" y2="88"/>`).join('')}</g>${[65,180].flatMap(x=>[48,88,128].map(y=>`<circle cx="${x}" cy="${y}" r="12"/>`)).join('')}<circle class="output" cx="295" cy="88" r="16"/><text x="39" y="160">RGB inputs</text><text x="145" y="160">ReLU layer</text><text x="265" y="160">Sigmoid</text></svg>`;
 const steps = lessonSteps.map(lesson => ({...lesson,html:`${lesson.diagram ? network : ''}${renderBlocks(lesson.blocks)}`}));
 function invalidateModel() { taskProgress = invalidateModelProgress(taskProgress); completed = isLabComplete(taskProgress); renderStepStatus(); }
@@ -48,7 +57,7 @@ function renderStepStatus() {
   if (status.getAttribute('aria-label') === label) return;
   status.setAttribute('aria-label', label);
   status.dataset.complete = String(done);
-  status.innerHTML = icon(done ? 'check' : 'circle');
+  status.innerHTML = icon('step-check');
 }
 function renderNavigation() { $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:step===2?'Finish':'Continue',finish:step===2}); $('#previous').hidden=step===0; }
 function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').innerHTML=`<span>${escape(s.title)}</span><span id="step-status" class="step-status" role="img" aria-live="polite"></span>`; renderStepStatus(); $('#lesson-content').innerHTML=s.html; renderNavigation(); setCommandAvailability($('#lesson-content'), session.state === 'connected'); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
@@ -139,7 +148,7 @@ $('#toggle-folder').onclick=()=>{const folder=$('#toggle-folder');const expanded
 $('#new-file').onclick=()=>dialog('Create a file','<label for="filename">Filename</label><input id="filename" placeholder="experiment.py"><button id="create-file" class="primary">Create file</button>');
 document.addEventListener('click',e=>{if(e.target.id==='create-file'){const name=$('#filename').value.trim();if(!/^[a-zA-Z0-9_-]+\.(py|md|txt)$/.test(name)){toast('Use a .py, .md, or .txt filename without spaces.');return;}if(name in files){toast('A file with that name already exists.');return;}files[name]='';active=editorTabs.open(name);renderFiles();persist();$('#dialog').close();}});
 document.addEventListener('input',e=>{if(e.target.id==='font-size'){const size=[12,14,16,24,32,48][Number(e.target.value)];$('.editor-surface').style.fontSize=`var(--type-${size})`;e.target.setAttribute('aria-valuetext',`${size} pixels`);fitEditorInput();}});
-function renderSession() { $('#session-indicator').innerHTML = sessionStatus(session); setCommandAvailability($('#lesson-content'), session.state === 'connected'); }
+function renderSession() { const pill=$('#session-indicator .session-status'); if(pill?.dataset.state===session.state && session.state==='connected') pill.querySelector('[data-session-time]').textContent=formatTime(session.remaining); else $('#session-indicator').innerHTML = sessionStatus(session); setCommandAvailability($('#lesson-content'), session.state === 'connected'); }
 function changeSession(event, elapsed = 1) {
   session = transitionSession(session, event, elapsed);
   renderSession();
@@ -174,3 +183,23 @@ setTimeout(() => {
 }, 2500);
 if (!forcedStatus) connectSession();
 appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');
+
+$('#session-indicator').addEventListener('click', event => {
+  if (!event.target.closest('.session-restart')) return;
+  dialog('Restart lab?', '<p>Start again from step 1 with a fresh 10-minute session. Your progress and file changes will be cleared.</p><div class="restart-dialog-actions"><button type="button" id="cancel-restart" autofocus>Cancel</button><button type="button" id="confirm-restart" class="primary">Restart lab</button></div>');
+  $('#cancel-restart').focus();
+});
+document.addEventListener('click', event => {
+  const button=event.target.closest('button');
+  if (button?.id==='cancel-restart') $('#dialog').close();
+  if (button?.id!=='confirm-restart') return;
+  try {
+    restarting=true;
+    const url=resetSavedLab(localStorage, location.href);
+    location.replace(url);
+  } catch {
+    restarting=false;
+    $('#dialog').close();
+    toast('Unable to restart the lab. Please try again.');
+  }
+});

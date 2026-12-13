@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task feedback animation controls</title>
+  <link rel="icon" href="src/assets/oreilly-favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/typography.css"><link rel="stylesheet" href="src/spacing.css">
+  <link rel="stylesheet" href="src/animation-playground.css?v=0.3.45">
+</head>
+<body>
+  <header><div><h1>Task feedback animation</h1><p>Adjust the wireframe, replay it, then copy your settings.</p></div><a href="./">Back to lab</a></header>
+  <main>
+    <form id="animation-controls" aria-label="Animation settings">
+      <fieldset><legend>Motion</legend>
+        <label>Direction<select name="direction"><option value="down">Top to bottom</option><option value="up">Bottom to top</option></select></label>
+        <label>Wipe duration <output for="wipeMs"></output><input id="wipeMs" name="wipeMs" type="range" min="100" max="3000" step="20"></label>
+        <label>Hold at full height <output for="holdMs"></output><input id="holdMs" name="holdMs" type="range" min="0" max="2000" step="20"></label>
+        <label>Fade duration <output for="fadeMs"></output><input id="fadeMs" name="fadeMs" type="range" min="100" max="2000" step="20"></label>
+        <label>Easing<select name="easing"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in and out</option></select></label>
+      </fieldset>
+      <fieldset><legend>Gradient</legend><p>Start is the edge where the wipe begins.</p>
+        <div class="color-row"><label>Start color<input type="color" name="startColor" aria-label="Start color"></label><label>Opacity <output for="startOpacity"></output><input id="startOpacity" name="startOpacity" type="range" min="0" max="100"></label></div>
+        <div class="color-row"><label>Middle color<input type="color" name="middleColor" aria-label="Middle color"></label><label>Opacity <output for="middleOpacity"></output><input id="middleOpacity" name="middleOpacity" type="range" min="0" max="100"></label></div>
+        <label>Middle position <output for="middleStop"></output><input id="middleStop" name="middleStop" type="range" min="1" max="99"></label>
+        <div class="color-row"><label>End color<input type="color" name="endColor" aria-label="End color"></label><label>Opacity <output for="endOpacity"></output><input id="endOpacity" name="endOpacity" type="range" min="0" max="100"></label></div>
+      </fieldset>
+      <div class="actions"><button type="button" id="replay">Replay</button><button type="button" id="reset">Reset settings</button></div>
+      <p id="total-time"></p>
+      <label for="animation-spec">Your animation settings</label><textarea id="animation-spec" readonly spellcheck="false"></textarea>
+      <div class="actions"><button type="button" id="copy-settings">Copy settings</button><span id="copy-status" role="status"></span></div>
+    </form>
+    <section class="preview" aria-label="Instructions wireframe preview">
+      <div class="preview-heading"><span class="skeleton short"></span><h2>Instructions pane</h2><span class="skeleton medium"></span></div>
+      <div class="preview-region">
+        <div class="preview-scroll" tabindex="0" aria-label="Scrollable preview content">
+          <div class="wire-paragraph"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton medium"></span></div>
+          <div class="wire-code">python --version</div>
+          <div class="wire-paragraph"><span class="skeleton"></span><span class="skeleton medium"></span></div>
+          <div class="wire-code">python explore.py</div>
+          <div class="wire-paragraph"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton short"></span></div>
+          <div class="wire-code">model.summary()</div>
+          <div class="wire-paragraph"><span class="skeleton"></span><span class="skeleton medium"></span></div>
+        </div>
+        <div class="feedback-overlay" aria-hidden="true"></div>
+        <div id="preview-alert" role="status">Please complete the task before proceeding</div>
+      </div>
+      <footer><button type="button" id="preview-continue">Continue</button></footer>
+    </section>
+  </main>
+  <script type="module" src="src/animation-playground.js?v=0.3.46"></script>
+</body>
+</html>

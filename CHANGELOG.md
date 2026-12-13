@@ -1,5 +1,85 @@
 # Changelog
 
+## 0.3.46 — 2026-12-12
+
+- Apply the selected animation settings: downward linear wipe for 300ms, hold 20ms, fade 1080ms; start #ef5b5b at 33%, middle #f58b8b at 0% positioned at 76%, end #ffb5b5 at 26%. Use these defaults in both the lab and animation controls.
+
+## 0.3.45 — 2026-12-12
+
+- Add a separate animation wireframe with adjustable direction, timing, easing, gradient colors/opacity and midpoint, replay/reset controls, and copyable JSON specifications. Share the animation renderer with the lab while preserving current defaults.
+
+## 0.3.44 — 2026-12-12
+
+- Compact toast feedback to 4px vertical and 8px horizontal padding, with a 4px left inset for success icons.
+
+## 0.3.43 — 2026-12-12
+
+- Reverse task feedback to a clearer top-down wipe across the entire scrollable viewport, using a stronger red gradient, a full-height pause, and a slower 1.2-second reveal/fade.
+
+## 0.3.42 — 2026-12-12
+
+- Position standard UI dialogs 20% down from the viewport top, keeping horizontal centering and internal scrolling within the remaining viewport height.
+
+## 0.3.41 — 2026-12-12
+
+- Replace the flat task pulse with a bottom-up gradient wipe, stronger red at the bottom fading to light red above, then clearing. Keep it over the content and beneath the alert without intercepting interactions.
+
+## 0.3.40 — 2026-12-12
+
+- Match the restart dialog’s Cancel hover to the close button’s light-gray background, preserving 8px rounded corners.
+
+## 0.3.39 — 2026-12-12
+
+- Pulse the scrollable instructions background in a stronger alert red on every blocked Continue/Finish attempt. Repeated attempts restart the pulse; clearing the alert cancels it, and reduced-motion preferences are respected.
+
+## 0.3.38 — 2026-12-12
+
+- Describe restart outcomes plainly, match the dialog heading to the instructions’ Outfit font, increase action padding to 6px vertically and 16px horizontally, and add a rounded light-gray close-button hover.
+
+## 0.3.37 — 2026-12-12
+
+- Restore code blocks’ 16px outer padding and match their text size to executable commands at the shared 14px type token, including compact layouts.
+
+## 0.3.36 — 2026-12-12
+
+- Reduce terminal tabs’ outer horizontal spacing from 8px to the next smaller token, 6px, preserving label padding and close controls.
+
+## 0.3.35 — 2026-12-12
+
+- Fully round the restart button container, including its green hover surface.
+
+## 0.3.34 — 2026-12-12
+
+- Match code-block outer padding to executable commands: 4px vertically and 8px horizontally. Preserve the copy actions and their internal separation from the code.
+
+## 0.3.33 — 2026-12-12
+
+- Remove the extra gap before the restart button so its icon sits 8px from the countdown, matching the dot-to-countdown spacing.
+
+## 0.3.32 — 2026-12-12
+
+- Give the connected timer’s restart button a distinct, slightly darker green hover background while retaining its green icon and rounded corners.
+
+## 0.3.31 — 2026-12-12
+
+- Compact the timer pill to 2px top, bottom and right padding, preserving 8px on the left and the restart button’s icon size and hit area.
+
+## 0.3.30 — 2026-12-12
+
+- Reduce Copy to Editor vertical padding from 4px to 2px and resize the adjacent clipboard action to the same height, retaining its square proportions and 18px icon.
+
+## 0.3.29 — 2026-12-12
+
+- Add a restart icon inside the session pill and a confirmation dialog. Confirmation clears saved lab work and restarts with original files, empty progress, default panes and terminals, and a new ten-minute session. Cancellation preserves work.
+
+## 0.3.28 — 2026-12-12
+
+- Float the incomplete-task alert over lesson content, 8px above the actions footer, with a brief shake on each blocked attempt and a reduced-motion alternative.
+
+## 0.3.27 — 2026-12-12
+
+- Use Phosphor’s filled check-circle for the step indicator, light gray (#d1d3d6) when incomplete and green when complete. Preserve its right-hand placement and completion logic.
+
 ## 0.3.26 — 2026-12-12
 
 - Center breadcrumb contents and align sidebar headings with the first activity icon.
