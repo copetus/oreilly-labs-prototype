@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.26 — 2026-12-18
+
+- Match card hover backgrounds to the quick-select topic chips’ light blue surface (#eff4fa), keeping title links transparent.
+
+## 0.4.25 — 2026-12-18
+
+- Replace the shared navigation search field’s border with a light gray background across all screens. Preserve its height and keyboard focus outline.
+
+## 0.4.24 — 2026-12-18
+
+- Advance immediately from completed lab steps, including revisited steps. Retain the checking indicator and existing validation feedback for incomplete steps.
+
+## 0.4.23 — 2026-12-18
+
+- Give catalog and related-content cards a soft light gray hover background. Keep title links transparent instead of highlighting text with a separate background.
+
 ## 0.4.22 — 2026-12-18
 
 - Keep the normal pointer cursor during Continue checking; show loading feedback only within the control.

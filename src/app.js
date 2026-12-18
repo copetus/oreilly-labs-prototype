@@ -143,9 +143,11 @@ $('#lesson-navigation').addEventListener('click', async event => {
   if(checking)return;
   if(button?.id==='previous' && step>0) { step--; renderLesson(); persist(); }
   if(button?.id==='continue') {
-    checking=true;clearTaskAlert();renderNavigation();
-    await new Promise(resolve=>setTimeout(resolve,1200));
-    checking=false;renderNavigation();$('#continue').focus({preventScroll:true});
+    if(!isStepComplete(taskProgress,step)) {
+      checking=true;clearTaskAlert();renderNavigation();
+      await new Promise(resolve=>setTimeout(resolve,1200));
+      checking=false;renderNavigation();$('#continue').focus({preventScroll:true});
+    }
     if(!isStepComplete(taskProgress,step)) { showTaskAlert(); return; }
     if(step<2) { step++; renderLesson(); persist(); }
     else if(completed) dialog('Lab complete','<p>You explored the lab files, ran the neural network and checked its 16 parameters.</p><button class="primary" id="review-lab">Review the lesson</button>');

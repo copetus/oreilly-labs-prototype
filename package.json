@@ -1,6 +1,6 @@
 {
   "name": "oreilly-labs-prototype",
-  "version": "0.4.22",
+  "version": "0.4.26",
   "private": true,
   "type": "module",
   "scripts": {
