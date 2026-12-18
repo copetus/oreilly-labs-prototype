@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.22 — 2026-12-18
+
+- Keep the normal pointer cursor during Continue checking; show loading feedback only within the control.
+
+## 0.4.21 — 2026-12-18
+
+- Show Checking… with animated Phosphor circular arrows for 1.2 seconds when Continue or Finish is selected. Prevent duplicate navigation during the check, then apply the existing completion gate and feedback; respect reduced motion.
+
 ## 0.4.20 — 2026-12-18
 
 - Match shared session timers to the surrounding controls with 8px corners and 34px overall height. Remove excess vertical inset and use matching rounded restart hover surfaces in labs and sandboxes.

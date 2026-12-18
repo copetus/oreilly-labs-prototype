@@ -170,3 +170,9 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 /* Generic text-only content skeleton: two groups, independent of lesson images. */
 .skeleton-content .skeleton-bar{left:var(--skeleton-content-left,var(--space-24));top:var(--skeleton-content-top,var(--space-16));width:calc(100% - var(--skeleton-content-left,var(--space-24)) - var(--skeleton-content-right,var(--space-24)));height:48px;background-color:transparent;background-repeat:no-repeat;background-image:linear-gradient(#f0f0f0,#f0f0f0),linear-gradient(#f0f0f0,#f0f0f0);background-size:90% var(--type-14),68% var(--type-14);background-position:left var(--space-0),left var(--space-24);border-radius:4px}
 .skeleton-content .skeleton-short{top:calc(var(--skeleton-content-top,var(--space-16)) + 48px + var(--space-16));height:14px;background-image:linear-gradient(#f0f0f0,#f0f0f0);background-size:76% var(--type-14);background-position:left var(--space-0)}
+
+/* Keep the verification control readable while preventing duplicate checks. */
+.lesson-footer #continue.is-checking:disabled{opacity:1;cursor:pointer}
+#continue.is-checking .phosphor-icon{animation:continue-check-spin 800ms linear infinite}
+@keyframes continue-check-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#continue.is-checking .phosphor-icon{animation:none}}

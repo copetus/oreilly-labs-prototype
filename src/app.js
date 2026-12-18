@@ -12,7 +12,7 @@ import {bindImageViewer} from './image-viewer.js?v=0.3.26';
 import {startSession, transitionSession, sessionStatus, sessionStates, formatTime, resetSavedLab} from './session.js?v=0.3.29';
 import { initialFiles, execute } from './lab.js?v=0.3.0';
 import {lessonVersion, lessonSteps, restoreProgress, recordCommand, invalidateModelProgress, isStepComplete, isLabComplete} from './lesson.js?v=0.3.0';
-import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.3.29';
+import { escapeHTML, renderBlocks, feedbackAction, navigationAction, taskAlert, setCommandAvailability, icon, renderIcons, bindInstructionActions } from './instructions.js?v=0.4.21';
 renderIcons(document);
 const $ = selector => document.querySelector(selector);
 const fitEditorInput = bindEditorInputSize({editor:$('#editor'),highlight:$('#highlighted-code'),container:$('.code-stack')});
@@ -37,6 +37,7 @@ let connectionTimeout;
 let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), toastTimeout;
 let workspaceViews;
+let checking=false;
 const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>{},onChange:()=>workspaceViews?.refresh()});
 let restarting = false;
 function persist() { if(restarting)return; try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
@@ -62,7 +63,15 @@ function renderStepStatus() {
   status.dataset.complete = String(done);
   status.innerHTML = icon('step-check');
 }
-function renderNavigation() { $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:step===2?'Finish':'Continue',finish:step===2}); $('#previous').hidden=step===0; }
+function renderNavigation() {
+  $('#lesson-navigation').innerHTML=navigationAction({id:'previous',label:'Previous',previous:true})+navigationAction({id:'continue',label:checking?'Checking…':step===2?'Finish':'Continue',finish:step===2});
+  $('#previous').hidden=step===0;
+  $('#previous').disabled=checking;
+  $('#continue').disabled=checking;
+  $('#continue').classList.toggle('is-checking',checking);
+  $('#continue').setAttribute('aria-busy',String(checking));
+  if(checking)$('#continue .instruction-navigation-circle').innerHTML=icon('checking');
+}
 function renderLesson() { const s=steps[step]; $('#step-number').textContent=`Step ${step+1} of ${steps.length}`; $('#step-title').innerHTML=`<span>${escape(s.title)}</span><span id="step-status" class="step-status" role="img" aria-live="polite"></span>`; renderStepStatus(); $('#lesson-content').innerHTML=s.html; renderNavigation(); setCommandAvailability($('#lesson-content'), session.state === 'connected'); clearTaskAlert(); $('#lesson-content').scrollTop=0; }
 $('#feedback-action').outerHTML=feedbackAction();
 bindImageViewer($('#lesson-content'));
@@ -129,10 +138,14 @@ function showDialog(type) {
   if(type==='settings')dialog('Lab settings','<p>Choose a comfortable code size.</p><label for="font-size">Editor font size</label><input id="font-size" type="range" min="0" max="5" step="1" value="1" aria-valuetext="14 pixels"><p>This prototype uses a simulated runtime. No cloud environment is provisioned.</p>');
 }
 document.addEventListener('click',event=>{const button=event.target.closest('button'); if(!button)return; if(button.dataset.dialog)showDialog(button.dataset.dialog); if(button.dataset.step!==undefined){step=Number(button.dataset.step);renderLesson();persist();$('#dialog').close();} if(button.dataset.file){active=editorTabs.open(button.dataset.file);renderFiles();persist();focusActiveFile();} if(button.dataset.command)run(button.dataset.command); if(button.id==='cancel-feedback')$('#dialog').close(); if(button.id==='save-feedback'){try{localStorage.setItem('lab-feedback',$('#feedback-text').value);$('#dialog').close();toast('Thank you for your feedback');}catch{toast('Browser storage unavailable');}}});
-$('#lesson-navigation').addEventListener('click', event => {
+$('#lesson-navigation').addEventListener('click', async event => {
   const button=event.target.closest('button');
+  if(checking)return;
   if(button?.id==='previous' && step>0) { step--; renderLesson(); persist(); }
   if(button?.id==='continue') {
+    checking=true;clearTaskAlert();renderNavigation();
+    await new Promise(resolve=>setTimeout(resolve,1200));
+    checking=false;renderNavigation();$('#continue').focus({preventScroll:true});
     if(!isStepComplete(taskProgress,step)) { showTaskAlert(); return; }
     if(step<2) { step++; renderLesson(); persist(); }
     else if(completed) dialog('Lab complete','<p>You explored the lab files, ran the neural network and checked its 16 parameters.</p><button class="primary" id="review-lab">Review the lesson</button>');
