@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.4.20 — 2026-12-18
+
+- Match shared session timers to the surrounding controls with 8px corners and 34px overall height. Remove excess vertical inset and use matching rounded restart hover surfaces in labs and sandboxes.
+
+## 0.4.19 — 2026-12-18
+
+- Match the sandbox terminal tab bar’s left padding to the sandbox control bar, using the same shared responsive inset on both sides.
+
+## 0.4.18 — 2026-12-18
+
+- Add 16px bottom padding to populated terminal history so the last output line stays clear of the prompt divider, matching spacing between command groups.
+
+## 0.4.17 — 2026-12-18
+
+- Align the sandbox terminal’s right-side controls with the global control bar using a shared responsive right inset: 24px normally and 8px on compact screens.
+
+## 0.4.16 — 2026-12-18
+
+- Remove the first terminal command’s extra top margin while retaining spacing between later commands, keeping the initial output aligned with the empty prompt.
+
+## 0.4.15 — 2026-12-18
+
+- Show a divider above the terminal prompt only when history overflows and the prompt is docked. Match the terminal header rule color and update docking on output changes, tab changes, and pane resizing.
+
+## 0.4.14 — 2026-12-18
+
+- Let the terminal prompt follow command history from the top instead of filling empty space. Constrain and scroll history once it fills the pane, keeping input visible at the bottom; release that constraint naturally when the terminal grows.
+
+## 0.4.13 — 2026-12-18
+
+- Move sandbox terminal welcome text into the command input placeholder. Keep new terminal output empty and apply the same muted placeholder styling used in the guided lab.
+
+## 0.4.12 — 2026-12-18
+
+- Move the guided terminal’s welcome line into the command input placeholder, including new terminal tabs. Use muted placeholder styling and leave output empty until commands run.
+
+## 0.4.11 — 2026-12-18
+
+- Load IBM Plex Mono through Google Fonts and apply it to terminal output, prompts, and command input in labs and sandboxes at the shared 14px size.
+
+## 0.4.10 — 2026-12-18
+
+- Increase terminal output, prompt, and command input to the shared 14px instruction paragraph size across labs and sandboxes, including compact layouts.
+
+## 0.4.9 — 2026-12-18
+
+- Give the guided lab IDE a loading surface matching its activity bar, with a centered animated spinner and Loading IDE status. Keep IDE controls unavailable until the lesson skeleton finishes, then reveal both together. Respect reduced motion.
+
 ## 0.4.8 — 2026-12-18
 
 - Reduce selected featured-topic checkmarks to 16px while keeping technology logos at 24px.

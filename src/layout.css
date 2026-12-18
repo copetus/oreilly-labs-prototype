@@ -198,3 +198,32 @@
 
 /* Standard dialogs begin one fifth of the viewport down; tall dialogs scroll. */
 #dialog{inset:20dvh var(--space-0) auto;margin:var(--space-0) auto;max-height:calc(80dvh - var(--space-16));overflow:auto}
+
+/* The guided IDE initializes alongside the lesson skeleton. */
+.ide{position:relative}
+.ide-loading{display:none}
+.ide.is-loading{background:#292a26}
+.ide.is-loading>:not(.ide-loading){visibility:hidden}
+.ide.is-loading>.ide-loading{position:absolute;inset:var(--space-0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-16);padding:var(--space-16);background:#292a26;color:#d3d3d0;font:400 var(--type-14)/1.5 var(--font-ui);z-index:3}
+.ide-loading-spinner{width:24px;height:24px;border:2px solid #ffffff26;border-top-color:#d3d3d0;border-radius:50%;animation:ide-loading-spin 800ms linear infinite}
+@keyframes ide-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ide-loading-spinner{animation:none}}
+
+/* Match terminal reading and entry text to the instruction paragraph size. */
+.lab-app .terminal-output,.lab-app #terminal-form{font-family:"IBM Plex Mono",monospace;font-size:var(--type-14)}
+
+.lab-app #command::placeholder{color:#8a9082;opacity:1}
+
+/* Let the prompt follow content; overflow shrinks only the scrollable history. */
+.lab-app .terminal-output{flex:0 1 auto}
+.lab-app .terminal-output:empty{padding-top:var(--space-8)}
+
+/* Reserve the rule without shifting the prompt as overflow changes. */
+.lab-app #terminal-form{border-top:1px solid transparent}
+.lab-app .terminal-panel.is-prompt-docked #terminal-form{border-top-color:#44463f}
+
+/* The first command starts at the empty prompt position, without a history gap. */
+.lab-app .terminal-output>.command-line:first-child{margin-top:var(--space-0)}
+
+/* Keep the final history line clear of the docked prompt divider. */
+.lab-app .terminal-output:not(:empty){padding-bottom:var(--space-16)}

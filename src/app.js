@@ -5,7 +5,7 @@ import {playTaskFeedback} from './task-feedback.js?v=0.3.46';
 import {bindWorkspaceViews} from './workspace-views.js?v=0.3.26';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
-import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.26';
+import {bindTerminalTabs} from './terminal-tabs.js?v=0.4.15';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.6';
 import {bindSidebarResize} from './sidebar-resize.js?v=0.3.5';
 import {bindImageViewer} from './image-viewer.js?v=0.3.26';
@@ -37,7 +37,7 @@ let connectionTimeout;
 let lastTick = Date.now();
 let completed = isLabComplete(taskProgress), toastTimeout;
 let workspaceViews;
-const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>appendOutput('Your Interactive Learning Environment Bash Terminal','welcome'),onChange:()=>workspaceViews?.refresh()});
+const terminalTabs = bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>{},onChange:()=>workspaceViews?.refresh()});
 let restarting = false;
 function persist() { if(restarting)return; try { localStorage.setItem(key, JSON.stringify({files, active, openFiles:editorTabs.openFiles, step, remaining: session.remaining, completed, lessonVersion, taskProgress})); } catch { /* Storage may be unavailable. */ } }
 function toast(message, kind = '') { const element=$('#toast'); element.className=kind; element.innerHTML=(kind==='success'?icon('check'):'')+escapeHTML(message); element.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>element.classList.remove('visible'),3200); }
@@ -181,12 +181,16 @@ const stopSkeleton = bindInstructionSkeleton($('.lesson-panel'));
 setTimeout(() => {
   const panel = $('.lesson-panel');
   stopSkeleton();
+  const ide=$('.ide');
+  ide.classList.remove('is-loading');
+  ide.setAttribute('aria-busy','false');
+  ide.querySelectorAll(':scope > [inert]').forEach(region=>{region.inert=false;});
   panel.classList.remove('is-loading');
   panel.setAttribute('aria-busy', 'false');
   panel.querySelectorAll('[inert]').forEach(region => { region.inert = false; });
 }, 2500);
 if (!forcedStatus) connectSession();
-appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');
+
 
 $('#session-indicator').addEventListener('click', event => {
   if (!event.target.closest('.session-restart')) return;

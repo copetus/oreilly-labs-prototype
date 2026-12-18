@@ -3,7 +3,7 @@ import {sandboxes,sandboxFiles,executeSandbox} from './sandbox-data.js?v=0.3.87'
 import {icon,renderIcons,escapeHTML as escape,highlightCode} from './instructions.js?v=0.3.29';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
-import {bindTerminalTabs} from './terminal-tabs.js?v=0.3.26';
+import {bindTerminalTabs} from './terminal-tabs.js?v=0.4.15';
 import {bindWorkspaceResize} from './workspace-resize.js?v=0.3.89';
 import {bindWorkspaceViews} from './workspace-views.js?v=0.3.26';
 import {startSession,transitionSession,sessionStatus,formatTime} from './session.js?v=0.3.29';
@@ -60,7 +60,7 @@ function renderFiles(){
 }
 function output(text,kind=''){if(!text)return;const row=document.createElement('div');row.textContent=text;row.className=kind;$('#terminal-output').append(row);$('#terminal-output').scrollTop=$('#terminal-output').scrollHeight;}
 load();
-const terminals=bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>output(`${config.name} ${version} sandbox`,'welcome'),onChange:()=>views?.refresh()});
+const terminals=bindTerminalTabs({list:$('#terminal-tabs'),addButton:$('#add-terminal'),output:$('#terminal-output'),input:$('#command'),onCreate:()=>{},onChange:()=>views?.refresh()});
 const syncResize=bindWorkspaceResize($('.workspace'),$('#resize-workspace'));
 views=bindWorkspaceViews($('.workspace'),{getFiles:()=>files,baseline,terminals});
 function run(command){
@@ -98,7 +98,8 @@ window.addEventListener('offline',()=>{session=transitionSession(session,'discon
 window.addEventListener('online',()=>{session=transitionSession(session,'connected');renderSession();});
 setInterval(()=>{const now=Date.now(),elapsed=Math.floor((now-lastTick)/1000);if(!elapsed)return;lastTick=now;session=transitionSession(session,'tick',elapsed);renderSession();},1000);
 $('#sandbox-version-menu').onclick=event=>{const option=event.target.closest('[data-version]');if(!option)return;if(option.dataset.version===version){$('#sandbox-version-menu').hidePopover();$('#sandbox-version').focus();return;}persist();const url=new URL(location.href);url.searchParams.set('topic',id);try{localStorage.setItem(`oreilly-sandbox-${id}-version`,option.dataset.version);}catch{}location.href=url.href;};
-renderFiles();renderSession();output(`${config.name} ${version} sandbox`,'welcome');
+renderFiles();renderSession();
+$('#command').placeholder=`${config.name} ${version} sandbox`;
 
 // Prepare the destination behind the opaque workspace, ready to reveal on exit.
 let destinationPreview,previewReady;

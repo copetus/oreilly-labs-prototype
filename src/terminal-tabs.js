@@ -32,6 +32,13 @@ export function createTerminalStore() {
 }
 
 export function bindTerminalTabs({list, addButton, output, input, onCreate, onChange}) {
+  const panel=output.closest('.terminal-panel');
+  const syncDocking=()=>panel.classList.toggle('is-prompt-docked',output.childElementCount>0&&output.scrollHeight>output.clientHeight+1);
+  const sizeObserver=new ResizeObserver(syncDocking);
+  sizeObserver.observe(output);
+  sizeObserver.observe(panel);
+  new MutationObserver(syncDocking).observe(output,{childList:true,subtree:true,characterData:true});
+  syncDocking();
   const store = createTerminalStore();
   const buffers = new Map();
   function save() {
