@@ -14,14 +14,14 @@
 .session-readout{display:inline-flex;align-items:center;gap:var(--space-8)}
 .session-restart{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:999px;color:inherit;flex:none}
 .session-status .session-restart .phosphor-icon{fill:currentColor}
-.restart-dialog-actions{display:flex;justify-content:flex-end;gap:var(--space-8);margin-top:var(--space-16)}
-.restart-dialog-actions button{padding:var(--space-6) var(--space-16);border-radius:8px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--space-8);margin-top:var(--space-16)}
+.dialog-actions button{padding:var(--space-6) var(--space-16);border-radius:8px}
 
 .session-status[data-state="connected"] .session-restart:hover{background:#d8edcf;filter:none}
 
 /* The restart button supplies the same 8px inset as the dot-to-time gap. */
 .lab-app .session-status{column-gap:var(--space-0)}
 
-#dialog:has(.restart-dialog-actions) h2{font-family:var(--font-instructions)}
+#dialog:has(.dialog-actions) h2{font-family:var(--font-instructions)}
 #dialog .dialog-close{display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
-#dialog .dialog-close:hover,#dialog #cancel-restart:hover{background:var(--control-hover-bg);filter:none}
+#dialog .dialog-close:hover,#dialog :is(#cancel-restart,#cancel-feedback):hover{background:var(--control-hover-bg);filter:none}

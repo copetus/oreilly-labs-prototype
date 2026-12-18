@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud labs | O’Reilly Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="src/assets/oreilly-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
+  <link rel="stylesheet" href="src/style.css?v=0.3.80"><link rel="stylesheet" href="src/instructions.css?v=0.3.52"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
+  <link rel="stylesheet" href="src/catalog.css?v=0.4.8">
+  <link rel="stylesheet" href="src/global-header.css?v=0.4.1">
+</head>
+<body class="catalog-app">
+  <header class="global-header shared-global-header"></header>
+  <main class="catalog-layout">
+    <aside class="catalog-sidebar" aria-label="Filter interactive content">
+      <div class="catalog-sidebar-scroll">
+        <p class="catalog-eyebrow">Interactive</p><h1 id="catalog-title">Cloud labs</h1>
+        <p id="catalog-description">Get hands-on training in live environments for AWS and Azure and move seamlessly from learning cloud skills to applying them on the job.</p>
+        <input id="topic-search" type="search" aria-label="Search Topics" placeholder="Search Topics">
+        <div id="topic-options" class="topic-options"></div>
+      </div>
+      <footer class="catalog-filter-actions"><button id="clear-filters">Clear</button><span id="show-results"></span></footer>
+    </aside>
+    <section class="catalog-main" aria-label="Interactive content results">
+      <nav class="catalog-tabs" role="tablist" aria-label="Interactive content type">
+        <button id="type-labs" role="tab" aria-selected="false" aria-controls="catalog-panel" data-type="labs" tabindex="-1"><span class="catalog-tab-label">Labs</span></button>
+        <button id="type-cloud" role="tab" aria-selected="true" aria-controls="catalog-panel" data-type="cloud"><span class="catalog-tab-label">Cloud Labs</span></button>
+        <button id="type-sandboxes" role="tab" aria-selected="false" aria-controls="catalog-panel" data-type="sandboxes" tabindex="-1"><span class="catalog-tab-label">Sandboxes</span></button>
+      </nav>
+      <div id="catalog-panel" class="catalog-results-scroll" role="tabpanel" aria-labelledby="type-cloud">
+        <div id="featured-topics" class="featured-topics" aria-label="Featured topics"></div>
+        <div class="catalog-search-row"><input id="keyword" type="search" placeholder="Search Keywords" aria-label="Search Keywords"><div class="catalog-sort"><select id="sort" aria-label="Sort results"><option value="recent">Sort by: Recently Added</option><option value="title-asc">Sort by: Title A–Z</option><option value="title-desc">Sort by: Title Z–A</option></select><span class="catalog-sort-caret" data-icon="down" aria-hidden="true"></span></div></div>
+        <div id="catalog-cards" class="catalog-cards"></div>
+      </div>
+      <nav id="catalog-pagination" class="catalog-pagination" aria-label="Results pages"></nav>
+    </section>
+  </main>
+
+  <script type="module" src="src/catalog.js?v=0.4.3"></script>
+</body>
+</html>

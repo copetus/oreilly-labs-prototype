@@ -147,18 +147,17 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 
 .terminal-output .error{color:#f0a29c}
 
-/* Initial loading follows the sparse Instructions pane reference. */
-.instruction-skeleton{display:none}
-.skeleton-bar{display:block;background:#f0f0f0;border-radius:999px;flex-shrink:0}
+/* Keep real layout hidden while the same sparse skeleton follows its geometry. */
+.instruction-skeleton{display:none;pointer-events:none}
+.skeleton-bar{position:absolute;display:block;background:#f0f0f0;border-radius:8px}
 .lesson-panel.is-loading .instruction-skeleton{display:block}
-.is-loading .lesson-heading>:not(.instruction-skeleton),.is-loading #lesson-content,.is-loading #task-message,.is-loading #lesson-navigation>*,.is-loading .instruction-feedback{display:none}
+.is-loading .lesson-heading>:not(.instruction-skeleton),.is-loading #lesson-content,.is-loading #task-message,.is-loading #lesson-navigation>*,.is-loading .instruction-feedback{visibility:hidden}
 .is-loading .lesson-heading{overflow:hidden}
-.skeleton-heading .skeleton-title{width:35%;height:24px;margin-bottom:var(--space-24)}
-.skeleton-heading .skeleton-step{width:21%;height:16px;margin-bottom:var(--space-16)}
-.skeleton-heading .skeleton-subtitle{width:100%;height:24px}
-.skeleton-content .skeleton-bar{width:100%;height:14px}
-.skeleton-content .skeleton-short{width:39%;margin-top:var(--space-16)}
-.is-loading .lesson-footer::after{content:"";display:block;width:94px;height:24px;border-radius:999px;background:#ececec;margin-left:auto}
+.skeleton-heading{position:absolute;inset:var(--space-0)}
+.skeleton-content{position:absolute;inset:var(--space-0);overflow:hidden;padding:var(--space-0)}
+.skeleton-text{background-color:transparent;background-repeat:no-repeat}
+.lesson-heading,.lesson-footer{position:relative}
+.is-loading .lesson-footer::after{content:"";position:absolute;display:block;left:var(--skeleton-action-left);top:var(--skeleton-action-top);width:var(--skeleton-action-width);height:var(--skeleton-action-height);border-radius:999px;background:#ececec}
 
 /* Code blocks retain their roomier inset; code text matches commands. */
 .instruction-code-block{padding:var(--space-16)}
@@ -167,3 +166,7 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 /* Compact feedback, with an optical inset for the leading success icon. */
 #toast{padding:var(--space-4) var(--space-8)}
 #toast.success{padding-left:var(--space-4)}
+
+/* Generic text-only content skeleton: two groups, independent of lesson images. */
+.skeleton-content .skeleton-bar{left:var(--skeleton-content-left,var(--space-24));top:var(--skeleton-content-top,var(--space-16));width:calc(100% - var(--skeleton-content-left,var(--space-24)) - var(--skeleton-content-right,var(--space-24)));height:48px;background-color:transparent;background-repeat:no-repeat;background-image:linear-gradient(#f0f0f0,#f0f0f0),linear-gradient(#f0f0f0,#f0f0f0);background-size:90% var(--type-14),68% var(--type-14);background-position:left var(--space-0),left var(--space-24);border-radius:4px}
+.skeleton-content .skeleton-short{top:calc(var(--skeleton-content-top,var(--space-16)) + 48px + var(--space-16));height:14px;background-image:linear-gradient(#f0f0f0,#f0f0f0);background-size:76% var(--type-14);background-position:left var(--space-0)}

@@ -1,3 +1,6 @@
+import './global-header.js?v=0.4.1';
+import {bindLabMotion} from './page-motion.js?v=0.4.0';
+import {bindInstructionSkeleton} from './instruction-skeleton.js?v=0.3.53';
 import {playTaskFeedback} from './task-feedback.js?v=0.3.46';
 import {bindWorkspaceViews} from './workspace-views.js?v=0.3.26';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
@@ -120,12 +123,12 @@ function run(command) {
 }
 function dialog(title, body) {$('#dialog-content').innerHTML=`<h2>${title}</h2>${body}`; $('#dialog').showModal();}
 function showDialog(type) {
-  if(type==='feedback')dialog('Share feedback','<p>What would make this learning environment better?</p><label for="feedback-text">Your feedback</label><textarea id="feedback-text" placeholder="Tell us about your experience…"></textarea><button id="save-feedback" class="primary">Save feedback locally</button><p><small>Prototype feedback is saved in this browser.</small></p>');
+  if(type==='feedback')dialog('Share feedback','<label for="feedback-text">Your feedback</label><textarea id="feedback-text" placeholder="Tell us about your experience…"></textarea><div class="dialog-actions"><button type="button" id="cancel-feedback">Cancel</button><button type="button" id="save-feedback" class="primary">Send feedback</button></div>');
   if(type==='learning'||type==='topics')dialog(type==='topics'?'Machine learning topics':'Your learning lab',steps.map((s,i)=>`<button class="lesson-choice" data-step="${i}"><strong>Step ${i+1}</strong> &nbsp; ${s.title}</button>`).join(''));
   if(type==='profile')dialog('Your learning workspace',`<p>Signed in as a prototype learner.</p><p>Progress: <strong>${completed?'Lab complete':`Step ${step+1} of 3`}</strong><br>Changes and progress are saved on this device.</p>`);
   if(type==='settings')dialog('Lab settings','<p>Choose a comfortable code size.</p><label for="font-size">Editor font size</label><input id="font-size" type="range" min="0" max="5" step="1" value="1" aria-valuetext="14 pixels"><p>This prototype uses a simulated runtime. No cloud environment is provisioned.</p>');
 }
-document.addEventListener('click',event=>{const button=event.target.closest('button'); if(!button)return; if(button.dataset.dialog)showDialog(button.dataset.dialog); if(button.dataset.step!==undefined){step=Number(button.dataset.step);renderLesson();persist();$('#dialog').close();} if(button.dataset.file){active=editorTabs.open(button.dataset.file);renderFiles();persist();focusActiveFile();} if(button.dataset.command)run(button.dataset.command); if(button.id==='save-feedback'){try{localStorage.setItem('lab-feedback',$('#feedback-text').value);$('#dialog').close();toast('Feedback saved in this browser');}catch{toast('Browser storage unavailable');}}});
+document.addEventListener('click',event=>{const button=event.target.closest('button'); if(!button)return; if(button.dataset.dialog)showDialog(button.dataset.dialog); if(button.dataset.step!==undefined){step=Number(button.dataset.step);renderLesson();persist();$('#dialog').close();} if(button.dataset.file){active=editorTabs.open(button.dataset.file);renderFiles();persist();focusActiveFile();} if(button.dataset.command)run(button.dataset.command); if(button.id==='cancel-feedback')$('#dialog').close(); if(button.id==='save-feedback'){try{localStorage.setItem('lab-feedback',$('#feedback-text').value);$('#dialog').close();toast('Thank you for your feedback');}catch{toast('Browser storage unavailable');}}});
 $('#lesson-navigation').addEventListener('click', event => {
   const button=event.target.closest('button');
   if(button?.id==='previous' && step>0) { step--; renderLesson(); persist(); }
@@ -169,14 +172,15 @@ setInterval(() => {
   lastTick = now;
   if (session.state === 'connected') changeSession('tick', elapsed);
 }, 1000);
-$('#search-form').onsubmit=e=>{e.preventDefault();const q=$('#search').value.trim().toLowerCase();const found=steps.map((s,i)=>({...s,i})).filter(s=>(s.title+' '+s.html).toLowerCase().includes(q));dialog('Search this lab',found.length?found.map(s=>`<button class="lesson-choice" data-step="${s.i}">Step ${s.i+1}: ${s.title}</button>`).join(''):'<p>No matching lessons. Try “layers” or “model”.</p>');};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#search').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#global-keyword').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();}});
 bindSidebarResize($('.lab-layout'), $('#resize-instructions'));
 const syncWorkspaceResize = bindWorkspaceResize($('.workspace'), $('#resize-workspace'));
 workspaceViews = bindWorkspaceViews($('.workspace'), {getFiles:()=>files,baseline:initialFiles,terminals:terminalTabs});
 renderLesson();renderFiles();renderSession();persist();
+const stopSkeleton = bindInstructionSkeleton($('.lesson-panel'));
 setTimeout(() => {
   const panel = $('.lesson-panel');
+  stopSkeleton();
   panel.classList.remove('is-loading');
   panel.setAttribute('aria-busy', 'false');
   panel.querySelectorAll('[inert]').forEach(region => { region.inert = false; });
@@ -186,7 +190,7 @@ appendOutput('Your Interactive Learning Environment Bash Terminal','welcome');
 
 $('#session-indicator').addEventListener('click', event => {
   if (!event.target.closest('.session-restart')) return;
-  dialog('Restart lab?', '<p>Start again from step 1 with a fresh 10-minute session. Your progress and file changes will be cleared.</p><div class="restart-dialog-actions"><button type="button" id="cancel-restart" autofocus>Cancel</button><button type="button" id="confirm-restart" class="primary">Restart lab</button></div>');
+  dialog('Restart lab?', '<p>Start again from step 1 with a fresh 10-minute session. Your progress and file changes will be cleared.</p><div class="dialog-actions restart-dialog-actions"><button type="button" id="cancel-restart" autofocus>Cancel</button><button type="button" id="confirm-restart" class="primary">Restart lab</button></div>');
   $('#cancel-restart').focus();
 });
 document.addEventListener('click', event => {
@@ -203,3 +207,5 @@ document.addEventListener('click', event => {
     toast('Unable to restart the lab. Please try again.');
   }
 });
+
+bindLabMotion();

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive learning lab prototype with guided TensorFlow lessons, a code editor, and a simulated terminal.">
+  <title>Sandbox | O’Reilly Interactive</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="src/assets/oreilly-favicon.svg?v=0.3.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/spacing.css?v=0.2.9">
+  <link rel="stylesheet" href="src/typography.css?v=0.2.7">
+  <link rel="stylesheet" href="src/style.css?v=0.3.79">
+  <link rel="stylesheet" href="src/instructions.css?v=0.3.52">
+  <link rel="stylesheet" href="src/session.css?v=0.3.47">
+  <link rel="stylesheet" href="src/layout.css?v=0.3.49">
+  <link rel="stylesheet" href="src/icons.css?v=0.3.30">
+  <link rel="stylesheet" href="src/sandbox.css?v=0.3.99">
+  <link rel="stylesheet" href="src/global-header.css?v=0.4.1">
+</head>
+<body class="lab-app sandbox-app">
+  <header class="global-header shared-global-header"></header>
+  <header class="sandbox-control-bar" aria-label="Global control bar">
+    <div class="sandbox-identity"><img id="sandbox-logo" alt="" width="24" height="24"><h1 id="sandbox-name"></h1><div class="sandbox-version-control"><button id="sandbox-version" class="sandbox-status-button" type="button" aria-label="Sandbox version" aria-haspopup="listbox" aria-controls="sandbox-version-menu" aria-expanded="false" popovertarget="sandbox-version-menu"><span id="sandbox-version-label"></span><span data-icon="down" aria-hidden="true"></span></button><div id="sandbox-version-menu" class="sandbox-popover sandbox-version-menu" popover role="listbox" aria-label="Sandbox version"></div></div><span id="session-indicator"></span></div>
+    <div class="sandbox-controls"><button id="sandbox-warnings" class="sandbox-status-button" aria-label="Warnings: 0" aria-expanded="false" aria-controls="sandbox-warnings-panel" popovertarget="sandbox-warnings-panel"><span data-icon="warning"></span><span>0</span></button><button id="sandbox-info" class="icon-button sandbox-status-button" aria-label="Sandbox information" aria-expanded="false" aria-controls="sandbox-info-panel" popovertarget="sandbox-info-panel"><span data-icon="alert"></span></button><a class="icon-button" href="./sandbox-detail.html" aria-label="Close sandbox"><span data-icon="close"></span></a></div>
+  </header>
+    <div id="sandbox-warnings-panel" class="sandbox-popover" popover aria-labelledby="sandbox-warnings-title"><h2 id="sandbox-warnings-title">Warnings</h2><p>No warnings.</p></div>
+  <div id="sandbox-info-panel" class="sandbox-popover" popover aria-labelledby="sandbox-info-title"><h2 id="sandbox-info-title">Sandbox information</h2><p id="sandbox-info-description"></p></div>
+  <main class="workspace" aria-label="Interactive coding workspace">
+      <div class="ide">
+        <nav class="activity-bar" aria-label="Workspace tools"><button id="toggle-explorer" data-workspace-view="explorer" class="active" aria-label="Toggle file explorer"><span data-icon="files"></span></button><button id="find-file" data-workspace-view="search" aria-label="Search files"><span data-icon="search"></span></button><button id="show-changes" data-workspace-view="source" aria-label="Show source changes"><span data-icon="branch"></span></button><button id="show-help" data-workspace-view="terminal" aria-label="Show terminals"><span data-icon="terminal"></span></button><div class="activity-spacer"></div><button id="workspace-settings" data-workspace-view="settings" aria-label="Settings"><span data-icon="settings"></span></button></nav>
+        <aside class="explorer" aria-label="EXPLORER"><div class="explorer-title"><span id="workspace-view-title">EXPLORER</span> <button id="new-file" aria-label="Create file"><span data-icon="plus"></span></button></div><div class="workspace-pane explorer-files" data-workspace-pane="explorer"><button type="button" class="folder-label" id="toggle-folder" aria-expanded="true" aria-controls="file-list"><span data-icon="down" aria-hidden="true"></span> SANDBOX</button><div id="file-list"></div><div class="outline"><span><span data-icon="next" aria-hidden="true"></span> OUTLINE</span></div></div><div class="workspace-pane" data-workspace-pane="search" hidden><input id="workspace-search" type="search" aria-label="Search workspace files" placeholder="Search files"><div id="workspace-search-results" class="workspace-pane-list"></div></div><div class="workspace-pane workspace-pane-list" data-workspace-pane="source" id="workspace-changes" hidden></div><div class="workspace-pane workspace-pane-list" data-workspace-pane="terminal" id="workspace-terminals" hidden></div><div class="workspace-pane workspace-settings" data-workspace-pane="settings" hidden><label for="font-size">Editor font size</label><input id="font-size" type="range" min="0" max="5" step="1" value="1" aria-valuetext="14 pixels"></div></aside>
+        <div class="editor-area"><div id="editor-tabs" class="editor-tabs" role="tablist" aria-label="Open files"></div><div class="breadcrumbs"><span id="workspace-folder">sandbox</span> <span data-icon="next" aria-hidden="true"></span> <span id="breadcrumb-file"></span></div><div class="editor-surface"><div id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre id="highlighted-code" aria-hidden="true"></pre><textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div></div>
+      </div>
+      <div class="status-bar"><div id="resize-workspace" role="separator" aria-label="Resize IDE and terminal" aria-orientation="horizontal" tabindex="0"></div><span class="status-icons"><span data-icon="error" aria-hidden="true"></span><span data-icon="warning" aria-hidden="true"></span></span></div>
+      <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div class="terminal-tab-group"><div id="terminal-tabs" role="tablist" aria-label="Terminals"></div><button type="button" id="add-terminal" class="icon-button" aria-label="Add terminal"><span data-icon="plus"></span></button></div><div><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal"><span data-icon="expand"></span></button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command">$</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form></section>
+    </main>
+  <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
+  <script type="module" src="src/sandbox.js?v=0.4.6"></script>
+</body>
+</html>

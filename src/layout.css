@@ -180,6 +180,7 @@
 #workspace-search-results{margin-top:var(--space-16)}
 /* The completion marker reports the existing per-step task gate. */
 .lesson-heading #step-title{display:flex;align-items:center;gap:var(--space-8)}
+.lesson-panel.is-loading .lesson-heading #step-title{visibility:hidden}
 .step-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;color:#d1d3d6}
 .step-status[data-complete=true]{color:#2d8629}
 .instruction-image-viewer{transform-origin:top left}

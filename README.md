@@ -93,3 +93,37 @@ See [the LAB audit and verification report](docs/lab-requirements-audit.md) for 
 The restart icon inside the session pill opens a confirmation dialog. Cancel preserves the lab; Restart lab clears this lab’s saved progress and file changes, reloads the default workspace and terminal, and starts a fresh ten-minute session. It also removes status/time simulation parameters while preserving unrelated browser data.
 
 Open `animation-playground.html` for an isolated wireframe to tune the task feedback wipe. Adjust direction, wipe/hold/fade timing, easing, three colors and their opacity, and the middle gradient position. Replay or click Continue to preview, then Copy settings to share the exact JSON configuration. Reset settings returns to the current lab defaults. The preview and lab share `src/task-feedback.js`; the playground does not modify lab settings or progress. Its explicit replay control allows motion inspection even if the system requests reduced motion, while the lab continues respecting that preference.
+
+## Interactive listing
+
+Open `listing.html` for the Interactive catalog reference implementation. Sidebar checkbox changes apply with Show Results; featured topic chips apply immediately. Search Topics filters the checkbox list, Search Keywords and the header search filter cards, sorting and pagination operate on actual local results, and the three tabs select content types. Clear resets topic filters. Only the TensorFlow lab card opens the implemented mock lab; other cloud cards expand their supplied descriptions and sandbox cards are visual local catalog fixtures. Admin and profile controls retain their reference appearance without adding account infrastructure. No live O’Reilly catalog, cloud resources, or external account service is connected.
+
+Topic logos are bundled from the Devicon project at tag v2.17.0 (`https://github.com/devicons/devicon/tree/v2.17.0/icons`); see `docs/DEVICON-LICENSE.txt`. Brand illustrations are separate from Phosphor UI icons.
+
+### Catalog challenge content
+
+The catalog contains 48 authored challenge summaries across Azure, Python, Kubernetes, Scala, Swift, and .NET. These are prototype catalog entries, not imported O’Reilly courses; only the existing TensorFlow card opens a runnable lab. No external author attribution is asserted for the authored summaries. The 48 entries include 29 labs, 13 cloud labs, and six sandboxes, using the bundled topic logos. The Neural Networks TensorFlow card appears in Cloud Labs and opens its detail screen from anywhere on the card; Start lab then opens the existing experience; its plus action opens Add to playlist.
+
+Technical references used to check the cloud challenge scenarios:
+- [Azure Databricks Scala development](https://learn.microsoft.com/en-us/azure/databricks/languages/scala) — Scala notebook and job support; the notebook exercise specifies classic compute.
+- [AWS SDK for Swift Lambda examples](https://docs.aws.amazon.com/sdk-for-swift/latest/developer-guide/lambda.html) — Swift Lambda handlers and Linux executable packaging.
+- [ASP.NET Core minimal API database training](https://learn.microsoft.com/ga-ie/training/modules/build-web-api-minimal-database/) — API persistence with Entity Framework Core.
+
+Playlist membership is saved locally under `oreilly-catalog-playlists-v1`. The catalog provides Learning next, Cloud practice, and Coding practice as starter playlists; selections persist across reloads on the same browser and origin. Cancel, close, and Escape do not save pending selections.
+
+### Sandbox environments
+
+All six sandbox cards open `sandbox.html?topic=<id>`. Each environment reuses the lab workspace components without the instruction pane. Technology/version-specific editor state is saved under `oreilly-sandbox-<id>-<version>`, independently of guided-lab progress. Reloads renew the 10-minute timer; version changes save the current files and load the selected version's workspace. Restart restores only the current sandbox/version.
+
+The terminal is a local simulation: it supports basic file commands, selected version commands, literal print statements in the language starters, Azure resource-group fixtures, and Kubernetes Deployment fixtures. It does not execute arbitrary code, install runtimes, contact cloud accounts, or provision clusters. Version choices are fixed demonstration profiles, not claims about currently supported runtime images.
+
+Version reference pages: [Python releases](https://www.python.org/downloads/release/python-3130/), [Kubernetes releases](https://kubernetes.io/releases/), [Scala releases](https://www.scala-lang.org/download/), [Swift releases](https://www.swift.org/blog/announcing-swift-6/), [.NET downloads](https://dotnet.microsoft.com/en-us/download/dotnet/9.0), and [Azure CLI release history](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli-core/HISTORY.rst).
+
+### Sandbox fun fact references
+
+- azure: [https://azure.microsoft.com/en-us/blog/upcoming-name-change-for-windows-azure/](https://azure.microsoft.com/en-us/blog/upcoming-name-change-for-windows-azure/)
+- python: [https://docs.python.org/3/faq/general.html#why-is-it-called-python](https://docs.python.org/3/faq/general.html#why-is-it-called-python)
+- kubernetes: [https://kubernetes.io/docs/concepts/overview/](https://kubernetes.io/docs/concepts/overview/)
+- scala: [https://docs.scala-lang.org/tutorials/scala-for-java-programmers.html](https://docs.scala-lang.org/tutorials/scala-for-java-programmers.html)
+- swift: [https://www.swift.org/about/](https://www.swift.org/about/)
+- dotnet: [https://dotnet.microsoft.com/en-us/languages](https://dotnet.microsoft.com/en-us/languages)

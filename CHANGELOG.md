@@ -1,5 +1,253 @@
 # Changelog
 
+## 0.4.8 — 2026-12-18
+
+- Reduce selected featured-topic checkmarks to 16px while keeping technology logos at 24px.
+
+## 0.4.7 — 2026-12-18
+
+- Contain each sandbox detail logo and a technology-specific fun fact in one bordered card. Verify facts against official sources and document references; stack the card below the main content on compact screens.
+
+## 0.4.6 — 2026-12-18
+
+- Start the sandbox detail reveal concurrently with sandbox exit. Carry the reveal’s elapsed time across navigation so it continues rather than restarting after the exit; remove the temporary timing parameter from the visible URL.
+
+## 0.4.5 — 2026-12-18
+
+- Feature each technology’s existing logo in the upper-right area of its sandbox detail screen, with a compact placement on narrow layouts.
+
+## 0.4.4 — 2026-12-18
+
+- Close each sandbox into its own technology detail screen. Pre-render that same detail screen behind the exiting sandbox, without replaying its entrance animation inside the preview.
+
+## 0.4.3 — 2026-12-18
+
+- Route all six sandbox cards to dedicated detail screens before launch. Reuse the lab detail layout, navigation, typography, spacing, and staggered reveal; provide a technology overview, sandbox context, and Start sandbox action without topics, related content, or a contents sidebar.
+
+## 0.4.2 — 2026-12-18
+
+- Return the guided lab’s instructions back control to its Neural Networks detail screen, preserving the pane expansion exit animation.
+
+## 0.4.1 — 2026-12-18
+
+- Use one shared listing navigation component and stylesheet across the catalog, lab detail, guided lab, and sandbox. Match the 120px logo, 14px labels/search, 24px icons, control padding, and responsive behavior. Search from environments now opens catalog results.
+
+## 0.4.0 — 2026-12-18
+
+- Start the lab instructions pane at its full 600px width on desktop. Hold this width during skeleton loading and resize to its normal width as the actual instructions appear, so the entrance is visible rather than finishing behind the loading state.
+
+## 0.3.99 — 2026-12-18
+
+- Reveal a pre-rendered sandbox listing behind the shrinking/fading sandbox during exit. Keep the preview noninteractive and hidden until close, then return to the normal listing with its card reveal.
+
+## 0.3.98 — 2026-12-18
+
+- Replace detail-screen scaling with quick staggered block reveals across 460ms: title, launch controls, overview heading and paragraphs, topics, related cards, and sidebar panels. Use a short fade on exit, preserve the stationary Start lab handoff, and respect reduced motion.
+
+## 0.3.97 — 2026-12-18
+
+- Shorten sandbox exit to 240ms and use a quick-start ease-out curve while retaining the reversed entrance geometry.
+
+## 0.3.96 — 2026-12-18
+
+- Keep the detail screen stationary when Start lab is selected. Navigate directly into the lab and let its instructions/workspace resize entrance provide the transition.
+
+## 0.3.95 — 2026-12-18
+
+- Use the standard skeleton loading state and staggered card reveal on initial catalog entry, including the return from a sandbox. Preserve reduced-motion behavior and the existing tab-specific sidebar rewrite.
+
+## 0.3.94 — 2026-12-18
+
+- Use 16px version chevrons and selection checks, highlight the selected version with the shared light gray background, and place the sandbox timer immediately after the version control.
+
+## 0.3.93 — 2026-12-18
+
+- Animate detail screens with a sandbox-style scale and slide reveal, reversing on navigation. Resize the lab instructions pane from an expanded state on entry and expand it on exit, including stacked layouts and reduced-motion support.
+
+## 0.3.92 — 2026-12-18
+
+- Link detail topic chips to the matching content-type listing with a selected topic filter. Add the detail topics to catalog metadata and initialize sidebar and featured selections from topic URL parameters.
+
+## 0.3.91 — 2026-12-18
+
+- Reverse the sandbox entrance animation on close: scale down, slide down, and fade out before returning to the sandbox catalog. Preserve edited files and skip motion when reduced motion is enabled.
+
+## 0.3.90 — 2026-12-18
+
+- Match version and information control borders to the warning control. Explicitly stack version options vertically in the anchored menu.
+
+## 0.3.89 — 2026-12-18
+
+- Use anchored, dismissible warning and information popovers and a rounded version list with keyboard navigation. Add 4px vertical status-strip padding while preserving pane resizing. Animate sandbox entry with an upward scale reveal and reduced-motion support.
+
+## 0.3.88 — 2026-12-18
+
+- Restore the O’Reilly global navigation above the sandbox control bar. Keep both header rows above the IDE and terminal while preserving viewport sizing and responsive navigation.
+
+## 0.3.87 — 2026-12-18
+
+- Link all six sandbox cards to dedicated technology environments. Add a full-width global control bar, version selector, session timer/status, existing editor and terminal tabs, resizable panes, file editing, and isolated per-technology/version storage. Provide safe simulated terminal commands without running server-side code.
+
+## 0.3.86 — 2026-12-18
+
+- Show disabled Start lab buttons on the CSV summary and Python validator detail screens, matching the enabled Neural Networks action’s placement and styling.
+
+## 0.3.85 — 2026-12-18
+
+- Route both related Python cards to their own detail screens, with matching titles, overview text, topics, contents, and playlist memberships. Keep recommendations distinct from the current lab and show Start lab only where an environment exists.
+
+## 0.3.84 — 2026-12-18
+
+- Add two related Python content units below the main detail content in a Similar labs section. Reuse the catalog cards and playlist dialog behavior through shared components.
+
+## 0.3.83 — 2026-12-18
+
+- Model the lab detail screen after the supplied two-column overview: Start lab, difficulty and duration, overview, topic chips, actual lesson contents, and saved playlist memberships. Omit author and instructor at the user’s request. Preserve shared components, tokens, responsive scrolling, and reduced motion.
+
+## 0.3.82 — 2026-12-18
+
+- Add a Neural Networks detail screen using the shared header, Outfit heading, Inter description, spacing tokens, and primary Start lab action. Route its catalog card to the detail screen before entering the environment.
+
+## 0.3.81 — 2026-12-18
+
+- Match card heights to the tallest card in each grid row while keeping row heights content-driven. Align lab logos and playlist actions at the bottom of the row.
+
+## 0.3.80 — 2026-12-18
+
+- Place the existing Neural Networks TensorFlow content unit in Cloud Labs and link its entire card to the lab experience, preserving the independent playlist action. Start the listing with all topics visible so the card is discoverable. Keep 48 content units overall.
+
+## 0.3.79 — 2026-12-18
+
+- Reduce playlist and shared lab modal outer padding to the requested 20px on every side, using the existing 16px and 4px spacing tokens.
+
+## 0.3.78 — 2026-12-18
+
+- Match playlist option vertical padding to the sidebar filters at 8px top and bottom.
+
+## 0.3.77 — 2026-12-17
+
+- Increase sidebar topic filter vertical padding from 4px to 8px.
+
+## 0.3.76 — 2026-12-17
+
+- Share the sidebar filter hover treatment with playlist checkbox options, including rounded corners, light gray background, and control padding.
+
+## 0.3.75 — 2026-12-17
+
+- Give sidebar topic filters contained light gray hover backgrounds with 8px corners and shared control padding.
+
+## 0.3.74 — 2026-12-17
+
+- Rewrite sidebar headings and descriptions by character when changing content type. Show a 420ms simulated card skeleton after catalog interactions, then reveal cards with a 45ms stagger. Cancel pending reveals during rapid input and respect reduced-motion settings.
+
+## 0.3.73 — 2026-12-17
+
+- Keep pagination in one content-sized row, preventing the next-page arrow from wrapping. Preserve accessible horizontal scrolling when the available width is too narrow.
+
+## 0.3.72 — 2026-12-17
+
+- Set catalog card titles to the explicitly requested 18px size, retaining 14px descriptions and existing font scopes.
+
+## 0.3.71 — 2026-12-17
+
+- Match the listing sidebar description to the card descriptions using the shared 14px type token.
+
+## 0.3.70 — 2026-12-17
+
+- Compact card typography to shared 16px titles, 14px descriptions and sandbox labels, and 12px badges, preserving font scopes and hierarchy.
+
+## 0.3.69 — 2026-12-17
+
+- Center featured topics when they fit, retaining safe horizontal scrolling when space is tight. Widen the listing sidebar and cap desktop card widths at 360px while preserving content-driven heights.
+
+## 0.3.68 — 2026-12-17
+
+- Create named playlists inside Add to playlist. Persist custom playlists, select a new playlist for the current card, preserve pending checkbox choices, and reject empty or duplicate names.
+
+## 0.3.67 — 2026-12-17
+
+- Populate Add to playlist with three local playlist options and checkbox selection. Save the selected card to checked playlists without duplicates, restore saved membership when reopened, and discard pending choices on cancellation.
+
+## 0.3.66 — 2026-12-17
+
+- Align lab and cloud lab logos and playlist actions on the same bottom row, removing the separate empty footer space and using a 16px gap after the description.
+
+## 0.3.65 — 2026-12-17
+
+- Open an Add to playlist dialog from every card plus action instead of expanding descriptions. Use the shared modal positioning and heading style, with keyboard dismissal and focus restoration.
+
+## 0.3.64 — 2026-12-17
+
+- Use the same plus action on lab, cloud lab, and sandbox cards, rotating it to a close glyph for expanded details. Keep all cards sized to content with their footer following the content.
+
+## 0.3.63 — 2026-12-17
+
+- Let catalog cards fit their content by removing desktop, sandbox, and mobile minimum heights and disabling grid-item stretching.
+
+## 0.3.62 — 2026-12-17
+
+- Reduce sandbox card logos to 48 × 48px.
+
+## 0.3.61 — 2026-12-17
+
+- Present sandbox cards with an 80px topic logo above the topic name, a Sandbox footer label, and a Phosphor plus action. Preserve uniform corners; the plus reveals the existing description and rotates to a close glyph when expanded.
+
+## 0.3.60 — 2026-12-17
+
+- Give content-type tabs a padded, rounded label container like terminal tabs. Apply the light gray hover background to the label container while preserving tab selection, keyboard controls, and focus outlines.
+
+## 0.3.59 — 2026-12-17
+
+- Set the entire catalog to 48 content units: 30 labs, 12 cloud labs, and six sandboxes. Each featured topic has five labs, two cloud labs, and one sandbox.
+
+## 0.3.58 — 2026-12-16
+
+- Expand the Labs catalog to 48 distinct entries, eight per featured topic, with practical challenge descriptions and matching topic logos. Keep the 12 cloud labs and six sandboxes.
+
+## 0.3.57 — 2026-12-16
+
+- Populate all six featured topics with 36 distinct, realistic challenge cards: 18 labs, 12 cloud labs, and six sandboxes. Match each card’s logo and badge to its topic, correct the Azure descriptions, remove duplicate filler and unsupported author credits, and preserve the existing TensorFlow lab link.
+
+## 0.3.56 — 2026-12-16
+
+- Use matching 8px corners on listing cards. Keep the sort caret centered inside its control with reserved text space and an 8px right inset.
+
+## 0.3.55 — 2026-12-16
+
+- Route the instructions back control directly to the listing landing page. Compact featured-topic chips to 16px text, 24px logos, and shared 4px/8px control padding across breakpoints.
+
+## 0.3.54 — 2026-12-16
+
+- Add the Interactive listing view with sidebar topic filters, featured-topic chips, Labs/Cloud Labs/Sandboxes tabs, keyword search, sorting, local pagination, and expandable card descriptions. Use the shared type, spacing, controls, icons, and O’Reilly header. Connect the TensorFlow card to the mock lab and the lab’s back/home links to the listing.
+
+## 0.3.53 — 2026-12-15
+
+- Render exactly two varied-width title skeleton lines, independent of how many lines the loaded lab title wraps onto.
+
+## 0.3.52 — 2026-12-15
+
+- Reduce scrollable loading placeholders to three text lines total, keeping varied widths and the existing two placeholder groups.
+
+## 0.3.51 — 2026-12-15
+
+- Replace image-aware loading shapes with two generic text groups at the top of the scrollable content area. Retain varied line lengths, matching pane insets and the existing placeholder count for every lesson.
+
+## 0.3.50 — 2026-12-15
+
+- Vary skeleton text-line lengths for headings and paragraphs while retaining the existing placeholder count, positions and measured block geometry. Keep image placeholders full-sized.
+
+## 0.3.49 — 2026-12-15
+
+- Fit the existing three heading, two content and one footer placeholders to the actual lesson layout. The scrollable placeholders follow its first two content blocks (including a diagram where present); text placeholders mimic line heights. Preserve the real pane geometry while loading, and refit after font loading or resizing.
+
+## 0.3.48 — 2026-12-15
+
+- Keep the step heading and completion icon hidden throughout skeleton loading, overriding the heading’s flex display until loading finishes.
+
+## 0.3.47 — 2026-12-14
+
+- Match feedback to the restart dialog’s heading font and aligned action row. Add Cancel and primary Send feedback buttons, remove explanatory paragraphs, and preserve the textarea and local feedback simulation.
+
 ## 0.3.46 — 2026-12-12
 
 - Apply the selected animation settings: downward linear wipe for 300ms, hold 20ms, fade 1080ms; start #ef5b5b at 33%, middle #f58b8b at 0% positioned at 76%, end #ffb5b5 at 26%. Use these defaults in both the lab and animation controls.

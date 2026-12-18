@@ -1,6 +1,6 @@
 // Keep both panes usable; reduce the minimum proportionally in short workspaces.
-export function workspaceSplit(height, requested, elastic = false) {
-  const available = Math.max(0, height - 24);
+export function workspaceSplit(height, requested, elastic = false, statusHeight = 24) {
+  const available = Math.max(0, height - statusHeight);
   const minimum = Math.min(120, available * .3);
   const value = Math.min(available - minimum, Math.max(minimum, requested));
   const excess = requested - value;
@@ -10,9 +10,10 @@ export function workspaceSplit(height, requested, elastic = false) {
 
 export function bindWorkspaceResize(workspace, separator) {
   const ide = workspace.querySelector('.ide');
+  const statusHeight = () => workspace.querySelector('.status-bar').offsetHeight;
   let pointer, grabOffset = 0, ratio = 2 / 3, resistance = false, reboundTimer;
   function update(requested, elastic = false) {
-    const split = workspaceSplit(workspace.getBoundingClientRect().height, requested, elastic);
+    const split = workspaceSplit(workspace.offsetHeight, requested, elastic, statusHeight());
     ratio = split.available ? split.value / split.available : 2 / 3;
     resistance = split.visual !== split.value;
     workspace.style.setProperty('--ide-share', split.available ? String(split.visual / split.available) : String(ratio));
@@ -35,7 +36,7 @@ export function bindWorkspaceResize(workspace, separator) {
   function sync() {
     separator.hidden = workspace.classList.contains('terminal-expanded');
     end();
-    const available = Math.max(0, workspace.getBoundingClientRect().height - 24);
+    const available = Math.max(0, workspace.offsetHeight - statusHeight());
     update(available * ratio);
   }
   separator.addEventListener('pointerdown', event => {
@@ -54,7 +55,7 @@ export function bindWorkspaceResize(workspace, separator) {
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) separator.addEventListener(event, end);
   separator.addEventListener('keydown', event => {
     if (separator.hidden) return;
-    const split = workspaceSplit(workspace.getBoundingClientRect().height, ide.getBoundingClientRect().height);
+    const split = workspaceSplit(workspace.offsetHeight, ide.getBoundingClientRect().height, false, statusHeight());
     const requested = {ArrowUp: split.value - 8, ArrowDown: split.value + 8, Home: split.minimum, End: split.available - split.minimum}[event.key];
     if (requested === undefined) return;
     event.preventDefault();

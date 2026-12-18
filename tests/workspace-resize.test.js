@@ -13,6 +13,7 @@ test('workspace height limits resist overshoot while keeping short panes usable'
   assert.equal(short.minimum, 60);
   assert.ok(short.visual > 0);
   assert.equal(workspaceSplit(24, 0).visual, 0);
+  assert.equal(workspaceSplit(632, 400, false, 32).available, 600);
 });
 
 test('workspace divider captures drag, rebounds, resizes proportionally and restores after maximizing', t => {
@@ -24,7 +25,7 @@ test('workspace divider captures drag, rebounds, resizes proportionally and rest
     let height = 624, share = 2 / 3, captured;
     const handlers = {}, attributes = {}, classes = new Set();
     const separator = {hidden:false, addEventListener:(event, fn) => {handlers[event] = fn;}, setAttribute:(key, value) => {attributes[key] = value;}, setPointerCapture:id => {captured = id;}};
-    const workspace = {querySelector:() => ({getBoundingClientRect:() => ({height:(height - 24) * share})}), getBoundingClientRect:() => ({height, top:88}), style:{setProperty:(_, value) => {share = Number(value);}}, classList:{add:value => classes.add(value), remove:value => classes.delete(value), contains:value => classes.has(value)}};
+    const workspace = {get offsetHeight(){return height;}, querySelector:selector => selector === '.status-bar' ? {offsetHeight:24} : ({getBoundingClientRect:() => ({height:(height - 24) * share})}), getBoundingClientRect:() => ({height, top:88}), style:{setProperty:(_, value) => {share = Number(value);}}, classList:{add:value => classes.add(value), remove:value => classes.delete(value), contains:value => classes.has(value)}};
     const sync = bindWorkspaceResize(workspace, separator);
     const event = {button:0, pointerId:5, clientY:514, preventDefault(){}};
     handlers.pointerdown(event);
