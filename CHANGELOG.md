@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.97 — 2026-12-18
+
+- Reduce card percentage labels to 12px and position them 8px from the top and right edges.
+
 ## 0.4.96 — 2026-12-18
 
 - Simplify the active-content pill’s hover tooltip to Resume learning.
