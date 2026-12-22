@@ -7,9 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
-  <link rel="stylesheet" href="src/style.css?v=0.3.80"><link rel="stylesheet" href="src/instructions.css?v=0.3.52"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
-  <link rel="stylesheet" href="src/catalog.css?v=0.4.26">
-  <link rel="stylesheet" href="src/global-header.css?v=0.4.25">
+  <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
+  <link rel="stylesheet" href="src/catalog.css?v=0.4.94">
+  <link rel="stylesheet" href="src/global-header.css?v=0.4.84">
+  <link rel="stylesheet" href="src/radii.css?v=0.4.30">
 </head>
 <body class="catalog-app">
   <header class="global-header shared-global-header"></header>
@@ -18,7 +19,7 @@
       <div class="catalog-sidebar-scroll">
         <p class="catalog-eyebrow">Interactive</p><h1 id="catalog-title">Cloud labs</h1>
         <p id="catalog-description">Get hands-on training in live environments for AWS and Azure and move seamlessly from learning cloud skills to applying them on the job.</p>
-        <input id="topic-search" type="search" aria-label="Search Topics" placeholder="Search Topics">
+        <div class="catalog-topic-search"><input id="topic-search" type="search" aria-label="Search Topics" placeholder="Search Topics"></div>
         <div id="topic-options" class="topic-options"></div>
       </div>
       <footer class="catalog-filter-actions"><button id="clear-filters">Clear</button><span id="show-results"></span></footer>
@@ -31,13 +32,13 @@
       </nav>
       <div id="catalog-panel" class="catalog-results-scroll" role="tabpanel" aria-labelledby="type-cloud">
         <div id="featured-topics" class="featured-topics" aria-label="Featured topics"></div>
-        <div class="catalog-search-row"><input id="keyword" type="search" placeholder="Search Keywords" aria-label="Search Keywords"><div class="catalog-sort"><select id="sort" aria-label="Sort results"><option value="recent">Sort by: Recently Added</option><option value="title-asc">Sort by: Title A–Z</option><option value="title-desc">Sort by: Title Z–A</option></select><span class="catalog-sort-caret" data-icon="down" aria-hidden="true"></span></div></div>
+        <div class="catalog-search-row"><input id="keyword" type="search" placeholder="Search Keywords" aria-label="Search Keywords"><div class="catalog-sort"><button id="sort" type="button" aria-label="Sort results" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu" popovertarget="sort-menu"><span class="sort-prefix">Sort by:</span> <span id="sort-label">Recently Added</span></button><div id="sort-menu" class="catalog-sort-menu" popover role="listbox" aria-label="Sort results"><button type="button" role="option" aria-selected="true" data-sort="recent"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Recently Added</span></button><button type="button" role="option" aria-selected="false" data-sort="title-asc"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Title A–Z</span></button><button type="button" role="option" aria-selected="false" data-sort="title-desc"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Title Z–A</span></button></div><span class="catalog-sort-caret" data-icon="down" aria-hidden="true"></span></div></div>
         <div id="catalog-cards" class="catalog-cards"></div>
       </div>
       <nav id="catalog-pagination" class="catalog-pagination" aria-label="Results pages"></nav>
     </section>
   </main>
 
-  <script type="module" src="src/catalog.js?v=0.4.3"></script>
+  <script type="module" src="src/catalog.js?v=0.4.92"></script>
 </body>
 </html>

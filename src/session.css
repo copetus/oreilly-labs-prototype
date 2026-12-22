@@ -1,10 +1,10 @@
-.session-status{display:inline-flex;align-items:center;gap:var(--space-8);min-height:34px;padding:var(--space-0) var(--space-0) var(--space-0) var(--space-8);border:1px solid transparent;border-radius:8px;white-space:nowrap;font:400 var(--type-14)/1.5 var(--font-instructions);color:#30312b;background:#f3f3f6}
+.session-status{display:inline-flex;align-items:center;gap:var(--space-8);min-height:34px;padding:var(--space-0) var(--space-0) var(--space-0) var(--space-8);border:1px solid transparent;border-radius:var(--radius-control);white-space:nowrap;font:400 var(--type-14)/1.5 var(--font-instructions);color:#30312b;background:#f3f3f6}
 .session-status[data-state="connected"]{background:#f0faed;border-color:#ccebc3;color:#2d8121;font-family:var(--font-code);font-weight:600}
 .session-status[data-state="disconnected"],.session-status[data-state="expired"]{background:#fff8f8;border-color:#ecabad;color:#b00000}
 .session-symbol,.session-status .phosphor-icon{width:16px;height:16px;flex:none}
 .session-dot{background:#2d8121;border-radius:50%}
 .session-ring,.session-spinner{border:3px solid #cccdd8;border-radius:50%}
-.session-spinner{border-top-color:#0075e9;animation:session-spin 1s linear infinite}
+.session-spinner{border-top-color:var(--accent);animation:session-spin 1s linear infinite}
 .session-status .phosphor-icon{fill:#b00000}
 .lesson-top{column-gap:var(--space-8)}
 .lesson-top>.icon-button{padding-right:var(--space-8)}
@@ -12,10 +12,10 @@
 @media(prefers-reduced-motion:reduce){.session-spinner{animation:none}}
 
 .session-readout{display:inline-flex;align-items:center;gap:var(--space-8)}
-.session-restart{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:8px;color:inherit;flex:none}
+.session-restart{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);color:inherit;flex:none}
 .session-status .session-restart .phosphor-icon{fill:currentColor}
 .dialog-actions{display:flex;justify-content:flex-end;gap:var(--space-8);margin-top:var(--space-16)}
-.dialog-actions button{padding:var(--space-6) var(--space-16);border-radius:8px}
+.dialog-actions button{padding:var(--space-6) var(--space-16);border-radius:var(--radius-control)}
 
 .session-status[data-state="connected"] .session-restart:hover{background:#d8edcf;filter:none}
 
@@ -23,5 +23,5 @@
 .lab-app .session-status{column-gap:var(--space-0)}
 
 #dialog:has(.dialog-actions) h2{font-family:var(--font-instructions)}
-#dialog .dialog-close{display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+#dialog .dialog-close{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-control)}
 #dialog .dialog-close:hover,#dialog :is(#cancel-restart,#cancel-feedback):hover{background:var(--control-hover-bg);filter:none}

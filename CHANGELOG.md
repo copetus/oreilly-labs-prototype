@@ -1,5 +1,285 @@
 # Changelog
 
+## 0.4.96 — 2026-12-18
+
+- Simplify the active-content pill’s hover tooltip to Resume learning.
+
+## 0.4.95 — 2026-12-18
+
+- Lighten homepage section headings below the hero to regular weight.
+
+## 0.4.94 — 2026-12-18
+
+- Match Continue learning card widths to the shared homepage grid and add neutral percentage-complete labels below their progress strips.
+
+## 0.4.93 — 2026-12-18
+
+- Add reusable 4px card progress strips with a light gray track and O’Reilly red fill, showing simulated 40% and 65% values in Continue learning.
+
+## 0.4.92 — 2026-12-18
+
+- Add Continue learning with up to two recently opened unfinished content units, persisted locally and using existing cards without progress indicators. Resume environments directly and exclude the completed guided lab.
+
+## 0.4.91 — 2026-12-18
+
+- Rename Featured for you to What people like you are learning and add a senior product designer audience description.
+
+## 0.4.90 — 2026-12-18
+
+- Defer homepage section reveals until they enter the viewport, retaining skeletons offscreen and playing each section’s stagger once per visit.
+
+## 0.4.89 — 2026-12-18
+
+- Sequence homepage loading through hero, content cards, topic pills, then remaining sections. Give content cards a subtle upward entrance while pills and content-type blocks fade in.
+
+## 0.4.88 — 2026-12-18
+
+- Simulate homepage loading with layout-preserving hero, topic, card, and content-type skeletons, followed by opacity-only staggered reveals. Replay loading on restored homepage navigation and respect reduced motion.
+
+## 0.4.87 — 2026-12-18
+
+- Round book and audiobook covers to 4px and use a lighter neutral gray border.
+
+## 0.4.86 — 2026-12-18
+
+- Change book and audiobook cover outlines to a slightly darker neutral gray.
+
+## 0.4.85 — 2026-12-18
+
+- Add a subtle red-tinted outline around book and audiobook covers to distinguish predominantly white artwork.
+
+## 0.4.84 — 2026-12-18
+
+- Give header navigation links a very light red hover background using the shared accent tint.
+
+## 0.4.83 — 2026-12-18
+
+- Replace recommended content-type labels with the same topic pills used on lab cards: Deep Learning, Kubernetes, and Data Engineering.
+
+## 0.4.82 — 2026-12-18
+
+- Reduce the Join O’Reilly button’s vertical padding to the shared 8px spacing token.
+
+## 0.4.81 — 2026-12-18
+
+- Keep header navigation text dark at rest and use O’Reilly red on hover.
+
+## 0.4.80 — 2026-12-18
+
+- Style card author names as red, underlined link text while keeping the names non-interactive.
+
+## 0.4.79 — 2026-12-18
+
+- Increase the hero’s Join O’Reilly button to a 24px label with 16px vertical and 24px horizontal padding for greater prominence.
+
+## 0.4.78 — 2026-12-18
+
+- Use the shared O’Reilly red accent for the header’s text navigation links across the app.
+
+## 0.4.77 — 2026-12-18
+
+- Match the sidebar search border to the content search, and give both search fields and the sort trigger a darker border and very light neutral gray background on hover.
+
+## 0.4.76 — 2026-12-18
+
+- Keep the sidebar topic search sticky 16px below the global navigation once scrolled into place, with an opaque surface masking topic rows underneath.
+
+## 0.4.75 — 2026-12-18
+
+- Use neutral gray for Add to playlist icon controls across all catalog and media-card variants.
+
+## 0.4.74 — 2026-12-18
+
+- Fully round the Show Results control’s right corners so its hover surface follows the circular arrow.
+
+## 0.4.73 — 2026-12-18
+
+- Match homepage, catalog, Topics-page, and lab-detail topic-tag hover backgrounds to the cards’ neutral light gray.
+
+## 0.4.72 — 2026-12-18
+
+- Add reusable course, live-event, book, and audiobook card variants following the supplied wireframe. Vary homepage recommendations using verified O’Reilly titles, official covers, and bottom-aligned metadata and playlist actions.
+
+## 0.4.71 — 2026-12-18
+
+- Trial O’Reilly red as the primary UI accent across actions, active tabs, selections, badges, interface icons, and content-type illustrations. Preserve technology brand colors and neutral card hover backgrounds.
+
+## 0.4.70 — 2026-12-18
+
+- Use a shared neutral light gray (#f7f7f7) hover background across catalog, related, homepage content-type, and capability cards, lighter than selection-control hover surfaces.
+
+## 0.4.69 — 2026-12-18
+
+- Add a categorized, alphabetical Topics browsing page with rounded topic tags and existing logos only. Route the shared Topics navigation to it from every app screen.
+
+## 0.4.68 — 2026-12-18
+
+- Rename the shared navigation’s Start Learning action to Browse throughout the app.
+
+## 0.4.67 — 2026-12-18
+
+- Adjust the return pill’s left padding to 8px.
+
+## 0.4.66 — 2026-12-18
+
+- Reduce the active-content return pill’s left padding to 4px and its topic logo to 24×24px.
+
+## 0.4.65 — 2026-12-18
+
+- Add the clarified Claude topic with its brand mark between Flask and OpenAI. Use compact shared horizontal tag padding to accommodate the expanded topic row.
+
+## 0.4.64 — 2026-12-18
+
+- Replace TensorFlow and Machine Learning homepage tags with Flask and OpenAI using official logo assets, pending clarification of the additional “code” topic.
+
+## 0.4.63 — 2026-12-18
+
+- Lighten homepage section and banner headings to medium weight while preserving type sizes and card-title hierarchy.
+
+## 0.4.62 — 2026-12-18
+
+- Apply the shared light blue card hover background independently to every content-type block.
+
+## 0.4.61 — 2026-12-18
+
+- Move the active-content return icon before the technology logo in the floating pill.
+
+## 0.4.60 — 2026-12-18
+
+- Add the shared card border to the lower signup banner. Combine the content-type grid into one bordered surface with internal dividers, preserving four-column, two-column, and stacked layouts.
+
+## 0.4.59 — 2026-12-18
+
+- Remove Testing from the homepage popular topics row to avoid the extra wrapped tag.
+
+## 0.4.58 — 2026-12-18
+
+- Restyle the active-content return pill with a light surface, border, and shadow. Add a contextual return tooltip on hover and keyboard focus.
+
+## 0.4.57 — 2026-12-18
+
+- Tighten the capability section heading-to-introduction gap to 8px.
+
+## 0.4.56 — 2026-12-18
+
+- Increase homepage section separation to 48px and constrain content containers, including banner copy, to 1200px while preserving full-width backgrounds and navigation.
+
+## 0.4.55 — 2026-12-18
+
+- Replace only the active-content return pill’s chevron with the requested Lucide iteration-ccw icon, preserving its technology logo and title.
+
+## 0.4.54 — 2026-12-18
+
+- Add a dark wine-red capability section with four learning paths for AI adoption, practical AI skills, cloud, and security, using regular outline Phosphor icons and responsive cards.
+
+## 0.4.53 — 2026-12-18
+
+- Use 16px topic-tag gaps at every width and expand homepage popular topics with TensorFlow, Machine Learning, and Testing. Fill the desktop row while retaining natural wrapping on compact layouts and matching filtered destinations.
+
+## 0.4.52 — 2026-12-18
+
+- Keep the homepage shared header pinned to the viewport top as the page scrolls.
+
+## 0.4.51 — 2026-12-18
+
+- Refresh shared header imports across all app screens so the brand consistently opens the homepage. Save sandbox workspace state when leaving through the logo, keeping its destination separate from the close control’s detail route.
+
+## 0.4.50 — 2026-12-18
+
+- Add verified individual annual pricing ($499/year versus $588 for twelve monthly payments), savings, monthly alternative, and billing/tax terms to the homepage hero. Change the lower account banner to white with dark text.
+
+## 0.4.49 — 2026-12-18
+
+- Make the top subscription banner full bleed directly below the header, removing its outer gutter and corner treatment while aligning its inner copy with the homepage content.
+
+## 0.4.48 — 2026-12-18
+
+- Add an O’Reilly-branded account invitation immediately after content-type browsing, with a soft blush background and create-account action, without decorative artwork.
+
+## 0.4.47 — 2026-12-18
+
+- Reduce homepage recommended, featured, and content-type card grid gaps to 16px.
+
+## 0.4.46 — 2026-12-18
+
+- Add a logo-free dark wine-red subscription banner above homepage topics, with O’Reilly-focused learning copy and a link to the official account signup page.
+
+## 0.4.45 — 2026-12-18
+
+- Add a topmost homepage topic section with technology logos and links to topic-filtered lab listings, styled with the shared chip, typography, and spacing conventions.
+
+## 0.4.44 — 2026-12-18
+
+- Stack each content-type illustration above a centered title and short description within the existing four-card section.
+
+## 0.4.43 — 2026-12-18
+
+- Present Books, Video courses, Audiobooks, and Interactive labs in a responsive content-type grid with coordinated illustrations. Interactive labs links to the existing lab catalog; the other categories remain visual placeholders.
+
+## 0.4.42 — 2026-12-18
+
+- Place the playlist Create action below its name field, match both heights, and apply Cancel-style padding with a light contained border.
+
+## 0.4.41 — 2026-12-18
+
+- Add a homepage with recommended and featured catalog cards, content-type browsing, and the shared navigation. Link the brand to this homepage and provide a rounded return widget for the latest opened lab or sandbox using its name and logo.
+
+## 0.4.40 — 2026-12-18
+
+- Mute the sort label separately from its selected value, add subtle popover entrance and exit motion with reduced-motion support, and match the keyword search placeholder and accessible label to the active content tab.
+
+## 0.4.39 — 2026-12-18
+
+- Reduce the sort dropdown container padding to 4px on all sides.
+
+## 0.4.38 — 2026-12-18
+
+- Remove the shared O’Reilly brand link hover background while retaining navigation and keyboard focus styling.
+
+## 0.4.37 — 2026-12-18
+
+- Reveal sandbox IDE panes in a quick fade stagger after loading, followed by their controls, file rows, tabs, and editor content. Keep layout stationary and honor reduced motion.
+
+## 0.4.36 — 2026-12-18
+
+- Remove sort option offsets and separators. Identify the active option with a compact 16px check matching the sandbox version selector.
+
+## 0.4.35 — 2026-12-18
+
+- Replace the native listing sort menu with an anchored keyboard-accessible popover using shared fonts, 16px padding, separated options with 4px offsets, rounded corners, and light gray hover surfaces.
+
+## 0.4.34 — 2026-12-18
+
+- Align sidebar filter checkbox content with the sidebar content edges while extending padded hit and hover areas outward. Preserve the same alignment in the compact scrolling filter grid.
+
+## 0.4.33 — 2026-12-18
+
+- Keep the responsive stacked sort control at its intrinsic width, aligned to the left of the listing content.
+
+## 0.4.32 — 2026-12-18
+
+- Replace sandbox entrance and exit scaling and movement with short stationary fades. Show the shared IDE loading overlay before revealing the editor.
+
+## 0.4.31 — 2026-12-18
+
+- Soften unchecked sidebar and playlist checkboxes to match the in-page search outline (#cbcdd8), retaining blue checked states and keyboard focus outlines.
+
+## 0.4.30 — 2026-12-18
+
+- Standardize controls and containing surfaces on a shared 8px corner-radius token. Align search fields, selects, checkboxes, playlist fields, topic links, pagination selections, dialogs, and workspace inputs while keeping circular status indicators and icon geometry.
+
+## 0.4.29 — 2026-12-18
+
+- Soften the in-page keyword search and sort control borders to the shared light card border color (#cbcdd8), preserving keyboard focus outlines.
+
+## 0.4.28 — 2026-12-18
+
+- Constrain and center the listing search/sort row to the card grid’s shared responsive width, aligning both left and right edges across one-, two-, and three-column layouts.
+
+## 0.4.27 — 2026-12-18
+
+- Expand Labs and Cloud Labs to 60 authored content units each, with ten per featured technology. Show 15 cards per page so both types have four full pages; retain the six sandbox entries and their existing page size.
+
 ## 0.4.26 — 2026-12-18
 
 - Match card hover backgrounds to the quick-select topic chips’ light blue surface (#eff4fa), keeping title links transparent.

@@ -1,4 +1,4 @@
-import './global-header.js?v=0.4.1';
+import './global-header.js?v=0.4.92';
 import {getSandboxDetail} from './sandbox-detail-data.js?v=0.4.7';
 import {bindDetailMotion} from './page-motion.js?v=0.4.6';
 import {renderIcons,escapeHTML} from './instructions.js?v=0.3.29';

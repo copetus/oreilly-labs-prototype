@@ -1,0 +1,2 @@
+// Lucide iteration-ccw. ISC license: docs/LUCIDE-LICENSE.txt.
+export const returnContentIcon="<svg class=\"return-content-icon\" aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 14 4 4-4 4\" />\n  <path d=\"M20 10a8 8 0 1 0-8 8h8\" />\n</svg>\n";

@@ -1,3 +1,4 @@
+import {additionalChallenges} from './catalog-additions.js?v=0.4.27';
 export const catalogTopics = [
   ['kubernetes','Kubernetes'],['azure','Microsoft Azure'],['python','Python'],['java','Java'],
   ['sql','SQL'],['docker','Docker'],['scikit-learn','Scikit-learn'],['go','Go'],['csharp','C#'],
@@ -96,6 +97,9 @@ const challenges = {
     sandbox: ['.NET Sandbox','Practice C#, dotnet CLI commands, and unit tests in a prepared .NET solution.']
   }
 };
+for(const [topic,types] of Object.entries(additionalChallenges)){
+  for(const [type,items] of Object.entries(types))challenges[topic][type].push(...items);
+}
 export const catalogItems = featuredTopics.flatMap(([topic,label],topicIndex)=>{
   const group=challenges[topic];
   return [
@@ -109,7 +113,7 @@ export const catalogItems = featuredTopics.flatMap(([topic,label],topicIndex)=>{
   ];
 });
 
-export function queryCatalog(items,{type='cloud',topics=[],keyword='',sort='recent',page=1,pageSize=6}={}) {
+export function queryCatalog(items,{type='cloud',topics=[],keyword='',sort='recent',page=1,pageSize=type==='sandboxes'?6:15}={}) {
   const query=keyword.trim().toLocaleLowerCase();
   const filtered=items.filter(item=>item.type===type && (!topics.length || item.topics.some(topic=>topics.includes(topic))) && `${item.title} ${item.description} ${item.author||''} ${item.badge}`.toLocaleLowerCase().includes(query));
   filtered.sort((a,b)=>sort==='title-asc'?a.title.localeCompare(b.title):sort==='title-desc'?b.title.localeCompare(a.title):b.added-a.added);

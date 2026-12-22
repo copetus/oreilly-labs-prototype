@@ -1,4 +1,4 @@
-import './global-header.js?v=0.4.1';
+import './global-header.js?v=0.4.92';
 import {bindDetailMotion} from './page-motion.js?v=0.4.0';
 import {getLabDetail,labDetails,labTopicHref} from './lab-detail-data.js?v=0.3.92';
 import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.3.87';

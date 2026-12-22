@@ -102,7 +102,7 @@ Topic logos are bundled from the Devicon project at tag v2.17.0 (`https://github
 
 ### Catalog challenge content
 
-The catalog contains 48 authored challenge summaries across Azure, Python, Kubernetes, Scala, Swift, and .NET. These are prototype catalog entries, not imported O’Reilly courses; only the existing TensorFlow card opens a runnable lab. No external author attribution is asserted for the authored summaries. The 48 entries include 29 labs, 13 cloud labs, and six sandboxes, using the bundled topic logos. The Neural Networks TensorFlow card appears in Cloud Labs and opens its detail screen from anywhere on the card; Start lab then opens the existing experience; its plus action opens Add to playlist.
+The catalog contains 126 authored content units across Azure, Python, Kubernetes, Scala, Swift, and .NET. These are prototype catalog entries, not imported O’Reilly courses; only the existing TensorFlow card opens a runnable lab. No external author attribution is asserted for the authored summaries. The 126 entries include 60 labs, 60 cloud labs, and six sandboxes. Labs and Cloud Labs each display 15 cards per page across four pages, using the bundled topic logos. The Neural Networks TensorFlow card appears in Cloud Labs and opens its detail screen from anywhere on the card; Start lab then opens the existing experience; its plus action opens Add to playlist.
 
 Technical references used to check the cloud challenge scenarios:
 - [Azure Databricks Scala development](https://learn.microsoft.com/en-us/azure/databricks/languages/scala) — Scala notebook and job support; the notebook exercise specifies classic compute.
@@ -127,3 +127,22 @@ Version reference pages: [Python releases](https://www.python.org/downloads/rele
 - scala: [https://docs.scala-lang.org/tutorials/scala-for-java-programmers.html](https://docs.scala-lang.org/tutorials/scala-for-java-programmers.html)
 - swift: [https://www.swift.org/about/](https://www.swift.org/about/)
 - dotnet: [https://dotnet.microsoft.com/en-us/languages](https://dotnet.microsoft.com/en-us/languages)
+
+The homepage is `home.html`, reachable through the shared O’Reilly logo. Its recommended/featured cards reuse the catalog components. A local active-content record powers the return widget after a lab or sandbox is opened; it links to the existing simulated environment and does not provision or retain a remote session.
+
+Homepage subscription pricing is based on the [official O’Reilly individual signup page](https://learning.oreilly.com/signup/), checked for the v0.4.50 update: $49 monthly or $499 annually (15% savings), plus applicable tax/VAT. The crossed-out $588 is twelve monthly payments, not a former annual price.
+
+The homepage capability section uses the regular (outline) sparkle, robot, cloud, and shield-check icons from the same pinned Phosphor source as the shared icon set, under `docs/PHOSPHOR-LICENSE.txt`. These are an explicit visual exception requested for the section.
+
+Homepage topic logo sources: [Flask](https://github.com/pallets/flask/blob/main/docs/_static/flask-icon.svg) and the black Blossom from the [official OpenAI logo pack](https://cdn.openai.com/brand/OpenAI-Logos-2025.zip). Brand marks identify learning topics; they do not imply affiliation or endorsement.
+
+The Claude topic mark is from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/claude.svg), rendered in its clay brand color.
+
+Recommended-format card metadata and covers (v0.4.72):
+- [Deep Learning with TensorFlow, Keras, and PyTorch](https://www.oreilly.com/library/view/deep-learning-with/9780136617617/): Jon Krohn’s video course, 7h 19m.
+- [Certified Kubernetes Administrator (CKA) Exam Prep](https://www.oreilly.com/live-events/certified-kubernetes-administrator-cka-exam-prep/0636920459743/): Benjamin Muschko’s live event. No session date is displayed.
+- [Designing Data-Intensive Applications](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/): book by Martin Kleppmann.
+- [Designing Data-Intensive Applications audiobook](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781663728289/): Martin Kleppmann’s title, narrated by Benjamin Lange. The card credits the author.
+- Cover images come from the corresponding O’Reilly `/covers/urn:orm:book:9781491903063/296w/` and `/covers/urn:orm:audiobook:9781663728289/296w/` endpoints. These title links open the official O’Reilly experience; the local prototype does not serve book or audio content.
+
+Continue learning stores recently opened card identities on this device and shows at most two, newest first. Opening an environment directly also records it; existing active-content storage is retained as a fallback. The guided lab’s saved completion flag excludes it once finished. External books, courses, and events have no connected completion service in this prototype, and sandboxes have no finish action, so these remain resumable after opening. Continue learning cards show simulated 40% and 65% progress strips, independent of actual completion.

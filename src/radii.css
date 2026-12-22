@@ -1,0 +1,2 @@
+/* Shared corner radius for controls and their containing surfaces. */
+:root{--radius-control:8px}

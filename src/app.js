@@ -1,4 +1,4 @@
-import './global-header.js?v=0.4.1';
+import './global-header.js?v=0.4.92';
 import {bindLabMotion} from './page-motion.js?v=0.4.0';
 import {bindInstructionSkeleton} from './instruction-skeleton.js?v=0.3.53';
 import {playTaskFeedback} from './task-feedback.js?v=0.3.46';

@@ -6,16 +6,16 @@ test('catalog combines content type, topic OR selection and keyword filters',()=
   const results=queryCatalog(catalogItems,{type:'cloud',topics:['azure','kubernetes'],keyword:'IDENTITY'});
   assert.ok(results.total>0);
   assert.ok(results.items.every(item=>item.type==='cloud'&&item.topics.includes('azure')&&`${item.title} ${item.description}`.toLowerCase().includes('identity')));
-  assert.equal(queryCatalog(catalogItems,{type:'cloud',topics:['python']}).total,3);
+  assert.equal(queryCatalog(catalogItems,{type:'cloud',topics:['python']}).total,10);
   assert.equal(queryCatalog(catalogItems,{type:'cloud',keyword:'TensorFlow'}).items[0].href,'./lab-detail.html');
 });
 test('sorting and pagination clamp stale pages and count only matching local results',()=>{
-  const pages=Array.from({length:3},(_,index)=>queryCatalog(catalogItems,{page:index+1,sort:'title-asc'}));
-  assert.equal(pages[0].total,13);
+  const pages=Array.from({length:4},(_,index)=>queryCatalog(catalogItems,{page:index+1,sort:'title-asc'}));
+  assert.equal(pages[0].total,60);
   const last=queryCatalog(catalogItems,{page:999,sort:'title-asc'});
-  assert.deepEqual([last.page,last.start,last.end],[3,13,13]);
+  assert.deepEqual([last.page,last.start,last.end],[4,46,60]);
   const items=pages.flatMap(result=>result.items);
-  assert.equal(new Set(items.map(item=>item.id)).size,13);
+  assert.equal(new Set(items.map(item=>item.id)).size,60);
   const titles=items.map(item=>item.title);
   assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b)));
   const empty=queryCatalog(catalogItems,{keyword:'no-matching-content',page:999});
@@ -28,17 +28,19 @@ test('every featured topic has distinct, descriptive cards and its matching logo
   for (const [topic,label] of featuredTopics) {
     for (const type of ['cloud','labs','sandboxes']) {
       const {items,total}=queryCatalog(catalogItems,{type,topics:[topic]});
-      assert.equal(total,topic==='python'?(type==='labs'?4:type==='cloud'?3:1):(type==='labs'?5:type==='cloud'?2:1),`${topic} ${type}`);
+      assert.equal(total,type==='sandboxes'?1:10,`${topic} ${type}`);
       assert.ok(items.every(item=>item.logo===topic&&item.badge===label&&item.description.length>50));
     }
   }
 });
 
-test('the catalog has exactly 48 content units across all content types',()=>{
-  assert.equal(catalogItems.length,48);
-  for (const [type,count] of [['labs',29],['cloud',13],['sandboxes',6]]) {
-    const pages=Array.from({length:Math.ceil(count/6)},(_,index)=>queryCatalog(catalogItems,{type,page:index+1}));
-    assert.ok(pages.every(result=>result.total===count&&result.items.length>0&&result.items.length<=6));
+test('labs and cloud labs each have four full pages of 15 distinct content units',()=>{
+  assert.equal(catalogItems.length,126);
+  for (const [type,count] of [['labs',60],['cloud',60],['sandboxes',6]]) {
+    const pageSize=type==='sandboxes'?6:15;
+    const pages=Array.from({length:Math.ceil(count/pageSize)},(_,index)=>queryCatalog(catalogItems,{type,page:index+1}));
+    assert.ok(pages.every(result=>result.total===count&&result.items.length===pageSize));
+    assert.equal(pages.length,type==='sandboxes'?1:4);
     assert.equal(new Set(pages.flatMap(result=>result.items.map(item=>item.id))).size,count);
   }
 });

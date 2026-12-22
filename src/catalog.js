@@ -1,6 +1,6 @@
-import './global-header.js?v=0.4.1';
+import './global-header.js?v=0.4.92';
 import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.3.87';
-import {catalogItems,catalogTopics,featuredTopics,queryCatalog} from './catalog-data.js?v=0.4.3';
+import {catalogItems,catalogTopics,featuredTopics,queryCatalog} from './catalog-data.js?v=0.4.27';
 import {escapeHTML as escape,icon,renderIcons,navigationAction} from './instructions.js?v=0.3.29';
 
 const $=selector=>document.querySelector(selector);
@@ -45,6 +45,9 @@ function revealCards(animate) {
 }
 function render(animate=true) {
   const names={labs:'Labs',cloud:'Cloud labs',sandboxes:'Sandboxes'};
+  const searchLabel=`Search ${state.type==='cloud'?'Cloud Labs':names[state.type]}`;
+  $('#keyword').placeholder=searchLabel;
+  $('#keyword').setAttribute('aria-label',searchLabel);
   const sidebarChanged=sidebarType!==state.type;
   if(sidebarChanged)rewriteText($('#catalog-title'),names[state.type],animate&&sidebarType!==undefined);
   document.title=`${names[state.type]} | O’Reilly Interactive`;
@@ -75,9 +78,34 @@ $('.catalog-tabs').addEventListener('click',event=>{const button=event.target.cl
 $('.catalog-tabs').addEventListener('keydown',event=>{const buttons=[...document.querySelectorAll('[data-type]')];const index=buttons.indexOf(event.target);if(index<0)return;const next={ArrowRight:(index+1)%buttons.length,ArrowLeft:(index+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[event.key];if(next===undefined)return;event.preventDefault();changeType(buttons[next].dataset.type);buttons[next].focus();});
 $('#keyword').addEventListener('input',event=>{state.keyword=event.target.value;state.page=1;render();});
 $('#catalog-global-search').onsubmit=event=>{event.preventDefault();state.keyword=$('#global-keyword').value;$('#keyword').value=state.keyword;state.page=1;render();};
-$('#sort').onchange=event=>{state.sort=event.target.value;state.page=1;render();};
+const sortMenu=$('#sort-menu');
+function updateSort(){
+  const options=[...sortMenu.querySelectorAll('[data-sort]')];
+  options.forEach(option=>option.setAttribute('aria-selected',String(option.dataset.sort===state.sort)));
+  $('#sort-label').textContent=options.find(option=>option.dataset.sort===state.sort).textContent;
+}
+function positionSortMenu(){
+  const rect=$('#sort').getBoundingClientRect();
+  sortMenu.style.left=`${Math.max(8,Math.min(rect.left,innerWidth-sortMenu.offsetWidth-8))}px`;
+  sortMenu.style.top=`${Math.max(8,Math.min(rect.bottom+8,innerHeight-sortMenu.offsetHeight-8))}px`;
+}
+sortMenu.addEventListener('toggle',event=>{
+  const open=event.newState==='open';$('#sort').setAttribute('aria-expanded',String(open));
+  if(open){positionSortMenu();sortMenu.querySelector('[aria-selected=true]').focus();}
+});
+window.addEventListener('resize',()=>{if(sortMenu.matches(':popover-open'))positionSortMenu();});
+sortMenu.onclick=event=>{
+  const option=event.target.closest('[data-sort]');if(!option)return;
+  state.sort=option.dataset.sort;state.page=1;updateSort();sortMenu.hidePopover();$('#sort').focus();render();
+};
+sortMenu.addEventListener('keydown',event=>{
+  const options=[...sortMenu.querySelectorAll('[data-sort]')],index=options.indexOf(document.activeElement);
+  const next={ArrowDown:(index+1)%options.length,ArrowUp:(index+options.length-1)%options.length,Home:0,End:options.length-1}[event.key];
+  if(next!==undefined){event.preventDefault();options[next].focus();}
+  if(event.key==='Escape')$('#sort').focus();
+});
+$('#sort').addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();sortMenu.showPopover();}});
 $('#catalog-pagination').addEventListener('click',event=>{const button=event.target.closest('[data-page]');if(!button||button.disabled)return;state.page=Number(button.dataset.page);render();$('#catalog-panel').scrollTop=0;$('#catalog-pagination [aria-current=page]')?.focus({preventScroll:true});});
 bindCardPlaylists($('#catalog-cards'));
-$('#browse-topics').onclick=()=>$('#topic-search').focus();
 $('#start-learning').onclick=()=>changeType('labs');
-$('#whats-new').onclick=()=>{state.sort='recent';$('#sort').value='recent';state.page=1;render();$('#catalog-panel').scrollTop=0;};
+$('#whats-new').onclick=()=>{state.sort='recent';updateSort();state.page=1;render();$('#catalog-panel').scrollTop=0;};

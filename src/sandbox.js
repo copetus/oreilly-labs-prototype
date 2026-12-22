@@ -1,4 +1,4 @@
-import './global-header.js?v=0.4.1';
+import './global-header.js?v=0.4.92';
 import {sandboxes,sandboxFiles,executeSandbox} from './sandbox-data.js?v=0.3.87';
 import {icon,renderIcons,escapeHTML as escape,highlightCode} from './instructions.js?v=0.3.29';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
@@ -99,6 +99,26 @@ window.addEventListener('online',()=>{session=transitionSession(session,'connect
 setInterval(()=>{const now=Date.now(),elapsed=Math.floor((now-lastTick)/1000);if(!elapsed)return;lastTick=now;session=transitionSession(session,'tick',elapsed);renderSession();},1000);
 $('#sandbox-version-menu').onclick=event=>{const option=event.target.closest('[data-version]');if(!option)return;if(option.dataset.version===version){$('#sandbox-version-menu').hidePopover();$('#sandbox-version').focus();return;}persist();const url=new URL(location.href);url.searchParams.set('topic',id);try{localStorage.setItem(`oreilly-sandbox-${id}-version`,option.dataset.version);}catch{}location.href=url.href;};
 renderFiles();renderSession();
+const ide=$('.ide');
+ide.querySelectorAll(':scope > :not(.ide-loading)').forEach(region=>{region.inert=true;});
+setTimeout(()=>{
+  ide.classList.remove('is-loading');
+  ide.setAttribute('aria-busy','false');
+  const regions=[...ide.querySelectorAll(':scope > :not(.ide-loading)')];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    regions.forEach(region=>{region.inert=false;});
+  }else{
+    const reveal=(element,delay)=>element.animate([{opacity:0},{opacity:1}],{duration:180,delay,easing:'ease-out',fill:'backwards'});
+    regions.forEach((region,index)=>{
+      const delay=index*60;
+      const paneAnimation=reveal(region,delay);
+      const content=[...region.querySelectorAll(':scope > button,.explorer-title,#toggle-folder,#file-list > button,.outline,#editor-tabs > .editor-file-tab,.breadcrumbs,.editor-surface')];
+      const animations=[paneAnimation,...content.map((element,item)=>reveal(element,delay+60+Math.min(item,5)*30))];
+      Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{region.inert=false;});
+    });
+  }
+  fit();
+},2500);
 $('#command').placeholder=`${config.name} ${version} sandbox`;
 
 // Prepare the destination behind the opaque workspace, ready to reveal on exit.
@@ -128,7 +148,10 @@ function prepareDestinationPreview(){
 }
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(prepareDestinationPreview,600);
 
-// Reverse the same entrance timelines before returning to the catalog.
+// The brand link goes directly home; save this workspace before leaving.
+$('.shared-global-header .brand').addEventListener('click',persist);
+
+// Fade the environment away over its detail screen.
 let closingSandbox=false;
 $('.sandbox-controls a[aria-label="Close sandbox"]').addEventListener('click',async event=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -149,11 +172,10 @@ $('.sandbox-controls a[aria-label="Close sandbox"]').addEventListener('click',as
     const returnUrl=new URL(destination);returnUrl.searchParams.set('revealStarted',String(started));
     destination=returnUrl.href;
     animations.forEach(animation=>{
-      // Reverse the geometry, keeping the exit easing independent of entry.
+      // Keep the layout stationary while revealing the destination.
       const style=getComputedStyle(animation.effect.target);
-      const distance=getComputedStyle(document.documentElement).getPropertyValue('--space-24').trim();
-      animation.effect.setKeyframes([{opacity:style.opacity,transform:style.transform},{opacity:0,transform:`translateY(${distance}) scale(.96)`}]);
-      animation.effect.updateTiming({duration:240,easing:'cubic-bezier(0,0,.2,1)',direction:'normal'});
+      animation.effect.setKeyframes([{opacity:style.opacity},{opacity:0}]);
+      animation.effect.updateTiming({duration:180,easing:'cubic-bezier(0,0,.2,1)',direction:'normal'});
       animation.currentTime=0;
       animation.playbackRate=1;
       animation.play();

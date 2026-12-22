@@ -75,7 +75,7 @@
 .lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-width:auto;scrollbar-color:#9699a2 #f3f2f5}
 .lab-app .lesson-content::-webkit-scrollbar,.lab-app .lesson-heading::-webkit-scrollbar{width:8px;height:8px}
 .lab-app .lesson-content::-webkit-scrollbar-track,.lab-app .lesson-heading::-webkit-scrollbar-track{background:#f3f2f5}
-.lab-app .lesson-content::-webkit-scrollbar-thumb,.lab-app .lesson-heading::-webkit-scrollbar-thumb{background:#9699a2;border-radius:8px}
+.lab-app .lesson-content::-webkit-scrollbar-thumb,.lab-app .lesson-heading::-webkit-scrollbar-thumb{background:#9699a2;border-radius:var(--radius-control)}
 /* Non-auto standard colors override WebKit custom scrollbars on macOS. */
 @supports selector(::-webkit-scrollbar){
   .lab-app .lesson-content,.lab-app .lesson-heading{scrollbar-color:auto}
@@ -121,9 +121,9 @@
 /* Keep keyboard outlines inside the scrolling tab group. */
 .workspace #terminal-tabs .terminal-tab-select:focus-visible{outline-offset:var(--space-2)}
 .terminal-tab-label{gap:var(--space-8)}
-.workspace .terminal-tab-select{padding:var(--space-0);font:inherit;color:inherit;border-radius:4px}
+.workspace .terminal-tab-select{padding:var(--space-0);font:inherit;color:inherit;border-radius:var(--radius-control)}
 .workspace .terminal-tab-select:hover:not(:disabled):not(:active){background:transparent}
-.terminal-tab-close{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:8px;color:inherit}
+.terminal-tab-close{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);color:inherit}
 #terminal-tabs .terminal-tab:has(.terminal-tab-close) .terminal-tab-label{padding-top:var(--space-4);padding-bottom:var(--space-4);padding-right:var(--space-4)}
 
 /* The close control remains distinct from its containing tab on hover. */
@@ -135,17 +135,17 @@
 /* File tabs follow the supplied VS Code surface hierarchy. */
 .lab-app .editor-area{background:#1f1f1f}
 .lab-app .editor-tabs{background:#2b2b2b;min-height:40px}
-.editor-file-tab{display:inline-flex;align-items:center;flex-shrink:0;min-height:40px;color:#9d9d9d;border-radius:8px 8px 0 0;padding-right:var(--space-4)}
+.editor-file-tab{display:inline-flex;align-items:center;flex-shrink:0;min-height:40px;color:#9d9d9d;border-radius:var(--radius-control) var(--radius-control) 0 0;padding-right:var(--space-4)}
 .editor-file-tab.selected{background:#1f1f1f;color:#ccc}
 .editor-file-tab:hover{background:#343434}
 .editor-file-tab.selected:hover{background:#1f1f1f}
 .workspace .editor-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);background:transparent;color:inherit;border:0;box-shadow:none;font-size:var(--type-14);padding:var(--space-4) var(--space-8);white-space:nowrap}
-.workspace .editor-tabs .editor-file-select{min-height:40px;border-radius:8px 8px 0 0}
+.workspace .editor-tabs .editor-file-select{min-height:40px;border-radius:var(--radius-control) var(--radius-control) 0 0}
 .editor-file-select .file-icon{display:flex;align-items:center}
 .editor-file-name{line-height:24px}
 .editor-file-dirty:empty{display:none}
-.workspace .editor-tabs .editor-file-select:hover:not(:disabled):not(:active){background:transparent;border-radius:8px 8px 0 0}
-.workspace .editor-tabs .editor-file-close{min-width:40px;min-height:32px;border-radius:8px}
+.workspace .editor-tabs .editor-file-select:hover:not(:disabled):not(:active){background:transparent;border-radius:var(--radius-control) var(--radius-control) 0 0}
+.workspace .editor-tabs .editor-file-close{min-width:40px;min-height:32px;border-radius:var(--radius-control)}
 .workspace .editor-tabs .editor-file-close:hover:not(:disabled):not(:active){background:#44463f;color:#fff}
 .editor-area.is-editor-empty .breadcrumbs,.editor-area.is-editor-empty .editor-surface{visibility:hidden}
 
@@ -170,9 +170,9 @@
 .workspace-pane{min-height:0;overflow:auto;flex:1;padding:var(--space-8)}
 .workspace-pane[hidden]{display:none}
 .explorer-files{display:flex;flex-direction:column;padding:var(--space-0)}
-.workspace-pane input{width:100%;min-width:0;background:#22231f;color:#eee;border:1px solid #54564d;border-radius:4px;padding:var(--space-4) var(--space-8);font-size:var(--type-14)}
+.workspace-pane input{width:100%;min-width:0;background:#22231f;color:#eee;border:1px solid #54564d;border-radius:var(--radius-control);padding:var(--space-4) var(--space-8);font-size:var(--type-14)}
 .workspace-pane-list{display:flex;flex-direction:column;gap:var(--space-4)}
-.workspace-pane-list button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:var(--space-4) var(--space-8);font-size:var(--type-12);border-radius:8px}
+.workspace-pane-list button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:var(--space-4) var(--space-8);font-size:var(--type-12);border-radius:var(--radius-control)}
 .workspace-pane-list button[aria-current=true]{background:#41433a;color:#fff}
 .workspace-pane p{margin:var(--space-8);font-size:var(--type-12)}
 .workspace-settings{font-size:var(--type-12)}
