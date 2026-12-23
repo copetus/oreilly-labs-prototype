@@ -1,5 +1,81 @@
 # Changelog
 
+## 0.4.291
+
+- Increase account-banner elephant and penguin artwork by 35%, retaining its bottom-right anchor and stronger crop.
+
+## 0.4.290
+
+- Enlarge the account banner illustration, clipping the elephant at the top while retaining both penguins, with a separate lower illustration area on compact screens.
+
+## 0.4.289
+
+- Use only the static monochrome chameleon in the homepage hero, retaining its existing placement and blend.
+
+## 0.4.288
+
+- Restore the static tarsier portrait in the interactive content empty state, removing blinking and idle motion.
+
+## 0.4.287
+
+- Animate the interactive content empty-state tarsier with occasional blinks and a subtle idle tilt. Preserve the static illustration for reduced motion.
+
+## 0.4.286
+
+- Move Topics sidebar padding onto the title/category navigation and let the owl illustration reach the bottom and clip against the sidebar’s left edge.
+
+## 0.4.285
+
+- Use the tarsier portrait above the interactive content empty-state message and replace the Topics sidebar illustration with the owl.
+
+## 0.4.284
+
+- Hide topic section dividers with transparent borders, preserving section spacing for easy restoration.
+
+## 0.4.283
+
+- Add an original front-facing engraved tarsier beneath Topics sidebar categories, scaling proportionally within the remaining space.
+
+## 0.4.282
+
+- Remove the fixed lower-left chameleon decoration, retaining the monochrome chameleon in the hero rotation.
+
+## 0.4.281
+
+- Slow the hero slideshow to five-second image changes with two-second crossfades.
+
+## 0.4.280
+
+- Include the elephant-and-penguins illustration in the hero’s automatic rotation.
+
+## 0.4.279
+
+- Cycle the hero between the original tiger, tiger family, and regenerated monochrome chameleon every 2.5 seconds using the same blended illustration treatment and a 320ms crossfade. Pause while hidden and respect reduced motion.
+
+## 0.4.278
+
+- Replace the hero tiger with the tiger-and-two-cubs illustration, preserving its placement and screen blending.
+
+## 0.4.277
+
+- Fix the existing chameleon illustration to the homepage’s bottom-left screen corner and mirror it to face right.
+
+## 0.4.276
+
+- Enlarge the hero tiger with a prominent face on the right, show its original rose engraving clearly, and place the annual plan beneath the copy on the left to match the supplied reference.
+
+## 0.4.275
+
+- Display the lower account banner’s elephant and penguins at full opacity without blending.
+
+## 0.4.274
+
+- Add original engraved elephant and penguin artwork to the right of the homepage account banner.
+
+## 0.4.273
+
+- Add an original engraved tiger as a subtle decorative overlay blended into the homepage subscription banner.
+
 ## 0.4.272
 
 - Remove Overview headings from audiobook, course, lab, and sandbox details while retaining their description text.

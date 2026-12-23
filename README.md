@@ -190,3 +190,11 @@ Audiobook card covers use the requested Lucide [Volume 2](https://lucide.dev/ico
 The audiobook More options menu uses Lucide Ellipsis and offers Reset progress. Its confirmation modal pauses playback; Cancel resumes it when appropriate. Confirm resets every chapter’s position, completion, furthest position, and listening time, returns to the first chapter paused, and preserves playback speed.
 
 Audiobook speed uses a fixed set: 0.5×, 0.75×, 1×, 1.25×, and 1.75×. The active rate stays at the control; the other four reveal above or below it in speed order. Unsupported previously saved rates fall back to 1×.
+
+The homepage subscription banner uses an original generated natural-history-style tiger engraving at `src/assets/illustrations/tiger-with-two-cubs.png`. It is decorative, shown prominently on the right through a screen blend of its original engraving, and does not intercept pointer input.
+
+The account invitation banner pairs an original generated elephant and penguin engraving in `src/assets/illustrations/account-elephant-penguins.png`, displayed in original black and white at full opacity on the empty right side without intercepting controls.
+
+The hero displays only the static `chameleon-branch-monochrome.png` illustration with the existing screen blend.
+
+Topics uses an original generated black-and-white owl at `src/assets/illustrations/owl-on-branch.png`. The tarsier portrait at `src/assets/illustrations/topics-tarsier-portrait.png` appears in the interactive listing empty state. Its decorative container flexes into the remaining category-sidebar space and uses object-fit contain, without adding height when the category list fills the pane.
