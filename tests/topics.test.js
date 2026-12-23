@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {topicCategories,topicSections,groupTopicsByLetter} from '../src/topics-data.js';
+import {topicCategories,topicSections,groupTopicsByLetter,getTopicSelection} from '../src/topics-data.js';
 import {catalogTopics,featuredTopics} from '../src/catalog-data.js';
 test('topic browsing covers technical and professional subjects with unique alphabetical topics',()=>{
   const labels=topicCategories.map(category=>category.label);
@@ -45,4 +45,17 @@ test('expanded topics belong to one meaningful subtopic, retained inside each al
       }
     }
   }
+});
+
+test('homepage topic deep links resolve the right category and canonical topic',()=>{
+  for(const id of [...featuredTopics.map(([id])=>id),'flask','claude','openai']){
+    const selected=getTopicSelection(id);
+    assert.equal(selected.topic.id,id);
+    assert.ok(topicCategories[selected.categoryIndex].topics.includes(selected.topic));
+  }
+  assert.equal(getTopicSelection('azure').categoryIndex,2);
+  assert.equal(getTopicSelection('claude').categoryIndex,1);
+  assert.equal(getTopicSelection('python').categoryIndex,0);
+  assert.equal(getTopicSelection(null),null);
+  assert.equal(getTopicSelection('unknown-topic'),null);
 });

@@ -1,7 +1,7 @@
 // Register before the first render so same-origin document swaps can share the logo.
 (()=>{
   const root=document.documentElement;
-  const isCourse=url=>{try{return new URL(url,location.href).pathname.endsWith('/course.html');}catch{return false;}};
+  const isCourse=url=>{try{return new URL(url,location.href).pathname.match(/\/(?:course|audiobook)\.html$/)!==null;}catch{return false;}};
   const direction=(from,to)=>isCourse(from)===isCourse(to)?null:isCourse(to)?'enter':'exit';
   function prepare(transition,from,to){
     const kind=direction(from,to);
@@ -26,7 +26,7 @@
   const key='oreilly-course-header-transition';
   const root=document.documentElement;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isCourse=url=>new URL(url,location.href).pathname.endsWith('/course.html');
+  const isCourse=url=>new URL(url,location.href).pathname.match(/\/(?:course|audiobook)\.html$/)!==null;
   let leaving=false,animations=[];
   const read=()=>{try{return JSON.parse(sessionStorage.getItem(key));}catch{return null;}};
   const pending=()=>{const record=read();return record&&Date.now()-record.at<10000&&new URL(record.to,location.href).pathname===location.pathname?record:null;};

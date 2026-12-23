@@ -17,3 +17,8 @@
 @media(max-width:600px){.home-card-grid .content-card{min-height:280px}}
 
 .content-author-name{color:var(--accent);text-decoration:underline;text-underline-offset:var(--space-2)}
+
+.audiobook-cover,.content-card-audiobook .topic-sample-cover{position:relative}
+.audiobook-cover{display:block;width:56px;height:80px}
+.audiobook-cover-icon{position:absolute;right:var(--space-0);bottom:var(--space-0);display:grid;place-items:center;width:28px;height:28px;padding:var(--space-2);background:#fff;color:#30312b;border-radius:4px;pointer-events:none}
+.audiobook-cover-icon svg{display:block}

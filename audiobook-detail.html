@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audiobook | O’Reilly Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="src/assets/oreilly-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
+  <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
+  <link rel="stylesheet" href="src/catalog.css?v=0.4.269">
+  <link rel="stylesheet" href="src/lab-detail.css?v=0.4.259">
+  <link rel="stylesheet" href="src/audiobook-detail.css?v=0.4.265">
+  <link rel="stylesheet" href="src/global-header.css?v=0.4.268">
+  <link rel="stylesheet" href="src/radii.css?v=0.4.30">
+  <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
+  <script src="src/course-transition.js?v=0.4.191"></script>
+</head>
+<body class="catalog-app lab-detail-app audiobook-detail-app">
+  <header class="global-header shared-global-header"></header>
+  <main class="lab-detail-main">
+    <div class="lab-detail-shell">
+      <nav class="lab-detail-breadcrumb" aria-label="Breadcrumb"><a href="./topics.html">Topics</a><span aria-hidden="true">/</span><a href="./topics.html?topic=data-engineering">Data engineering</a></nav>
+      <div class="lab-detail-grid">
+        <article class="lab-detail-content" aria-labelledby="lab-detail-title">
+          <h1 id="lab-detail-title">Audiobook</h1>
+          <div class="lab-detail-launch">
+            <a class="lab-detail-start" href="./audiobook.html"><span data-icon="play" aria-hidden="true"></span>Start audiobook</a>
+            <dl class="lab-detail-facts"><div><dt>Duration</dt><dd id="audiobook-detail-duration"></dd></div></dl>
+          </div>
+          <a id="audiobook-detail-author" class="audiobook-detail-author" href="./author.html"></a>
+          <section class="lab-detail-overview">
+            <p id="audiobook-detail-overview"></p>
+          </section>
+        </article>
+        <aside class="lab-detail-sidebar" aria-label="Audiobook contents">
+          <section class="lab-detail-panel" aria-labelledby="contents-title"><h2 id="contents-title">What’s covered</h2><ol id="audiobook-detail-contents"></ol></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <script type="module" blocking="render" src="src/audiobook-detail.js?v=0.4.260"></script>
+</body>
+</html>

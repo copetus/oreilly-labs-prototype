@@ -1,0 +1,9 @@
+.audiobook-detail-author{display:inline-flex;align-items:center;gap:var(--space-8);padding:var(--space-4) var(--space-8);margin-bottom:var(--space-16);border-radius:8px;font-size:var(--type-14);color:var(--blue)}
+.audiobook-detail-author img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.catalog-app .audiobook-detail-author:hover{background:var(--card-hover-background);text-decoration:none}
+
+.audiobook-detail-author>span{text-decoration:underline}
+
+.audiobook-detail-app .lab-detail-content{max-width:630px}
+
+.audiobook-detail-app .lab-detail-breadcrumb>a:first-child{margin-inline-start:calc(-1 * var(--space-8))}

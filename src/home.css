@@ -109,7 +109,8 @@
 
 .home-app a.home-topic{padding-inline:var(--space-8)}
 
-.home-app .return-to-content{padding-left:var(--space-8);padding-right:var(--space-8)}
+.home-app .return-to-content{padding-left:var(--space-8)}
+.home-app #return-to-content{padding-right:var(--space-8)}
 .return-to-content img{width:24px;height:24px}
 
 

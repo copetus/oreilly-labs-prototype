@@ -71,3 +71,6 @@
 
 /* Track the centered video group while retaining the toolbar controls at the edges. */
 #course-title{margin-left:var(--course-heading-inset,var(--space-0))}
+
+.course-completion{display:inline-flex;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#d1d3d6}
+.course-completion.is-complete{color:#2d8629}

@@ -1,0 +1,149 @@
+.audiobook-app{--audio-progress-color:#30312b;--audio-listened-color:#cc788b}
+.audiobook-app .course-player{padding-inline:var(--space-0)}
+.audiobook-app .course-player h2{width:calc(100% - var(--course-leading-width) * 2);margin-inline:auto}
+.audiobook-app .course-player-stage{overflow:auto;display:flex;flex-direction:column}
+.audio-player-group{flex-shrink:0;width:100%;height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--space-16);transition:min-height 320ms cubic-bezier(.22,1,.36,1)}
+.audio-waveform-row{width:min(100%,1200px);margin-inline:auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:var(--space-24)}
+.audio-playback-controls{transform:translateY(calc(50% - 36px));display:grid;grid-template-columns:72px max-content;grid-template-rows:72px auto;align-items:center;gap:var(--space-8)}
+#audio-play{grid-column:1;grid-row:1}
+#audio-elapsed{grid-column:1;grid-row:2;justify-self:center}
+.audio-speed-wrap{grid-column:2;grid-row:1}
+.audiobook-app #audio-play{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;padding:var(--space-8)}
+.audiobook-app #audio-play:hover{background:var(--accent-hover)}
+#audio-elapsed,#audio-remaining{font:400 var(--type-14)/1.5 var(--font-ui);white-space:nowrap;color:#62666c;font-variant-numeric:tabular-nums}
+#audio-speed{font-size:var(--type-14);width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.audio-waveform{position:relative;min-width:0;min-height:0;height:min(100%,200px);align-self:center;cursor:pointer;touch-action:none;outline-offset:var(--space-4)}
+.audio-waveform:focus-visible{outline:2px solid #30312b;border-radius:var(--radius-control)}
+.audio-waveform>svg{position:absolute;inset:var(--space-0);display:block;width:100%;height:100%;overflow:visible}
+.audio-waveform rect{fill:#b8bdc5}
+.audio-waveform rect.is-preview{fill:#858b94}
+.audio-waveform rect.is-played{fill:var(--audio-listened-color)}
+.audio-playhead{position:absolute;top:50%;height:var(--audio-playhead-height,100%);transform:translateY(-50%);left:clamp(0px,var(--playback-position,0%),calc(100% - 2.5px));width:2.5px;background:var(--accent);pointer-events:none}
+.audio-scrub-time{position:absolute;left:clamp(var(--space-24),var(--scrub-x,50%),calc(100% - var(--space-24)));top:var(--space-0);transform:translate(-50%,-100%);}
+.audio-bottom-row{width:min(100%,1200px);margin-inline:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-24)}
+.audio-skip-controls{display:flex;flex-direction:column;align-items:center;gap:var(--space-8)}
+.audio-skip-controls button{display:flex;align-items:center;gap:var(--space-4);font-size:var(--type-14)}
+.audio-chapter-waveform{position:absolute;left:var(--space-0);top:50%;transform:translateY(-50%);width:100%;height:112px;padding:var(--space-16);fill:#b8bdc5}
+.audio-chapter-waveform rect.is-played{fill:var(--audio-listened-color)}
+.audiobook-app .course-lesson-preview{background:#fff;border:1px solid #cbcdd8}
+.course-is-loading .audio-waveform{border-radius:var(--radius-control);background:#e5e5e5}
+.course-is-loading :is(.audio-waveform>svg,.audio-playhead,.audio-playback-controls,.audio-skip-controls){visibility:hidden}
+.course-is-loading :is(#audio-elapsed,#audio-remaining){color:transparent}
+@media(max-width:900px){.audio-waveform-row{gap:var(--space-16)}}
+@media(max-width:600px){.audio-player-group{gap:var(--space-16)}.audio-waveform-row{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:max-content minmax(0,1fr);gap:var(--space-8)}.audiobook-app #audio-play{width:48px;height:48px}.audio-remaining-controls{grid-column:2;justify-self:end}.audio-bottom-row{flex-wrap:wrap;gap:var(--space-16)}}
+@media(max-height:800px){.audio-player-group{gap:var(--space-16)}}
+
+#audio-back [data-icon]{display:flex;transform:scaleX(-1)}
+.course-is-loading .audio-chapter-waveform{visibility:hidden}
+
+.audiobook-app .course-toolbar{grid-template-columns:40px 120px minmax(0,max-content) minmax(160px,1fr) 88px}
+.audiobook-app .course-tools{gap:var(--space-8)}
+#audio-transcript-toggle[aria-expanded="true"]{background:#ececee;color:var(--accent)}
+.audio-transcript{position:absolute;top:var(--space-0);left:var(--space-0);right:var(--space-0);width:min(calc(100% - var(--course-leading-width) * 2),960px);margin-inline:auto;overflow-y:auto;overscroll-behavior:contain;min-height:0;height:100%;mask-image:linear-gradient(to bottom,transparent,#000 var(--space-32)),var(--audio-transcript-contour,linear-gradient(to bottom,#000 calc(100% - var(--space-32)),transparent));mask-composite:intersect;mask-size:100% 100%;mask-repeat:no-repeat;padding-block:var(--space-32);scrollbar-gutter:stable}
+.audio-transcript-reveal{position:relative;z-index:0;height:var(--audio-transcript-height,0px);min-height:0;overflow:visible;opacity:0;visibility:hidden;transition:height 320ms cubic-bezier(.22,1,.36,1),opacity 200ms ease-out,visibility 0s 320ms}
+.audio-transcript-open .audio-transcript-reveal{opacity:1;visibility:visible;transition:height 320ms cubic-bezier(.22,1,.36,1),opacity 200ms ease-out,visibility 0s}
+.audio-transcript-block{margin-bottom:var(--space-24)}
+.audio-transcript-block time{display:block;font-size:var(--type-12);color:#62666c;margin-bottom:var(--space-8);font-variant-numeric:tabular-nums}
+.audio-transcript-block p{font-size:var(--type-16);line-height:1.6;margin:var(--space-0)}
+.audio-transcript-block p+p{margin-top:var(--space-8)}
+.audio-waveform-row{position:relative;z-index:1}
+@media(max-width:900px){.audiobook-app .course-toolbar{grid-template-columns:40px 96px minmax(0,max-content) minmax(160px,1fr) 88px}}
+@media(max-width:600px){.audiobook-app .course-toolbar{grid-template-columns:40px 96px minmax(0,1fr) 88px}.audio-transcript{padding-inline:var(--space-8)}}
+
+.audio-transcript-word{color:#a0a4ab;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.audio-transcript-word.is-past{color:#494d53}
+.audio-transcript-word.is-active{color:var(--accent);background:#fbe7ec;box-shadow:0 0 0 2px #fbe7ec}
+
+.audiobook-app button.audio-transcript-word{display:inline;padding:var(--space-0);border:0;border-radius:4px;background:transparent;font:inherit;line-height:inherit;text-align:inherit;cursor:pointer;filter:none;vertical-align:baseline}
+.audiobook-app button.audio-transcript-word.is-active{background:#fbe7ec}
+.audiobook-app button.audio-transcript-word:hover{background:#ececee;box-shadow:0 0 0 2px #ececee}
+.audiobook-app button.audio-transcript-word:focus-visible{outline:2px solid #30312b;outline-offset:var(--space-2)}
+
+@media(prefers-reduced-motion:reduce){.audio-transcript-reveal,.audio-transcript-open .audio-transcript-reveal,.audio-player-group{transition:none}}
+
+@media(max-width:600px){.audio-playback-controls{transform:translateY(calc(50% - 24px))}}
+
+.audio-scrub-time,.audio-control-tooltip{padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);background:var(--audio-progress-color);color:#fff;font-size:var(--type-12);font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+.audio-transcript-toggle-wrap,.audio-speed-wrap,.audio-skip-wrap{position:relative;display:inline-flex;align-items:center}
+.audio-control-tooltip{position:absolute;top:calc(100% + var(--space-8));left:50%;transform:translateX(-50%);z-index:20;opacity:0;visibility:hidden}
+.audio-transcript-toggle-wrap:hover .audio-control-tooltip,.audio-transcript-toggle-wrap:focus-within .audio-control-tooltip,.audio-speed-wrap:hover .audio-control-tooltip,.audio-speed-wrap:focus-within .audio-control-tooltip{opacity:1;visibility:visible}
+
+.audio-remaining-controls{display:flex;align-items:center;gap:var(--space-16)}
+@media(max-width:600px){.audio-remaining-controls{transform:none}}
+
+@media(max-width:600px){.audio-playback-controls{grid-template-columns:48px max-content;grid-template-rows:48px auto}}
+
+.audio-speed-options{position:absolute;inset:var(--space-0);pointer-events:none;z-index:30}
+.audio-speed-options[hidden]{display:none}
+.audiobook-app .audio-speed-option{position:absolute;left:50%;top:calc(50% + var(--speed-step) * (32px + var(--space-8)));transform:translate(-50%,-50%);min-width:56px;pointer-events:auto;border:1px solid #cbcdd8;border-radius:var(--radius-control);background:#f6f8f9;font-size:var(--type-14);white-space:nowrap;animation:audio-speed-reveal 320ms cubic-bezier(.22,1,.36,1) var(--speed-delay) both}
+#audio-speed[aria-expanded="true"]~.audio-control-tooltip{opacity:0;visibility:hidden}
+@keyframes audio-speed-reveal{from{opacity:0;translate:0 calc(var(--speed-direction) * var(--space-16))}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.audiobook-app .audio-speed-option{animation:none}}
+
+/* Match the gaps on either side of playback speed; preserve right-side clearance. */
+.audio-waveform-row{column-gap:var(--space-8)}
+.audio-remaining-controls{margin-left:var(--space-16)}
+@media(max-width:900px){.audio-remaining-controls{margin-left:var(--space-8)}}
+@media(max-width:600px){.audio-remaining-controls{margin-left:var(--space-0)}}
+
+.audio-skip-controls [data-icon]{display:flex}
+
+.audiobook-app .audio-resume-scroll{--speed-direction:1;animation:audio-speed-reveal 320ms cubic-bezier(.22,1,.36,1) both;position:absolute;left:50%;top:var(--space-0);transform:translate(-50%,calc(-100% - var(--space-8)));z-index:5;display:inline-flex;align-items:center;border:1px solid #cbcdd8;background:#fff;color:#30312b;font-size:var(--type-14);white-space:nowrap}
+.audio-resume-scroll[hidden]{display:none}
+
+@media(prefers-reduced-motion:reduce){.audiobook-app .audio-resume-scroll{animation:none}}
+
+#audio-remaining{width:var(--audio-time-width,7ch);flex:none;text-align:center}
+
+/* Let transcript clicks pass through empty space around the waveform contour. */
+.audio-waveform-row,#audio-waveform,#audio-waveform-svg{pointer-events:none}
+.audio-waveform-row>.audio-playback-controls,.audio-waveform-row>.audio-remaining-controls,.audiobook-app .audio-resume-scroll{pointer-events:auto}
+#audio-waveform-svg rect{pointer-events:none}
+.audio-waveform-hit-area{fill:transparent;pointer-events:all;cursor:pointer}
+
+.audio-skip-wrap:hover .audio-control-tooltip,.audio-skip-wrap:focus-within .audio-control-tooltip{opacity:1;visibility:visible}
+.audio-skip-wrap .audio-control-tooltip{left:auto;right:var(--space-0);transform:none}
+
+.audio-author{position:relative;top:var(--audio-author-offset,var(--space-0));display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:var(--space-8);min-width:0;margin-left:var(--audio-author-inset,var(--space-0));padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);text-decoration:none}
+.audio-author img{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-inline:auto}
+.audio-author-name{font-size:var(--type-14);color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+.audio-author:hover{background:#ececee}
+.audio-author:focus-visible{outline:2px solid #30312b;outline-offset:var(--space-2)}
+.course-is-loading .audio-author{visibility:hidden}
+
+.audiobook-app .course-lesson .course-lesson-preview>.audio-chapter-completion{position:absolute;right:var(--space-8);bottom:var(--space-8);width:24px;height:24px;background:#fff;color:#d1d3d6}
+.audiobook-app .course-lesson-preview>.audio-chapter-completion.is-complete{color:#2d8629}
+
+.course-is-loading .audio-transcript{visibility:hidden}
+
+
+@keyframes audio-scale-settle{from{transform:scale(1.05)}to{transform:scale(1)}}
+
+/* Share the reading column; anchor playback beneath the header logo. */
+.audiobook-app .course-player h2,.audio-transcript{width:var(--audio-reading-width,calc(100% - var(--course-leading-width) * 2))}
+.audio-waveform-row{grid-template-columns:var(--audio-left-track,200px) minmax(0,1fr) var(--audio-right-track,200px)}
+.audio-playback-controls{position:absolute;left:var(--audio-play-left,var(--space-0));top:50%;transform:translateY(-36px)}
+#audio-waveform{grid-column:2;grid-row:1}
+.audio-remaining-controls{grid-column:3;grid-row:1}
+@media(max-width:600px){.audio-waveform-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.audio-playback-controls{position:relative;left:var(--audio-play-left,var(--space-0));top:auto;transform:none;grid-column:1;grid-row:1;justify-self:start}#audio-waveform{grid-column:1;grid-row:2}.audio-remaining-controls{grid-column:1;grid-row:3;justify-self:end}}
+
+.audio-playback-controls>.audio-skip-controls{grid-column:2;grid-row:1}
+.audio-waveform-row>.audio-speed-wrap{position:absolute;grid-column:auto;grid-row:auto;left:var(--audio-speed-left,var(--space-0));top:var(--audio-speed-top,50%);transform:translateY(-50%);pointer-events:auto}
+.course-is-loading .audio-speed-wrap{visibility:hidden}
+@media(max-width:600px){#audio-waveform{width:var(--audio-reading-width,100%);justify-self:center}}
+
+#audio-settings{padding:var(--space-4);min-width:160px}
+#audio-settings button{font-size:var(--type-14);text-align:left}
+#audio-reset-dialog{width:440px;max-width:calc(100% - var(--space-32));max-height:calc(100dvh - var(--space-32));padding:var(--space-24);border:1px solid #cbcdd8;border-radius:8px;background:#fff;color:#30312b;box-shadow:0 8px 32px #0003}
+#audio-reset-dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+#audio-reset-dialog h2{font:600 var(--type-24)/1.3 var(--font-instructions,"Outfit",sans-serif);margin:var(--space-0) var(--space-0) var(--space-16);padding-right:var(--space-32)}
+#audio-reset-dialog p{font:400 var(--type-14)/1.5 var(--font-ui);margin:var(--space-0) var(--space-0) var(--space-24)}
+#audio-reset-dialog form{display:flex;justify-content:flex-end;gap:var(--space-8)}
+#audio-reset-dialog button{font:400 var(--type-14)/1.5 var(--font-ui);padding:var(--space-4) var(--space-8);border:1px solid #cbcdd8;border-radius:8px}
+#audio-reset-dialog #audio-confirm-reset{background:var(--accent);color:#fff;border-color:var(--accent)}
+#audio-reset-dialog #audio-confirm-reset:hover{background:var(--accent-hover)}
+
+#audio-reset-dialog #audio-reset-close{position:absolute;top:var(--space-8);right:var(--space-8);display:inline-flex;align-items:center;justify-content:center;border:0;color:#30312b;background:transparent}
+#audio-reset-dialog #audio-reset-close:hover{background:#ececee}
+#audio-reset-dialog[open]{transform-origin:center;animation:audio-scale-settle 320ms cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){#audio-reset-dialog[open]{animation:none}}

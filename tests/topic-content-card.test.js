@@ -21,7 +21,7 @@ test('lab metadata uses only an available technology logo, without a Lab fallbac
 });
 
 test('every sample format includes one lower-right playlist action with its stable item identity',()=>{
-  for(const type of ['book','course','labs','sandboxes']){
+  for(const type of ['book','course','audiobook','labs','sandboxes']){
     const html=topicContentCard({...sample,type});
     assert.equal((html.match(/data-playlist=/g)||[]).length,1);
     assert.ok(html.includes('data-playlist="sample"'));
@@ -35,4 +35,16 @@ test('sandbox samples group their name and format label in the footer beside the
   assert.ok(html.includes('<div class="sandbox-card-details"><h2>API design</h2><span>Sandbox</span></div>'));
   assert.equal((html.match(/<h2>/g)||[]).length,1);
   assert.ok(html.includes('data-playlist="sample"'));
+});
+
+test('sample audiobook cards link to their viewer and retain author and playlist metadata',()=>{
+  const html=topicContentCard({...sample,type:'audiobook',author:'Alex Morgan',authorImage:'src/assets/authors/sample-author-2.jpg',href:'./audiobook-detail.html?topic=api-design'});
+  assert.ok(html.includes('<a href="./audiobook-detail.html?topic=api-design">'));
+  assert.ok(html.includes('content-author-avatar'));
+  assert.ok(html.includes('data-playlist="sample"'));
+});
+
+test('sample audiobook covers use the same audio marker while book samples do not',()=>{
+  assert.ok(topicContentCard({...sample,type:'audiobook'}).includes('class="audiobook-cover-icon"'));
+  assert.ok(!topicContentCard({...sample,type:'book'}).includes('class="audiobook-cover-icon"'));
 });

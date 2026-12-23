@@ -1,9 +1,10 @@
 import {catalogItems} from './catalog-data.js?v=0.4.189';
-import {recommendedContent} from './recommended-content.js?v=0.4.129';
+import {recommendedContent} from './recommended-content.js?v=0.4.249';
 
-const sampleTypes=['book','course','labs','sandboxes'];
+const sampleTypes=['book','course','audiobook','labs','sandboxes'];
 const templates={
   book:['The practical guide','Explore the foundations, common patterns, and worked examples in a practical reference.'],
+  audiobook:['An audiobook introduction','Listen to the core ideas, practical examples, and approaches in an audio introduction.'],
   course:['From fundamentals to practice','Follow a video course with demonstrations and a guided project.'],
   labs:['A guided exercise','Apply the concepts in a focused, hands-on exercise and review the results.'],
   sandboxes:['Practice sandbox','Explore a prepared workspace and experiment at your own pace.'],
@@ -23,7 +24,8 @@ export function contentForTopic(topic){
     const [title,description]=templates[type];
     samples.push({id:`topic-example-${topic.id}-${type}-${index}`,type,sample:true,badge:topic.label,
       ...(type==='course'?{duration:index?'1h 24m':'2h 16m'}:{}),
-      ...(type==='book'?{author:index?'Jordan Lee':'Alex Morgan',authorImage:`src/assets/authors/sample-author-${index?1:2}.jpg`}:{}),
+      ...(['book','audiobook'].includes(type)?{author:index?'Jordan Lee':'Alex Morgan',authorImage:`src/assets/authors/sample-author-${index?1:2}.jpg`}:{}),
+      ...(type==='audiobook'?{href:`./audiobook-detail.html?topic=${encodeURIComponent(topic.id)}${index?'&sample=1':''}`} :{}),
       ...(type==='labs'&&topic.logo?{logo:topic.logo}:{}),
       title:`${topic.label}: ${title}${index?' — Next steps':''}`,description:`${description} Focus on ${topic.label}.`});
   };

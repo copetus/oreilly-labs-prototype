@@ -1,5 +1,5 @@
 import {cardProgress} from './card-progress.js?v=0.4.94';
-import {contentCard} from './content-card.js?v=0.4.101';
+import {contentCard} from './content-card.js?v=0.4.223';
 import {escapeHTML as escape,icon,renderIcons} from './instructions.js?v=0.3.29';
 import {listPlaylists,readPlaylists,addToPlaylists,createPlaylist} from './catalog-playlists.js?v=0.3.68';
 const topicLogo=(id,source)=>source||id?`<img class="topic-logo" src="${escape(source||`src/assets/topics/${id}.svg`)}" alt="" width="32" height="32">`:'';
@@ -7,6 +7,12 @@ export const sandboxCard=item=>`<article class="catalog-card catalog-sandbox-car
 export const catalogCard=item=>['course','event','book','audiobook'].includes(item.type)?contentCard(item):item.type==='sandboxes'?sandboxCard(item):`<article class="catalog-card${item.href?' catalog-card-linked':''}" data-item="${item.id}">${cardProgress(item.progress)}<span class="catalog-badge">${escape(item.badge)}</span><h2>${item.href?`<a href="${item.href}">${escape(item.title)}</a>`:escape(item.title)}</h2>${item.description?`<p id="description-${item.id}">${escape(item.description)}</p>`:''}<div class="catalog-card-bottom">${topicLogo(item.logo,item.logoSrc)}<div class="catalog-card-footer">${item.author?`<span>By ${escape(item.author)}</span>`:''}${item.description?`<button type="button" data-playlist="${item.id}" aria-label="Add to playlist: ${escape(item.title)}" aria-haspopup="dialog" aria-controls="playlist-dialog">${icon('plus')}</button>`:''}</div></div></article>`;
 
 export function bindCardPlaylists(list) {
+  list.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    if(event.target.closest('a,button,input,select,textarea')||window.getSelection()?.toString())return;
+    const card=event.target.closest('.catalog-card-linked');
+    if(card&&list.contains(card))card.querySelector('h2 a')?.click();
+  });
   const $=selector=>document.querySelector(selector);
   if(!$('#playlist-dialog'))document.body.insertAdjacentHTML('beforeend', '<dialog id="playlist-dialog" aria-labelledby="playlist-dialog-title"><form method="dialog"><button class="dialog-close" aria-label="Close dialog" autofocus><span data-icon="close"></span></button></form><h2 id="playlist-dialog-title">Add to playlist</h2><form id="playlist-form"><div id="playlist-options" role="group" aria-label="Playlists"></div><button type="button" id="show-new-playlist">Create new playlist</button><div id="new-playlist-fields" hidden><label for="new-playlist-name">Playlist name</label><div class="new-playlist-row"><input id="new-playlist-name" type="text" maxlength="100"><button type="button" id="create-playlist">Create</button></div></div><p id="playlist-error" role="alert" hidden></p><div class="playlist-actions"><button type="button" id="cancel-playlist">Cancel</button><button type="submit" id="add-to-playlist" class="primary" disabled>Add to playlist</button></div></form></dialog>');
   renderIcons($('#playlist-dialog'));

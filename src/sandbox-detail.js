@@ -11,7 +11,7 @@ if(!detail.funFact){document.querySelector('#sandbox-fun-fact').hidden=true;docu
 document.title=`${detail.name} Sandbox | O’Reilly Interactive`;
 document.querySelector('#lab-detail-title').textContent=`${detail.name} Sandbox`;
 document.querySelector('.lab-detail-start').href=detail.startHref;
-document.querySelector('#sandbox-technology').innerHTML=`<h2 id="overview-title">Overview</h2>${detail.overview.map(text=>`<p>${escapeHTML(text)}</p>`).join('')}`;
+document.querySelector('#sandbox-technology').innerHTML=`${detail.overview.map(text=>`<p>${escapeHTML(text)}</p>`).join('')}`;
 document.querySelector('#sandbox-environment').innerHTML=`<h2 id="environment-title">About this sandbox</h2><p>${escapeHTML(detail.environment)}</p>`;
 renderIcons(document);
 const params=new URLSearchParams(location.search);

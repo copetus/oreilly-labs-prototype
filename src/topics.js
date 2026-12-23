@@ -1,9 +1,9 @@
 import {topicPillLogos} from './topic-pill-logos.js?v=0.4.186';
-import {bindTopicContentPanel} from './topic-content-panel.js?v=0.4.189';
+import {bindTopicContentPanel} from './topic-content-panel.js?v=0.4.269';
 import {revealTopicNavigation,revealTopicGroups} from './topics-loading.js?v=0.4.165';
 import {bindSidebarToggle} from './sidebar-toggle.js?v=0.4.150';
 import './global-header.js?v=0.4.92';
-import {topicSections,groupTopicsByLetter} from './topics-data.js?v=0.4.189';
+import {topicSections,groupTopicsByLetter,getTopicSelection} from './topics-data.js?v=0.4.190';
 import {escapeHTML as escape,icon} from './instructions.js?v=0.3.29';
 const $=selector=>document.querySelector(selector);
 const categories=topicSections.flatMap(({categories})=>categories);
@@ -51,12 +51,13 @@ $('#topic-directory').addEventListener('scroll',()=>{
   });
 });
 new ResizeObserver(entries=>$('#topic-directory').style.setProperty('--topics-index-height',`${entries[0].target.getBoundingClientRect().height}px`)).observe($('.topics-directory-header'));
-selectCategory(0);
+const initialSelection=getTopicSelection(new URLSearchParams(location.search).get('topic'));
+selectCategory(initialSelection?.categoryIndex??0);
 revealTopicNavigation($('#topic-alphabet'),$('.topic-category-items'));
 
 bindSidebarToggle({layout:$('.topics-main'),sidebar:$('#topics-sidebar'),collapseButton:$('#collapse-topic-categories'),expandButton:$('#expand-topic-categories')});
 
-bindTopicContentPanel($('#topic-letter-groups'),categories,{onSelectionChange(id){
+const topicContentPanel=bindTopicContentPanel($('#topic-letter-groups'),categories,{onSelectionChange(id){
   selectedTopicId=id;
   for(const pill of document.querySelectorAll('.topic-browse-tag')){
     const selected=pill.dataset.topicId===id;
@@ -64,3 +65,11 @@ bindTopicContentPanel($('#topic-letter-groups'),categories,{onSelectionChange(id
     if(selected)pill.setAttribute('aria-current','true');else pill.removeAttribute('aria-current');
   }
 }});
+
+if(initialSelection){
+  const pill=[...document.querySelectorAll('.topic-browse-tag')].find(pill=>pill.dataset.topicId===initialSelection.topic.id);
+  if(pill){
+    topicContentPanel.open(initialSelection.topic,pill);
+    requestAnimationFrame(()=>pill.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  }
+}

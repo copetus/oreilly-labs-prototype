@@ -1,0 +1,13 @@
+import './global-header.js?v=0.4.92';
+import {getAudiobook} from './audiobook-data.js?v=0.4.235';
+const params=new URLSearchParams(location.search);
+const book=getAudiobook(params.get('topic'),params.get('sample')==='1'?1:0);
+document.title=`${book.author} | O’Reilly Interactive`;
+document.querySelector('#author-name').textContent=book.author;
+document.querySelector('#author-image').src=book.authorImage;
+const link=document.querySelector('#author-audiobook');
+link.textContent=book.title;
+const viewer=new URL('./audiobook-detail.html',location.href);
+const author=new URL(book.authorHref,location.href);
+viewer.search=author.search;
+link.href=viewer.href;

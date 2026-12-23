@@ -1,5 +1,394 @@
 # Changelog
 
+## 0.4.272
+
+- Remove Overview headings from audiobook, course, lab, and sandbox details while retaining their description text.
+
+## 0.4.271
+
+- Add 2px padding around audiobook cover audio icons while preserving their 24px size.
+
+## 0.4.270
+
+- Explicitly enforce 8px right padding on the homepage return-to-content control.
+
+## 0.4.269
+
+- Keep audiobook cover icons anchored when progress cards offset their covers. Replace stretched title-link overlays with delegated card clicks so individual card elements can be selected.
+
+## 0.4.268
+
+- Set shared header navigation items to font weight 500.
+
+## 0.4.267
+
+- Fix audiobook playback speed control width at 64px so changing rates preserves surrounding layout.
+
+## 0.4.266
+
+- Remove the audiobook related-book card and document its 320ms ease-out scale entrance and immediate exit in docs/audiobook-motion.md. Preserve the reset modal’s shared motion.
+
+## 0.4.265
+
+- Hang the first audiobook breadcrumb link’s padded container 8px left so its text aligns with the content title.
+
+## 0.4.264
+
+- Use the shared light red tint for header navigation hover backgrounds.
+
+## 0.4.263
+
+- Use Outfit for topic sidebar text and set topic pills to font weight 400 with 8px horizontal padding.
+
+## 0.4.262
+
+- Use font weight 400 for every navigation link in the shared header.
+
+## 0.4.261
+
+- Set shared navigation headers and their layout rows to 64px, and use font weight 400 for Topics.
+
+## 0.4.260
+
+- Always use linked Topics / topic breadcrumbs on audiobook details, including home-page arrivals and existing from=home URLs.
+
+## 0.4.259
+
+- Apply the shared 630px main content maximum width to course, lab, and sandbox details pages.
+
+## 0.4.258
+
+- Reduce the audiobook details content column maximum width to 630px.
+
+## 0.4.257
+
+- Cap the audiobook details content column at 700px for readable line lengths.
+
+## 0.4.256
+
+- Underline the author name link on audiobook details pages.
+
+## 0.4.255
+
+- Default audiobook detail breadcrumbs to linked Topics and the selected topic. Retain Home / Audiobooks for cards opened from the interactive home page.
+
+## 0.4.254
+
+- Match the audiobook reset modal’s title to the shared 24px Outfit heading, add its top-right close icon, and reuse the related-book card’s 105% to 100% scale reveal with reduced-motion support.
+
+## 0.4.253
+
+- Restrict audiobook playback speed to 0.5×, 0.75×, 1×, 1.25×, and 1.75×. Keep the same choices after selection and restore unsupported saved rates to 1×.
+
+## 0.4.252
+
+- Add the shared filled completion check beside the percentage label in audiobook and course headers. Keep it gray until every chapter or lesson is complete, then green with a white check.
+
+## 0.4.251
+
+- Replace audiobook Settings with the requested Lucide ellipsis menu. Reset progress opens a confirmation dialog, then clears all chapter progress while preserving playback speed.
+
+## 0.4.250
+
+- Keep audiobook header progress consistent with chapter completion and scrubbing. Preserve each chapter’s furthest position through rewind and reload, and update the bar at fractional percentages during playback.
+
+## 0.4.249
+
+- Route audiobook cards through a course-style details screen with author, overview, duration, saved chapter completion, and Start audiobook. Preserve the selected topic and sample when opening the player.
+
+## 0.4.248
+
+- Place the progress percentage label before the progress bar in audiobook and video-course viewer headers.
+
+
+## 0.4.247
+
+- Anchor playback speed 8px before the waveform’s left edge. Move stacked rewind/forward controls beside Play, leaving only the countdown to the waveform’s right. Preserve the shared transcript width and logo alignment.
+
+
+## 0.4.246
+
+- Center Play and elapsed time beneath the O’Reilly logo, and align both waveform edges with the transcript’s shared reading column. Keep surrounding controls outside that column and stack compact layouts to avoid overlap.
+
+
+## 0.4.245
+
+- Keep the related-book card hidden whenever transcript or Contents is open; reveal it only when both are closed.
+
+
+## 0.4.244
+
+- Position the author group 16px beneath the actual tallest waveform bar rather than leaving it at the bottom of the available player space. Preserve waveform left alignment across chapter and layout changes.
+
+
+## 0.4.243
+
+- Reveal the related-book card by smoothly scaling from 105% to its resting size with the shared 320ms ease-out motion; respect reduced-motion preferences.
+
+
+## 0.4.242
+
+- Align the author group’s left edge with the active waveform beneath it. Keep the related-book card centered on a separate row when shown to avoid overlap.
+
+
+## 0.4.241
+
+- Show the related-book card only while the transcript is hidden and center it horizontally, preserving the author group at the left and stacking cleanly on narrow layouts.
+
+
+## 0.4.240
+
+- Show the transcript by default when opening an audiobook, with the toggle, icon, tooltip, and accessibility state initialized consistently.
+
+
+## 0.4.239
+
+- Automatically start audiobook playback when selecting a chapter from Contents, resuming its saved position or restarting a chapter already at its end.
+
+
+## 0.4.238
+
+- Fix the selected chapter’s red background bleeding through its completion check. Keep a white indicator backing so the completed green icon has a white check in both selected and unselected states.
+
+
+## 0.4.237
+
+- Bring the author name within 8px of the profile image and make the entire author group one clickable link with shared hover/focus styling, preserving image alignment beneath Play.
+
+
+## 0.4.236
+
+- Add the shared filled check-circle completion indicator at the lower-right of chapter waveform previews. Reaching the chapter end through playback or seeking marks it complete and persists completion when rewinding, switching chapters, or reloading.
+
+
+## 0.4.235
+
+- Show the audiobook author’s profile image and linked name below the audio controls, aligned with the play button. Add a simple local author profile destination using existing metadata and imagery.
+
+
+## 0.4.234
+
+- Match playhead height to the tallest visible waveform bar, centered on the waveform and recalculated for chapter or layout changes.
+
+
+## 0.4.233
+
+- Add matching Rewind 15 seconds and Forward 30 seconds tooltips on hover and keyboard focus, positioned below and aligned to fit at the player’s right edge.
+
+
+## 0.4.232
+
+- Limit audiobook pointer seeking to an invisible hit contour matching the waveform bars, without changing visible geometry. Allow clicks through surrounding empty space to transcript words; retain captured dragging and keyboard seeking.
+
+
+## 0.4.231
+
+- Fix waveform geometry shifting when seeking between one- and two-digit remaining times. Reserve a stable counter width for the longest chapter duration so the waveform width and bar count remain constant.
+
+
+## 0.4.230
+
+- Reveal Resume auto-scroll with the speed options’ 320ms ease-out fade and 16px upward motion, respecting reduced-motion preferences.
+
+
+## 0.4.229
+
+- Make simulated narration cadence variable: faster short words, phrase-level rhythm changes, and pauses at punctuation and paragraph breaks. Retain approximately 200 words per minute overall at 1× and synchronized speed scaling and seeking.
+
+
+## 0.4.228
+
+- Clarify the transcript follow control label as Resume auto-scroll.
+
+
+## 0.4.227
+
+- Place rewind and forward in a separate vertical column to the right of the remaining-time counter.
+
+
+## 0.4.226
+
+- Pause transcript auto-follow on manual wheel, touch, scrollbar, or keyboard scrolling. Show Resume scrolling at the transcript/waveform boundary and re-enable following only when explicitly selected, without a timeout.
+
+
+## 0.4.225
+
+- Stack rewind above the remaining-time counter and forward below it, centered on the same vertical axis.
+
+
+## 0.4.224
+
+- Balance playback speed spacing with matching 8px gaps toward the play button and waveform, preserving right-side control clearance.
+
+
+## 0.4.223
+
+- Add the requested Lucide Volume 2 marker at the lower-right of audiobook covers in shared content cards and Topics sample cards.
+
+
+## 0.4.222
+
+- Update the selected transcript mask offset to 18px, retaining 28px softness, full waveform contour following, and 32px top fade.
+
+
+## 0.4.221
+
+- Replace the speed control’s settings popover with four inline choices: two slower speeds above and two faster speeds below, revealing outward with directional stagger. Selecting applies and saves speed, synchronizes Settings, and closes the choices; outside click, Escape, and arrow-key navigation are supported.
+
+
+## 0.4.220
+
+- Apply the selected transcript mask: -6px offset relative to the actual waveform upper edge, 28px feather softness, full contour following, and the existing 32px top fade. Extend the transcript beneath the waveform instead of clipping it at the layout row boundary.
+
+
+## 0.4.219
+
+- Increase simulated transcript narration cadence to 200 words per minute at 1×, scaling with the selected playback speed.
+
+
+## 0.4.218
+
+- Smoothly follow highlighted transcript words when they approach the top or bottom fade, bringing the current line into the readable region without scrolling the surrounding player. Respect reduced-motion preferences.
+
+
+## 0.4.217
+
+- Run simulated transcript word highlighting at approximately 165 words per minute at 1×, repeating the sample passage throughout the chapter instead of stretching a short transcript across long durations. Playback speed and seeking remain synchronized.
+
+
+## 0.4.216
+
+- Add a Playback speed tooltip below the control on hover and keyboard focus, sharing the transcript tooltip’s styling and placement.
+
+
+## 0.4.215
+
+- Move audiobook playback speed to the right of the play button, making horizontal room before the waveform while keeping elapsed time below the play button.
+
+
+## 0.4.214
+
+- Center rewind and forward controls beneath the remaining-time counter on the right of the waveform, preserving its centerline and responsive layout.
+
+
+## 0.4.213
+
+- Center the audiobook waveform and playback control rows within a responsive 1200px maximum width.
+
+
+## 0.4.212
+
+- Let the visible transcript consume remaining vertical player space above the 200px waveform, replacing the transcript’s proportional height and 240px ceiling while retaining control clearance.
+
+
+## 0.4.211
+
+- Cap the active audiobook waveform at 200px while allowing it to shrink with available player height and retaining play-button centerline alignment.
+
+
+## 0.4.210
+
+- Use a muted red tint (#cc788b) for listened waveform bars in the active player and chapter previews.
+
+
+## 0.4.209
+
+- Soften listened waveform portions to medium gray (#737880) in the active player and chapter previews. Retain the existing tooltip background and muted unplayed bars.
+
+
+## 0.4.208
+
+- Add a bottom-positioned Show/Hide transcript tooltip on hover and keyboard focus, sharing the waveform scrub tooltip’s presentation.
+
+
+## 0.4.207
+
+- Restore the active waveform’s responsive fill height instead of capping it at the selected preview’s 128px. Preserve waveform shape parameters and play-button centerline alignment while transcript and Contents visibility change.
+
+
+## 0.4.206
+
+- Align the active waveform centerline to the play button center rather than the combined playback controls. Reserve space for the elapsed-time and speed controls beneath it across responsive layouts.
+
+
+## 0.4.205
+
+- Apply the latest waveform selection to the active player and chapter previews: 100% variation, 28% smoothing, and 3px rounding (capped at half each bar’s width), retaining the other selected dimensions.
+
+
+## 0.4.204
+
+- Use the requested Lucide Captions icon to show the audiobook transcript and Captions Off to hide it. Preserve the shared 24px icon footprint and existing toggle behavior.
+
+
+## 0.4.203
+
+- Apply the selected waveform shape to the active player and chapter previews: 70% variation, 25% neighboring-line smoothing, 32% fullness, and 3.2px gaps. Use 128px preferred active height, retaining 2.2px bars, 0.4px corners, 2.5px playhead, and 65% preview bar/gap scale.
+
+
+## 0.4.202
+
+- Add a top transcript fade beneath the chapter heading and a feathered lower mask derived from the active waveform contour. Keep the contour aligned and refreshed on chapter changes, resizing, and transcript expansion.
+
+
+## 0.4.201
+
+- Use the scrub timestamp’s dark neutral for listened waveform bars in the active player and chapter previews. Share the color token with the timestamp tooltip.
+
+
+## 0.4.200
+
+- Animate transcript vertical expansion/collapse with the sidebar’s 320ms ease-out curve and 200ms fade. Let the active waveform fill remaining player height as transcript and Contents change, preserving control sizes and reduced-motion behavior.
+
+
+## 0.4.199
+
+- Apply selected waveform settings: 2.2px bars, 2.6px gaps, 208px main height, 0.4px corner radius, and 2.5px playhead. Chapter previews use 65% bar/gap scale and an 80px waveform area. Recalculate geometry on resize to retain pixel thickness and spacing.
+
+
+## 0.4.198
+
+- Reduce waveform bar widths to one third of their previous thickness in the active audiobook player and chapter previews, preserving spacing and height.
+
+
+## 0.4.197
+
+- Make transcript words keyboard-accessible playback targets. Hover shows a light gray highlight; selecting a word seeks to its simulated start time and starts playback without duplicating an existing playback timer.
+
+
+## 0.4.196
+
+- Synchronize transcript word highlighting with the simulated audiobook timeline and seeking. Upcoming words are muted, past words use darker neutral text, and the active word has red text with a pale red highlight. Keep the active word within the transcript viewport.
+
+
+## 0.4.195
+
+- Add a header transcript toggle beside audiobook Settings, timestamped paragraph blocks beneath the chapter heading, internal transcript scrolling, and a lower fade before the waveform. Transcript text is original prototype content.
+
+
+## 0.4.194
+
+- Expand the active audiobook waveform across the available horizontal player area while preserving playback control sizes and the inset chapter heading.
+
+
+## 0.4.193
+
+- Show each chapter’s saved playback position in its waveform preview: red played bars and muted neutral remaining bars, updated during playback and seeking.
+
+
+## 0.4.192
+
+- Add a vertical current-time marker to the audiobook waveform. Keep played bars O’Reilly red and unplayed/hover-preview bars neutral.
+
+
+## 0.4.191 — 2026-12-18
+
+- Add audiobook content to Topics and a course-style audiobook viewer with a full interactive waveform. Support click/drag and keyboard seeking, played/hover bar highlighting, elapsed/remaining time, play/pause, speed, skip controls, chapter navigation, saved position, and skeleton loading. Reuse shared header transitions and link the existing audiobook recommendation to the new viewer. Playback, chapter outline, and waveform are illustrative local simulations.
+
+## 0.4.190 — 2026-12-18
+
+- Route homepage topic pills to Topics with the matching category, selected pill, and related-content panel open. Scroll the requested topic into view; keep All topics as the general directory route and fall back safely for unknown topic IDs.
+
 ## 0.4.189 — 2026-12-18
 
 - Add 38 sandbox configurations for branded programming technologies, bringing the sandbox catalog to 44. Feature the additions on the Sandboxes tab with 15 cards per page and matching topic filters. Add per-technology details, logos, version presets, starter files, and supported simulated terminal commands while retaining the six existing environments.

@@ -7,7 +7,7 @@
 @media(max-width:600px){.sandbox-control-bar{padding:var(--space-8);gap:var(--space-8)}.sandbox-controls{gap:var(--space-4)}.sandbox-identity h1{font-size:var(--type-14)}}
 
 .sandbox-app{grid-template-rows:auto auto minmax(0,1fr)}
-.sandbox-app>.global-header{grid-row:1;grid-column:1;gap:var(--space-24);padding:var(--space-0) var(--space-24);height:88px;background:#fff}
+.sandbox-app>.global-header{grid-row:1;grid-column:1;gap:var(--space-24);padding:var(--space-0) var(--space-24);height:64px;background:#fff}
 .sandbox-app>.sandbox-control-bar{grid-row:2;grid-column:1}
 .sandbox-app>.workspace{grid-row:3;grid-column:1}
 .sandbox-app .global-header .brand img{display:block;width:120px;height:auto}
@@ -16,7 +16,7 @@
 .sandbox-app .global-header .profile{flex:none;background:transparent;color:inherit;width:auto;height:auto;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control)}
 .sandbox-app .global-header :is(a,button):hover{background:#ececee;text-decoration:none}
 @media(max-width:1250px){.sandbox-app .global-header .header-extra{display:none}.sandbox-app>.global-header{gap:var(--space-16)}}
-@media(max-width:600px){.sandbox-app>.global-header{height:70px;padding:var(--space-0) var(--space-16);gap:var(--space-8)}.sandbox-app .global-header>.nav-link{display:none}}
+@media(max-width:600px){.sandbox-app>.global-header{height:64px;padding:var(--space-0) var(--space-16);gap:var(--space-8)}.sandbox-app .global-header>.nav-link{display:none}}
 
 /* Nonmodal overlays share the control typography and contained hover surface. */
 .sandbox-version-control{display:flex}

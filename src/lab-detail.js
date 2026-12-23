@@ -23,7 +23,7 @@ else {
   start.replaceWith(disabledStart);
 }
 document.querySelector('.lab-detail-facts>div:last-child dd').textContent=detail.duration;
-document.querySelector('.lab-detail-overview').innerHTML=`<h2 id="overview-title">Overview</h2>${detail.overview.map(text=>`<p>${escapeHTML(text)}</p>`).join('')}`;
+document.querySelector('.lab-detail-overview').innerHTML=`${detail.overview.map(text=>`<p>${escapeHTML(text)}</p>`).join('')}`;
 document.querySelector('.lab-detail-topic-list').innerHTML=detail.topics.map(topic=>`<a href="${escapeHTML(labTopicHref(detail,topic))}">${escapeHTML(topic)}</a>`).join('');
 let saved;
 try{saved=JSON.parse(localStorage.getItem('oreilly-labs-prototype-v2')||localStorage.getItem('oreilly-labs-prototype-v1'));}catch{}

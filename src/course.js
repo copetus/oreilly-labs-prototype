@@ -16,6 +16,9 @@ function persist(){saveCourseState(localStorage,state);}
 function renderProgress(){
   const percent=courseProgress(state);
   $('#course-percentage').textContent=`${percent}% complete`;
+  const complete=course.lessons.every(lesson=>state.watched[lesson.id]>=lesson.seconds);
+  $('#course-completion').classList.toggle('is-complete',complete);
+  $('#course-completion').setAttribute('aria-label',complete?'Content complete':'Content incomplete');
   $('#course-progress').setAttribute('aria-valuenow',String(percent));
   $('#course-progress>span').style.width=`${percent}%`;
 }

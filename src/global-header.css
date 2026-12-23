@@ -1,16 +1,16 @@
 /* Shared listing navigation, used by every browsing and environment screen. */
-.global-header.shared-global-header{height:88px;min-width:0;display:flex;align-items:center;gap:var(--space-24);padding:var(--space-0) var(--space-24);background:#fff;color:#30312b;border-bottom:1px solid #ddd;box-shadow:0 2px 8px #00000008;z-index:2;font-family:var(--font-ui)}
+.global-header.shared-global-header{height:64px;min-width:0;display:flex;align-items:center;gap:var(--space-24);padding:var(--space-0) var(--space-24);background:#fff;color:#30312b;border-bottom:1px solid #ddd;box-shadow:0 2px 8px #00000008;z-index:2;font-family:var(--font-ui)}
 .global-header.shared-global-header .brand img{display:block;width:120px;height:auto}
-.global-header.shared-global-header .nav-link{color:#30312b;display:inline-flex;align-items:center;font:700 var(--type-14)/normal var(--font-ui);white-space:nowrap;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control)}
+.global-header.shared-global-header .nav-link{color:#30312b;display:inline-flex;align-items:center;font:500 var(--type-14)/normal var(--font-ui);white-space:nowrap;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control)}
 .global-header.shared-global-header form{display:flex;align-items:center;flex:1;min-width:0;max-width:none;gap:var(--space-8);padding:var(--space-8);min-height:42px;border:0;border-radius:var(--radius-control);background:#f3f3f6}
 .global-header.shared-global-header input{width:100%;min-width:0;border:0;background:transparent;font:400 var(--type-14)/normal var(--font-ui);outline:0}
 .global-header.shared-global-header .profile{display:inline-flex;align-items:center;justify-content:center;flex:none;background:transparent;color:inherit;width:auto;height:auto;padding:var(--space-4) var(--space-8);border-radius:var(--radius-control)}
 .global-header.shared-global-header .phosphor-icon{--icon-size:24px;width:24px;height:24px}
 .global-header.shared-global-header :is(a,button){outline-offset:var(--space-2)}
-.global-header.shared-global-header :is(a,button):hover{background:#ececee;filter:none;text-decoration:none}
+.global-header.shared-global-header :is(a,button):hover{background:var(--accent-tint);filter:none;text-decoration:none}
 .global-header.shared-global-header :is(a,button):focus-visible{outline:2px solid #30312b}
 @media(max-width:1250px){.global-header.shared-global-header .header-extra{display:none}.global-header.shared-global-header{gap:var(--space-16)}}
-@media(max-width:600px){.global-header.shared-global-header{height:70px;padding:var(--space-0) var(--space-16);gap:var(--space-8)}.global-header.shared-global-header>.nav-link{display:none}}
+@media(max-width:600px){.global-header.shared-global-header{height:64px;padding:var(--space-0) var(--space-16);gap:var(--space-8)}.global-header.shared-global-header>.nav-link{display:none}}
 
 .global-header.shared-global-header form:has(input:focus-visible){outline:2px solid #30312b;outline-offset:var(--space-2)}
 

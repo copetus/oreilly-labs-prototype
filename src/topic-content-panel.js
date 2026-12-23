@@ -1,7 +1,7 @@
-import {contentForTopic} from './topic-content.js?v=0.4.189';
-import {bindCardPlaylists} from './catalog-components.js?v=0.4.189';
+import {contentForTopic} from './topic-content.js?v=0.4.249';
+import {bindCardPlaylists} from './catalog-components.js?v=0.4.269';
 import {icon} from './instructions.js?v=0.3.29';
-import {topicContentCard} from './topic-content-card.js?v=0.4.189';
+import {topicContentCard} from './topic-content-card.js?v=0.4.269';
 
 export function bindTopicContentPanel(directory,categories,{onSelectionChange=()=>{}}={}){
   const plane=document.createElement('div');
@@ -148,4 +148,5 @@ export function bindTopicContentPanel(directory,categories,{onSelectionChange=()
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&!document.querySelector('#playlist-dialog[open]'))close();
   });
+  return {open,close};
 }

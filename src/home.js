@@ -1,14 +1,14 @@
 import {continueLearning} from './learning-history.js?v=0.4.114';
 import {startHomeLoading} from './home-loading.js?v=0.4.113';
-import {recommendedContent} from './recommended-content.js?v=0.4.129';
+import {recommendedContent} from './recommended-content.js?v=0.4.249';
 import {returnContentIcon} from './return-content-icon.js?v=0.4.55';
 import './global-header.js?v=0.4.92';
 import {catalogItems,featuredTopics} from './catalog-data.js?v=0.4.189';
-import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.189';
+import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.269';
 import {readActiveContent} from './active-content.js?v=0.4.114';
 import {renderIcons,escapeHTML as escape} from './instructions.js?v=0.3.29';
-const popularTopics=[...featuredTopics.map(([topic,label])=>({topic,label,logo:topic,type:'labs'})),{topic:'flask',label:'Flask',logo:'flask',type:'labs',keyword:'Flask'},{topic:'claude',label:'Claude',logo:'claude',type:'labs',keyword:'Claude'},{topic:'openai',label:'OpenAI',logo:'openai',type:'labs',keyword:'OpenAI'}];
-document.querySelector('#popular-topics').innerHTML=popularTopics.map(({topic,label,logo,type,keyword})=>`<a class="home-topic" href="./listing.html?type=${type}&${keyword?`keyword=${encodeURIComponent(keyword)}`:`topic=${topic}`}">${logo?`<img src="src/assets/topics/${logo}.svg" alt="" width="24" height="24">`:''}<span>${label}</span></a>`).join('');
+const popularTopics=[...featuredTopics.map(([topic,label])=>({topic,label,logo:topic})),{topic:'flask',label:'Flask',logo:'flask'},{topic:'claude',label:'Claude',logo:'claude'},{topic:'openai',label:'OpenAI',logo:'openai'}];
+document.querySelector('#popular-topics').innerHTML=popularTopics.map(({topic,label,logo})=>`<a class="home-topic" href="./topics.html?topic=${encodeURIComponent(topic)}">${logo?`<img src="src/assets/topics/${logo}.svg" alt="" width="24" height="24">`:''}<span>${label}</span></a>`).join('');
 document.querySelector('#popular-topics').insertAdjacentHTML('beforeend','<a class="home-all-topics" href="./topics.html">All topics</a>');
 const pick=ids=>ids.map(id=>catalogItems.find(item=>item.id===id)).filter(Boolean).map(catalogCard).join('');
 document.querySelector('#recommended-cards').innerHTML=recommendedContent.map(catalogCard).join('');

@@ -9,12 +9,16 @@ test('each topic has a scrollable selection with unique related sample cards whe
       const cards=contentForTopic(topic);
       assert.ok(cards.length>=8,topic.label);
       const types=new Set(cards.map(card=>card.type==='cloud'?'labs':card.type));
-      for(const type of ['book','course','labs','sandboxes'])assert.ok(types.has(type),`${topic.label}: ${type}`);
+      for(const type of ['book','course','audiobook','labs','sandboxes'])assert.ok(types.has(type),`${topic.label}: ${type}`);
       assert.equal(new Set(cards.map(card=>card.id)).size,cards.length,topic.label);
       for(const card of cards.filter(card=>card.sample)){
         assert.equal(card.badge,topic.label);
         assert.ok(card.title.startsWith(topic.label+':'));
-        assert.equal(card.href,undefined);
+        if(card.type==='audiobook'){
+          const url=new URL(card.href,'https://example.test');
+          assert.equal(url.pathname,'/audiobook-detail.html');
+          assert.equal(url.searchParams.get('topic'),topic.id);
+        }else assert.equal(card.href,undefined);
       }
     }
   }

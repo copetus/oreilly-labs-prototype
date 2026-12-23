@@ -109,3 +109,11 @@ export function groupTopicsByLetter(topics){
     return {letter,topics,subtopics:labels.map(label=>({label,topics:topics.filter(topic=>topic.subtopic===label)}))};
   });
 }
+
+export function getTopicSelection(id){
+  for(const [categoryIndex,category] of topicCategories.entries()){
+    const topic=category.topics.find(topic=>topic.id===id);
+    if(topic)return {categoryIndex,topic};
+  }
+  return null;
+}

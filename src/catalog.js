@@ -1,6 +1,6 @@
 import {bindSidebarToggle} from './sidebar-toggle.js?v=0.4.150';
 import './global-header.js?v=0.4.92';
-import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.189';
+import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.269';
 import {catalogItems,catalogTopics,featuredTopics,queryCatalog} from './catalog-data.js?v=0.4.189';
 import {escapeHTML as escape,icon,renderIcons,navigationAction} from './instructions.js?v=0.3.29';
 
