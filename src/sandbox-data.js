@@ -1,3 +1,4 @@
+import {programmingSandboxes} from './programming-sandboxes.js?v=0.4.189';
 export const sandboxes={
   azure:{name:'Azure',versions:['2.60.0','2.59.0'],versionCommand:'az --version',file:'resources.json',files:{'resources.json':'[]\n'}},
   python:{name:'Python',versions:['3.13.0','3.12.0'],versionCommand:'python --version',file:'main.py',files:{'main.py':'print("Hello from Python")\n'}},
@@ -6,9 +7,11 @@ export const sandboxes={
   swift:{name:'Swift',versions:['6.0','5.10'],versionCommand:'swift --version',file:'main.swift',files:{'main.swift':'print("Hello from Swift")\n'}},
   dotnet:{name:'.NET',versions:['9.0','8.0'],versionCommand:'dotnet --version',file:'Program.cs',files:{'Program.cs':'Console.WriteLine("Hello from .NET");\n','Sandbox.csproj':'<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net9.0</TargetFramework>\n  </PropertyGroup>\n</Project>\n'}}
 };
+Object.assign(sandboxes,programmingSandboxes);
+
 export function sandboxFiles(id,version) {
   const config=sandboxes[id];
-  const files={...config.files,'README.md':`# ${config.name} sandbox\n\n${config.versionCommand}\n`};
+  const files={...config.files,'README.md':`# ${config.name} sandbox\n\n${config.versionCommand}\n${config.runCommand||''}\n`};
   if(id==='dotnet')files['Sandbox.csproj']=files['Sandbox.csproj'].replace('net9.0',`net${version}`);
   return files;
 }
@@ -17,11 +20,18 @@ export function executeSandbox(command,{id,version,files,resources=[]}) {
   if(input==='clear')return {clear:true};
   if(input==='pwd')return {output:`/workspace/${id}`};
   if(input==='ls'||input==='ls -la')return {output:Object.keys(files).join('\n')};
-  if(input==='help')return {output:`ls\ncat <file>\npwd\ntouch <file>\necho <text>\nclear\n${config.versionCommand}`};
+  if(input==='help')return {output:`ls\ncat <file>\npwd\ntouch <file>\necho <text>\nclear\n${config.versionCommand}${config.runCommand?`\n${config.runCommand}`:''}`};
   const cat=input.match(/^cat\s+(.+)$/);if(cat)return {output:Object.hasOwn(files,cat[1])?files[cat[1]]:`cat: ${cat[1]}: No such file`,error:!Object.hasOwn(files,cat[1])};
   const touch=input.match(/^touch\s+([\w.-]+)$/);if(touch){if(!Object.hasOwn(files,touch[1]))files[touch[1]]='';return {output:'',filesChanged:true};}
   const echo=input.match(/^echo\s+(.+?)(?:\s+>\s+([\w.-]+))?$/);if(echo){const text=echo[1].replace(/^(['"])(.*)\1$/,'$2');if(echo[2]){files[echo[2]]=text+'\n';return {output:'',filesChanged:true};}return {output:text};}
   if(input===config.versionCommand||(id==='python'&&input==='python3 --version'))return {output:id==='azure'?`azure-cli ${version}`:id==='kubernetes'?`Client Version: v${version}.0`:`${config.name} ${version}`};
+  if(config.runCommand&&input===config.runCommand){
+    const source=files[config.file];
+    if(typeof source!=='string')return {output:`File not found: ${config.file}`,error:true};
+    const printPattern=/(?:console\.log|displayln|println!?|print|Println|WriteLine|puts|echo)\s*(?:\(\s*)?(['"])(.*?)\1/g;
+    const outputs=[...source.matchAll(printPattern),...source.matchAll(/std::cout\s*<<\s*(['"])(.*?)\1/g)].map(match=>match[2]);
+    return outputs.length?{output:outputs.join('\n')}:{output:'No supported print statements found.',error:true};
+  }
   if(id==='azure'){
     if(input==='az group list')return {output:JSON.stringify(resources,null,2)};
     const create=input.match(/^az group create .*--name\s+([\w-]+).*--location\s+([\w-]+)/);

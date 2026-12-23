@@ -1,5 +1,333 @@
 # Changelog
 
+## 0.4.189 — 2026-12-18
+
+- Add 38 sandbox configurations for branded programming technologies, bringing the sandbox catalog to 44. Feature the additions on the Sandboxes tab with 15 cards per page and matching topic filters. Add per-technology details, logos, version presets, starter files, and supported simulated terminal commands while retaining the six existing environments.
+
+## 0.4.188 — 2026-12-18
+
+- Apply true 8px left corners and a height-matched fully rounded right edge to the lab Continue/Finish control, preserving its existing padding and focus styling.
+
+## 0.4.187 — 2026-12-18
+
+- Fix Show Results corner normalization: size the round right edge to half the control height rather than 999px, so CSS no longer scales the left 8px corners down. Preserve 6px vertical padding and the rounded right cap in all states.
+
+## 0.4.186 — 2026-12-18
+
+- Download 87 branded SVG logos from pinned Devicon and Simple Icons revisions and apply them only to Topics pills across relevant categories. Retain existing pill artwork, keep generic subjects text-only, and preserve content-card logo metadata. Store source URLs and licenses with the assets.
+
+## 0.4.185 — 2026-12-18
+
+- Rename the course details outline to What’s covered and add the same filled completion indicators as lab details. Derive completed lessons from saved watched time and refresh indicators on return or cross-tab progress updates.
+
+## 0.4.184 — 2026-12-18
+
+- Increase Start course, Start lab, and Start sandbox vertical padding to 8px on their details pages.
+
+## 0.4.183 — 2026-12-18
+
+- Center the course video horizontally within symmetric player gutters as the viewport grows. Align the course title with the centered video and lesson label while preserving the edge controls and stable video size when toggling Contents.
+
+## 0.4.182 — 2026-12-18
+
+- Keep Show Results left corners at the shared 8px radius and only its right corners fully pill-rounded, preserving 6px vertical padding.
+
+## 0.4.181 — 2026-12-18
+
+- Make every Show Results corner fully pill-rounded, including the left edge in its hover state, retaining 6px vertical padding.
+
+## 0.4.180 — 2026-12-18
+
+- Increase Show Results vertical padding from its original 4px to 6px, retaining the rounded corners.
+
+## 0.4.179 — 2026-12-18
+
+- Set Show Results to 2px vertical padding and explicitly retain 8px top-left and bottom-left corners alongside its pill-shaped right edge.
+
+## 0.4.178 — 2026-12-18
+
+- Reduce the floating resume-content pill’s right padding to 8px across screen sizes.
+
+## 0.4.177 — 2026-12-18
+
+- Group sandbox names immediately above the Sandbox label in the lower-left card footer across Home, Browse, and Topics. Reuse the same sandbox renderer for sample content and preserve lower-right playlist controls.
+
+## 0.4.176 — 2026-12-18
+
+- Add the established lower-right Add to playlist control to every topic sample card, including labs without technology metadata. Reuse the existing playlist dialog and stable item IDs for repeated feed entries.
+
+## 0.4.175 — 2026-12-18
+
+- Constrain the topic slide-out to one homepage-width card plus its existing padding, using shared responsive geometry for four-, two-, and one-column homepage layouts. Keep the floating panel independent of the directory layout.
+
+## 0.4.174 — 2026-12-18
+
+- Give the selected topic pill the Browse active treatment and a compact right-side checkmark. Maintain a single selected topic, preserve its state when revisiting a category, and clear the selection when the content panel is explicitly closed.
+
+## 0.4.173 — 2026-12-18
+
+- Contain the topic slide-out close icon in the established white, light-gray bordered control with rounded corners.
+
+## 0.4.172 — 2026-12-18
+
+- Match homepage metadata rules in topic sample cards: estimated video-course durations, book authors with sample profile images, and technology logos for labs where available. Remove generic Book/Video course/Lab footer labels; labs without a technology logo have no footer label.
+
+## 0.4.171 — 2026-12-18
+
+- Simulate a continuous topic-content feed by appending four looping cards near the bottom, displaying skeletons for 800ms before each batch loads. Keep existing cards interactive, preserve scrolling, cancel pending batches on close or topic change, and scope repeated card IDs without changing playlist item identities.
+
+## 0.4.170 — 2026-12-18
+
+- Preserve the open content panel when switching main topic categories or selecting its current topic again. Dismiss only through the close button or Escape; restore focus to the active category if the original topic pill is no longer on the page.
+
+## 0.4.169 — 2026-12-18
+
+- Add a floating top-right close icon inside the topic content panel. Keep it visible while cards scroll and return focus to the selected topic when closed.
+
+## 0.4.168 — 2026-12-18
+
+- Show static card-shaped skeletons immediately when opening or updating topic content, then reveal the cards after a simulated 650ms load. Preserve card dimensions, keep loading actions inert, and cancel stale loads when switching topics or closing the panel.
+
+## 0.4.167 — 2026-12-18
+
+- Mix books, video courses, labs, and sandboxes in each topic panel, interleaving formats rather than grouping labs first. Fill missing formats with topic-specific illustrative cards, using simple book-cover treatments and format labels. Preserve real matching content and destinations.
+
+## 0.4.166 — 2026-12-18
+
+- Float the nonmodal topic card panel above the right side of the directory. Preserve the directory’s width and column layout when opening, with no backdrop or dimming.
+
+## 0.4.165 — 2026-12-18
+
+- Vary sidebar topic skeleton lengths to match their label widths while keeping the loading state static.
+
+## 0.4.164 — 2026-12-18
+
+- Extend the alphabet scroll viewport to the directory edges by moving alignment insets inside the scroller. Preserve first-letter alignment and the collapsed expand-control gap, with all letters reachable at narrow widths.
+
+## 0.4.163 — 2026-12-18
+
+- Keep the page-entry A–Z stagger left to right, animating only letter opacity without vertical movement.
+
+## 0.4.162 — 2026-12-18
+
+- Replace staggered sidebar and topic subgroup reveals with static skeletons that swap directly to loaded content together, without fades or movement. Preserve the separate page-entry alphabet animation.
+
+## 0.4.161 — 2026-12-18
+
+- Replace the modal topic drawer with an inline, animated right-hand column. Keep the topics directory interactive without an overlay; clicking another topic updates the cards, clicking the selected topic again or pressing Escape closes the column.
+
+## 0.4.160 — 2026-12-18
+
+- Open a right-side animated content panel from topic pills, with a single scrollable column of matching cards. Fill sparse topics with illustrative topic-specific sample cards. Dismiss with Escape or the backdrop; preserve the directory position and keyboard focus.
+
+## 0.4.159 — 2026-12-18
+
+- Reveal the A–Z navigator left to right on page entry only. Add sidebar skeletons with top-to-bottom upward reveals, and independently timed topic subgroup skeletons followed by quick upward pill reveals as they enter the viewport. Respect reduced motion and cancel stale subgroup timers when categories change.
+
+## 0.4.158 — 2026-12-18
+
+- Restore equal-width topic subgroup columns aligned across letter groups. Narrow their shared grid by 96px to bring the right column 48px closer to the left; preserve full-width single-column compact layouts.
+
+## 0.4.157 — 2026-12-18
+
+- Bring topic subgroup columns together using content-sized columns with a 48px horizontal gap, retaining the single-column compact layout.
+
+## 0.4.156 — 2026-12-18
+
+- Preserve applied topics, search text, sort order, and pending topic selections when switching Browse tabs. Show a centered empty-results message and hide pagination when no content matches.
+
+## 0.4.155 — 2026-12-18
+
+- Give Browse tabs and the Topics alphabet bar the same 72px height, control size, and vertical alignment. Match collapsed expand-control insets while preserving letter-column alignment; keep the alphabet in one horizontally scrollable row on smaller layouts.
+
+## 0.4.154 — 2026-12-18
+
+- Increase the collapsed Topics expand-control gap to 120px and apply the same inset to the content letter column.
+
+## 0.4.153 — 2026-12-18
+
+- Preserve the alphabet/letter-column alignment when the Topics sidebar is collapsed by reserving the expand button’s width and gap in the content inset.
+
+## 0.4.152 — 2026-12-18
+
+- Keep all 26 A–Z letters in the topics navigator for every category, muting and disabling letters without matching topics.
+
+## 0.4.151 — 2026-12-18
+
+- Reduce topic pill horizontal padding from 14px to 12px, retaining 4px vertical padding.
+
+## 0.4.150 — 2026-12-18
+
+- Make the Topics category sidebar collapsible, with the same Lucide controls and shared motion as Browse. Place the expand control in the sticky alphabet bar and retain the selected category and directory state.
+
+## 0.4.149 — 2026-12-18
+
+- Remove sidebar category group labels and present all categories as one continuous list beneath Topics.
+
+## 0.4.148 — 2026-12-18
+
+- Use a white background for the topics content pane and sticky alphabet bar.
+
+## 0.4.147 — 2026-12-18
+
+- Lighten subtopic headings and pill labels, keep group letters sticky below the alphabet bar, enlarge the muted business/professional heading to 24px, tighten sidebar group spacing to 16px, and reduce the active chevron to 20px.
+
+## 0.4.146 — 2026-12-18
+
+- Make the business/professional sidebar section label quieter with 12px regular text and muted gray.
+
+## 0.4.145 — 2026-12-18
+
+- Reduce topic pill horizontal padding from 16px to 14px, using the shared 16px and 2px spacing tokens.
+
+## 0.4.144 — 2026-12-18
+
+- Optically align the alphabet index’s first character with the content’s letter column while preserving control padding.
+
+## 0.4.143 — 2026-12-18
+
+- Hide the category heading above the topics alphabet index.
+
+## 0.4.142 — 2026-12-18
+
+- Show a shared 24px right chevron on the active topic category in the sidebar.
+
+## 0.4.141 — 2026-12-18
+
+- Rebalance topic pill padding to 4px vertically and 16px horizontally.
+
+## 0.4.140 — 2026-12-18
+
+- Match the topics category sidebar to Browse: fluid 300–360px desktop width, 280px at the medium breakpoint, and a full-width stacked sidebar on compact screens.
+
+## 0.4.139 — 2026-12-18
+
+- Rename the first topics sidebar heading to Topics and match the Browse title typography: 48px, stepping down to 32px on compact layouts.
+
+## 0.4.138 — 2026-12-18
+
+- Give alphabet-group letters a dedicated left column, with meaningful subtopic groups and topic pills to their right. Expand the directory from 168 to 417 topics in 55 subtopic groups while retaining existing labels, routes, and logos.
+
+## 0.4.137 — 2026-12-18
+
+- Implement topics wireframe three: grouped category navigation in a sidebar, one focused category grouped A–Z, and a sticky alphabet index. Remove the generic Topics page heading and retain existing topic pills and logos.
+
+## 0.4.136 — 2026-12-18
+
+- Show the applied topic-filter count at the collapsed sidebar’s expand icon. Count applied selections rather than pending checkbox edits, and hide the badge when no topics are applied.
+
+## 0.4.135 — 2026-12-18
+
+- Animate catalog filter collapse/expansion with the course contents tray’s 320ms easing and subtle offset/fade. Expand the results area smoothly, support compact layouts and rapid reversals, and respect reduced motion.
+
+## 0.4.134 — 2026-12-18
+
+- Match the course video icon buttons to the contained lab controls: solid white surface, light gray border, 8px corners, and neutral gray hover.
+
+## 0.4.133 — 2026-12-18
+
+- Add vertically stacked playlist and more icon controls inside the video frame’s top-right corner, using the shared 24px Phosphor bold icons and neutral control styling. Menu behavior remains to be specified.
+
+## 0.4.132 — 2026-12-18
+
+- Carry the shared O’Reilly logo between full navigation and the course header, with staggered navigation dismissal/reveal and a sliding back button. Reverse the choreography on exit, respect reduced motion, and restore detail-screen interaction after history navigation.
+
+## 0.4.131 — 2026-12-18
+
+- Keep the course video width and 16:9 frame size stable when toggling Contents, using the expanded tray’s available space as the sizing budget.
+
+## 0.4.130 — 2026-12-18
+
+- Simulate a 900ms course-viewer skeleton for text, progress, the video frame, and lesson previews while keeping the logo visible. Reveal lesson imagery in sequence and scroll to the active lesson after loading, including history restoration.
+
+## 0.4.129 — 2026-12-18
+
+- Add a course details screen using the lab details layout, with overview, duration, topics, and the existing lesson outline. Course cards open details before Start course enters the viewer; viewer exit returns to details.
+
+## 0.4.128 — 2026-12-18
+
+- Keep the course title, active lesson heading, and video frame on one left edge in either contents state. Put the progress bar and percentage beside the course title, with compact layouts retaining the shared alignment.
+
+## 0.4.127 — 2026-12-18
+
+- Center the contents chevron above its label in both expanded and collapsed states.
+
+## 0.4.126 — 2026-12-18
+
+- Swap the course and active-lesson title sizes: 16px in the course header and 24px above the video, with matching player sizing calculations.
+
+## 0.4.125 — 2026-12-18
+
+- Replace the left course rail with a horizontal header: exit, O’Reilly logo, course title, and settings, with progress beneath the title. Center the video across the full viewport and remove delayed follow-through.
+
+## 0.4.124 — 2026-12-18
+
+- Add the shared O’Reilly home logo at the course viewer’s top left, centered on the settings button’s horizontal axis, with a dedicated top row on compact screens.
+
+## 0.4.123 — 2026-12-18
+
+- Give the course overview a 250ms follow-through delay behind the video group when toggling contents. Cancel stale movement on rapid toggles or resizing, and respect reduced-motion preferences.
+
+## 0.4.122 — 2026-12-18
+
+- Reduce the active lesson heading from 24px to the next shared type size, 16px, keeping its video sizing calculation and overview alignment in sync.
+
+## 0.4.121 — 2026-12-18
+
+- Map vertical wheel gestures over the open contents tray to horizontal scrolling, retain the Contents label in both states, add the shared light gray player border, and expand the sample outline to eight lessons.
+
+## 0.4.120 — 2026-12-18
+
+- Align the course overview’s back arrow with the active lesson heading, following the video group as the contents tray opens or closes. Preserve the compact stacked layout.
+
+## 0.4.119 — 2026-12-18
+
+- Keep the current lesson heading attached to the video frame as a single centered group when the contents tray changes the available height.
+
+## 0.4.118 — 2026-12-18
+
+- Add the shared lab-style back chevron above the course title. Exit saves playback progress and returns to the originating screen, with a homepage fallback for direct visits.
+
+## 0.4.117 — 2026-12-18
+
+- Reduce the course title to 24px, animate the edge-to-edge contents tray in both directions, and show sourced lesson imagery in the player and thumbnails.
+
+## 0.4.116 — 2026-12-18
+
+- Align the filter collapse/expand controls at the same vertical height and use the requested Lucide panel-left-close/open icons.
+
+## 0.4.115 — 2026-12-18
+
+- Reduce the resume widget’s hover bounce to 0.8% expansion and keep its horizontal and vertical center fixed throughout the animation.
+
+## 0.4.114 — 2026-12-18
+
+- Connect the homepage video course to a dedicated player with a course-title/progress rail, settings, active lesson selection, and a horizontal contents strip. Persist simulated playback progress and resume position.
+
+## 0.4.113 — 2026-12-18
+
+- Replace the capability card grid with alternating photographic image-and-text rows on black, stacking on smaller screens. Reveal each row when it enters view.
+
+## 0.4.112 — 2026-12-18
+
+- Change the homepage capabilities section background from wine red to black.
+
+## 0.4.111 — 2026-12-18
+
+- Add right-aligned See all controls beside the recommended and peer-learning section headings. These are visual prototype controls.
+
+## 0.4.110 — 2026-12-18
+
+- Add a collapsible catalog filter sidebar, with its expand control in the content-type tab bar and focus transferred between the controls. Preserve filter selections while collapsed.
+
+## 0.4.109 — 2026-12-18
+
+- Place the sorting menu’s active-option checkmark on the right, keeping option labels free of leading icons and the menu without a visible heading.
+
+## 0.4.108 — 2026-12-18
+
+- Replace lab and sandbox launch arrows with the Phosphor bold play icon, positioned before the start label.
+
 ## 0.4.107 — 2026-12-18
 
 - Rename the lower homepage signup button to Join O’Reilly.

@@ -1,8 +1,8 @@
 import './global-header.js?v=0.4.92';
-import {bindDetailMotion} from './page-motion.js?v=0.4.0';
+import {bindDetailMotion} from './page-motion.js?v=0.4.132';
 import {getLabDetail,labDetails,labTopicHref} from './lab-detail-data.js?v=0.3.92';
-import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.3.87';
-import {renderIcons,icon,escapeHTML} from './instructions.js?v=0.3.29';
+import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.189';
+import {renderIcons,icon,escapeHTML} from './instructions.js?v=0.4.108';
 import {lessonVersion,restoreProgress,isStepComplete} from './lesson.js?v=0.3.0';
 import {listPlaylists,readPlaylists} from './catalog-playlists.js?v=0.3.68';
 renderIcons(document);

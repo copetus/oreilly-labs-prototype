@@ -8,16 +8,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
   <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
-  <link rel="stylesheet" href="src/catalog.css?v=0.4.97">
+  <link rel="stylesheet" href="src/catalog.css?v=0.4.187">
   <link rel="stylesheet" href="src/global-header.css?v=0.4.84">
   <link rel="stylesheet" href="src/radii.css?v=0.4.30">
+  <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
+  <script src="src/course-transition.js?v=0.4.132c"></script>
 </head>
 <body class="catalog-app">
   <header class="global-header shared-global-header"></header>
   <main class="catalog-layout">
-    <aside class="catalog-sidebar" aria-label="Filter interactive content">
+    <aside id="catalog-sidebar" class="catalog-sidebar" aria-label="Filter interactive content">
       <div class="catalog-sidebar-scroll">
-        <p class="catalog-eyebrow">Interactive</p><h1 id="catalog-title">Cloud labs</h1>
+        <div class="catalog-sidebar-topline"><p class="catalog-eyebrow">Interactive</p><button class="catalog-sidebar-toggle" id="collapse-filters" type="button" aria-label="Collapse filters" aria-controls="catalog-sidebar" aria-expanded="true"><svg class="catalog-sidebar-icon" aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="m16 15-3-3 3-3" />
+</svg></button></div><h1 id="catalog-title">Cloud labs</h1>
         <p id="catalog-description">Get hands-on training in live environments for AWS and Azure and move seamlessly from learning cloud skills to applying them on the job.</p>
         <div class="catalog-topic-search"><input id="topic-search" type="search" aria-label="Search Topics" placeholder="Search Topics"></div>
         <div id="topic-options" class="topic-options"></div>
@@ -25,20 +41,36 @@
       <footer class="catalog-filter-actions"><button id="clear-filters">Clear</button><span id="show-results"></span></footer>
     </aside>
     <section class="catalog-main" aria-label="Interactive content results">
+      <div class="catalog-tab-bar"><button class="catalog-sidebar-toggle" id="expand-filters" type="button" aria-label="Expand filters" aria-controls="catalog-sidebar" aria-expanded="false" hidden><svg class="catalog-sidebar-icon" aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="m14 9 3 3-3 3" />
+</svg><span id="applied-topic-count" class="catalog-filter-count" aria-hidden="true" hidden></span></button>
       <nav class="catalog-tabs" role="tablist" aria-label="Interactive content type">
         <button id="type-labs" role="tab" aria-selected="false" aria-controls="catalog-panel" data-type="labs" tabindex="-1"><span class="catalog-tab-label">Labs</span></button>
         <button id="type-cloud" role="tab" aria-selected="true" aria-controls="catalog-panel" data-type="cloud"><span class="catalog-tab-label">Cloud Labs</span></button>
         <button id="type-sandboxes" role="tab" aria-selected="false" aria-controls="catalog-panel" data-type="sandboxes" tabindex="-1"><span class="catalog-tab-label">Sandboxes</span></button>
-      </nav>
+      </nav></div>
       <div id="catalog-panel" class="catalog-results-scroll" role="tabpanel" aria-labelledby="type-cloud">
         <div id="featured-topics" class="featured-topics" aria-label="Featured topics"></div>
-        <div class="catalog-search-row"><input id="keyword" type="search" placeholder="Search Keywords" aria-label="Search Keywords"><div class="catalog-sort"><button id="sort" type="button" aria-label="Sort results" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu" popovertarget="sort-menu"><span class="sort-prefix">Sort by:</span> <span id="sort-label">Recently Added</span></button><div id="sort-menu" class="catalog-sort-menu" popover role="listbox" aria-label="Sort results"><button type="button" role="option" aria-selected="true" data-sort="recent"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Recently Added</span></button><button type="button" role="option" aria-selected="false" data-sort="title-asc"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Title A–Z</span></button><button type="button" role="option" aria-selected="false" data-sort="title-desc"><span class="sort-option-check" data-icon="check" aria-hidden="true"></span><span>Title Z–A</span></button></div><span class="catalog-sort-caret" data-icon="down" aria-hidden="true"></span></div></div>
+        <div class="catalog-search-row"><input id="keyword" type="search" placeholder="Search Keywords" aria-label="Search Keywords"><div class="catalog-sort"><button id="sort" type="button" aria-label="Sort results" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu" popovertarget="sort-menu"><span class="sort-prefix">Sort by:</span> <span id="sort-label">Recently Added</span></button><div id="sort-menu" class="catalog-sort-menu" popover role="listbox" aria-label="Sort results"><button type="button" role="option" aria-selected="true" data-sort="recent"><span>Recently Added</span><span class="sort-option-check" data-icon="check" aria-hidden="true"></span></button><button type="button" role="option" aria-selected="false" data-sort="title-asc"><span>Title A–Z</span><span class="sort-option-check" data-icon="check" aria-hidden="true"></span></button><button type="button" role="option" aria-selected="false" data-sort="title-desc"><span>Title Z–A</span><span class="sort-option-check" data-icon="check" aria-hidden="true"></span></button></div><span class="catalog-sort-caret" data-icon="down" aria-hidden="true"></span></div></div>
         <div id="catalog-cards" class="catalog-cards"></div>
+        <p id="catalog-empty" class="catalog-empty" role="status" hidden>No content matches your filters.</p>
       </div>
       <nav id="catalog-pagination" class="catalog-pagination" aria-label="Results pages"></nav>
     </section>
   </main>
 
-  <script type="module" src="src/catalog.js?v=0.4.92"></script>
+  <script type="module" blocking="render" src="src/catalog.js?v=0.4.189"></script>
 </body>
 </html>

@@ -1,0 +1,620 @@
+{
+  "deviconCommit": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+  "simpleIconsCommit": "8bfa5320cbdd23ae5160ec5bb74e8464d1f48480",
+  "logos": [
+    {
+      "topic": "android-development",
+      "label": "Android development",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/android/android-original.svg",
+      "file": "android-development.svg"
+    },
+    {
+      "topic": "angular",
+      "label": "Angular",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/angular/angular-original.svg",
+      "file": "angular.svg"
+    },
+    {
+      "topic": "asp-net-core",
+      "label": "ASP.NET Core",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/dotnetcore/dotnetcore-original.svg",
+      "file": "asp-net-core.svg"
+    },
+    {
+      "topic": "astro",
+      "label": "Astro",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/astro/astro-original.svg",
+      "file": "astro.svg"
+    },
+    {
+      "topic": "csharp",
+      "label": "C#",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/csharp/csharp-original.svg",
+      "file": "csharp.svg"
+    },
+    {
+      "topic": "c-plus-plus",
+      "label": "C++",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/cplusplus/cplusplus-original.svg",
+      "file": "c-plus-plus.svg"
+    },
+    {
+      "topic": "css",
+      "label": "CSS",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css/css-original.svg",
+      "file": "css.svg"
+    },
+    {
+      "topic": "django",
+      "label": "Django",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/django/django-plain.svg",
+      "file": "django.svg"
+    },
+    {
+      "topic": "electron",
+      "label": "Electron",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/electron/electron-original.svg",
+      "file": "electron.svg"
+    },
+    {
+      "topic": "elixir",
+      "label": "Elixir",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/elixir/elixir-original.svg",
+      "file": "elixir.svg"
+    },
+    {
+      "topic": "fastapi",
+      "label": "FastAPI",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/fastapi/fastapi-original.svg",
+      "file": "fastapi.svg"
+    },
+    {
+      "topic": "flutter",
+      "label": "Flutter",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/flutter/flutter-original.svg",
+      "file": "flutter.svg"
+    },
+    {
+      "topic": "go",
+      "label": "Go",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/go/go-original.svg",
+      "file": "go.svg"
+    },
+    {
+      "topic": "graphql",
+      "label": "GraphQL",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/graphql/graphql-plain.svg",
+      "file": "graphql.svg"
+    },
+    {
+      "topic": "grpc",
+      "label": "gRPC",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/grpc/grpc-original.svg",
+      "file": "grpc.svg"
+    },
+    {
+      "topic": "html",
+      "label": "HTML",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg",
+      "file": "html.svg"
+    },
+    {
+      "topic": "ios-development",
+      "label": "iOS development",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/apple/apple-original.svg",
+      "file": "ios-development.svg"
+    },
+    {
+      "topic": "java",
+      "label": "Java",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/java/java-original.svg",
+      "file": "java.svg"
+    },
+    {
+      "topic": "javascript",
+      "label": "JavaScript",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg",
+      "file": "javascript.svg"
+    },
+    {
+      "topic": "kotlin",
+      "label": "Kotlin",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/kotlin/kotlin-original.svg",
+      "file": "kotlin.svg"
+    },
+    {
+      "topic": "laravel",
+      "label": "Laravel",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/laravel/laravel-original.svg",
+      "file": "laravel.svg"
+    },
+    {
+      "topic": "lua",
+      "label": "Lua",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/lua/lua-original.svg",
+      "file": "lua.svg"
+    },
+    {
+      "topic": "next-js",
+      "label": "Next.js",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg",
+      "file": "next-js.svg"
+    },
+    {
+      "topic": "node-js",
+      "label": "Node.js",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg",
+      "file": "node-js.svg"
+    },
+    {
+      "topic": "openapi",
+      "label": "OpenAPI",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/openapi/openapi-original.svg",
+      "file": "openapi.svg"
+    },
+    {
+      "topic": "php",
+      "label": "PHP",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/php/php-original.svg",
+      "file": "php.svg"
+    },
+    {
+      "topic": "racket",
+      "label": "Racket",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/racket/racket-original.svg",
+      "file": "racket.svg"
+    },
+    {
+      "topic": "rails",
+      "label": "Rails",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/rails/rails-plain.svg",
+      "file": "rails.svg"
+    },
+    {
+      "topic": "react",
+      "label": "React",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg",
+      "file": "react.svg"
+    },
+    {
+      "topic": "react-native",
+      "label": "React Native",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/reactnative/reactnative-original.svg",
+      "file": "react-native.svg"
+    },
+    {
+      "topic": "ruby",
+      "label": "Ruby",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/ruby/ruby-original.svg",
+      "file": "ruby.svg"
+    },
+    {
+      "topic": "rust",
+      "label": "Rust",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/rust/rust-original.svg",
+      "file": "rust.svg"
+    },
+    {
+      "topic": "spring",
+      "label": "Spring",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/spring/spring-original.svg",
+      "file": "spring.svg"
+    },
+    {
+      "topic": "svelte",
+      "label": "Svelte",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/svelte/svelte-original.svg",
+      "file": "svelte.svg"
+    },
+    {
+      "topic": "typescript",
+      "label": "TypeScript",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg",
+      "file": "typescript.svg"
+    },
+    {
+      "topic": "vue-js",
+      "label": "Vue.js",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vuejs/vuejs-original.svg",
+      "file": "vue-js.svg"
+    },
+    {
+      "topic": "webassembly",
+      "label": "WebAssembly",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/wasm/wasm-original.svg",
+      "file": "webassembly.svg"
+    },
+    {
+      "topic": "hugging-face",
+      "label": "Hugging Face",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/huggingface/huggingface-original.svg",
+      "file": "hugging-face.svg"
+    },
+    {
+      "topic": "keras",
+      "label": "Keras",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/keras/keras-original.svg",
+      "file": "keras.svg"
+    },
+    {
+      "topic": "ollama",
+      "label": "Ollama",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/ollama/ollama-original.svg",
+      "file": "ollama.svg"
+    },
+    {
+      "topic": "pytorch",
+      "label": "PyTorch",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/pytorch/pytorch-original.svg",
+      "file": "pytorch.svg"
+    },
+    {
+      "topic": "scikit-learn",
+      "label": "Scikit-learn",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/scikitlearn/scikitlearn-original.svg",
+      "file": "scikit-learn.svg"
+    },
+    {
+      "topic": "tensorflow",
+      "label": "TensorFlow",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/tensorflow/tensorflow-original.svg",
+      "file": "tensorflow.svg"
+    },
+    {
+      "topic": "amazon-web-services",
+      "label": "Amazon Web Services",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/amazonwebservices/amazonwebservices-original.svg",
+      "file": "amazon-web-services.svg"
+    },
+    {
+      "topic": "ansible",
+      "label": "Ansible",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/ansible/ansible-original.svg",
+      "file": "ansible.svg"
+    },
+    {
+      "topic": "bash",
+      "label": "Bash",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/bash/bash-original.svg",
+      "file": "bash.svg"
+    },
+    {
+      "topic": "docker",
+      "label": "Docker",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg",
+      "file": "docker.svg"
+    },
+    {
+      "topic": "google-cloud",
+      "label": "Google Cloud",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/googlecloud/googlecloud-original.svg",
+      "file": "google-cloud.svg"
+    },
+    {
+      "topic": "helm",
+      "label": "Helm",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/helm/helm-original.svg",
+      "file": "helm.svg"
+    },
+    {
+      "topic": "linux",
+      "label": "Linux",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/linux/linux-original.svg",
+      "file": "linux.svg"
+    },
+    {
+      "topic": "opentelemetry",
+      "label": "OpenTelemetry",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/opentelemetry/opentelemetry-original.svg",
+      "file": "opentelemetry.svg"
+    },
+    {
+      "topic": "packer",
+      "label": "Packer",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/packer/packer-original.svg",
+      "file": "packer.svg"
+    },
+    {
+      "topic": "powershell",
+      "label": "PowerShell",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/powershell/powershell-original.svg",
+      "file": "powershell.svg"
+    },
+    {
+      "topic": "prometheus",
+      "label": "Prometheus",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/prometheus/prometheus-original.svg",
+      "file": "prometheus.svg"
+    },
+    {
+      "topic": "pulumi",
+      "label": "Pulumi",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/pulumi/pulumi-original.svg",
+      "file": "pulumi.svg"
+    },
+    {
+      "topic": "terraform",
+      "label": "Terraform",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/terraform/terraform-original.svg",
+      "file": "terraform.svg"
+    },
+    {
+      "topic": "apache-kafka",
+      "label": "Apache Kafka",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/apachekafka/apachekafka-original.svg",
+      "file": "apache-kafka.svg"
+    },
+    {
+      "topic": "apache-spark",
+      "label": "Apache Spark",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/apachespark/apachespark-original.svg",
+      "file": "apache-spark.svg"
+    },
+    {
+      "topic": "duckdb",
+      "label": "DuckDB",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/duckdb/duckdb-original.svg",
+      "file": "duckdb.svg"
+    },
+    {
+      "topic": "elasticsearch",
+      "label": "Elasticsearch",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/elasticsearch/elasticsearch-original.svg",
+      "file": "elasticsearch.svg"
+    },
+    {
+      "topic": "jupyter",
+      "label": "Jupyter",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/jupyter/jupyter-original.svg",
+      "file": "jupyter.svg"
+    },
+    {
+      "topic": "mongodb",
+      "label": "MongoDB",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mongodb/mongodb-original.svg",
+      "file": "mongodb.svg"
+    },
+    {
+      "topic": "mysql",
+      "label": "MySQL",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mysql/mysql-original.svg",
+      "file": "mysql.svg"
+    },
+    {
+      "topic": "numpy",
+      "label": "NumPy",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/numpy/numpy-original.svg",
+      "file": "numpy.svg"
+    },
+    {
+      "topic": "pandas",
+      "label": "Pandas",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/pandas/pandas-original.svg",
+      "file": "pandas.svg"
+    },
+    {
+      "topic": "postgresql",
+      "label": "PostgreSQL",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postgresql/postgresql-original.svg",
+      "file": "postgresql.svg"
+    },
+    {
+      "topic": "r",
+      "label": "R",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/r/r-original.svg",
+      "file": "r.svg"
+    },
+    {
+      "topic": "redis",
+      "label": "Redis",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/redis/redis-original.svg",
+      "file": "redis.svg"
+    },
+    {
+      "topic": "oauth",
+      "label": "OAuth",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/oauth/oauth-original.svg",
+      "file": "oauth.svg"
+    },
+    {
+      "topic": "git",
+      "label": "Git",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/git/git-original.svg",
+      "file": "git.svg"
+    },
+    {
+      "topic": "github",
+      "label": "GitHub",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/github/github-original.svg",
+      "file": "github.svg"
+    },
+    {
+      "topic": "gitlab",
+      "label": "GitLab",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/gitlab/gitlab-original.svg",
+      "file": "gitlab.svg"
+    },
+    {
+      "topic": "intellij-idea",
+      "label": "IntelliJ IDEA",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/intellij/intellij-original.svg",
+      "file": "intellij-idea.svg"
+    },
+    {
+      "topic": "jest",
+      "label": "Jest",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/jest/jest-plain.svg",
+      "file": "jest.svg"
+    },
+    {
+      "topic": "junit",
+      "label": "JUnit",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/junit/junit-original.svg",
+      "file": "junit.svg"
+    },
+    {
+      "topic": "playwright",
+      "label": "Playwright",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/playwright/playwright-original.svg",
+      "file": "playwright.svg"
+    },
+    {
+      "topic": "postman",
+      "label": "Postman",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postman/postman-original.svg",
+      "file": "postman.svg"
+    },
+    {
+      "topic": "pytest",
+      "label": "pytest",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/pytest/pytest-original.svg",
+      "file": "pytest.svg"
+    },
+    {
+      "topic": "selenium",
+      "label": "Selenium",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/selenium/selenium-original.svg",
+      "file": "selenium.svg"
+    },
+    {
+      "topic": "visual-studio-code",
+      "label": "Visual Studio Code",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vscode/vscode-original.svg",
+      "file": "visual-studio-code.svg"
+    },
+    {
+      "topic": "vitest",
+      "label": "Vitest",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vitest/vitest-original.svg",
+      "file": "vitest.svg"
+    },
+    {
+      "topic": "figma",
+      "label": "Figma",
+      "source": "Devicon",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/figma/figma-original.svg",
+      "file": "figma.svg"
+    },
+    {
+      "topic": "langchain",
+      "label": "LangChain",
+      "source": "Simple Icons",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/langchain.svg",
+      "file": "langchain.svg",
+      "color": "7FC8FF"
+    },
+    {
+      "topic": "snowflake",
+      "label": "Snowflake",
+      "source": "Simple Icons",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/snowflake.svg",
+      "file": "snowflake.svg",
+      "color": "29B5E8"
+    },
+    {
+      "topic": "scipy",
+      "label": "SciPy",
+      "source": "Simple Icons",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/scipy.svg",
+      "file": "scipy.svg",
+      "color": "8CAAE6"
+    },
+    {
+      "topic": "bigquery",
+      "label": "Google BigQuery",
+      "source": "Simple Icons",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/googlebigquery.svg",
+      "file": "bigquery.svg",
+      "color": "669DF6"
+    },
+    {
+      "topic": "openid-connect",
+      "label": "OpenID",
+      "source": "Simple Icons",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/openid.svg",
+      "file": "openid-connect.svg",
+      "color": "F78C40"
+    }
+  ]
+}

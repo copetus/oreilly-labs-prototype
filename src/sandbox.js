@@ -1,5 +1,5 @@
 import './global-header.js?v=0.4.92';
-import {sandboxes,sandboxFiles,executeSandbox} from './sandbox-data.js?v=0.3.87';
+import {sandboxes,sandboxFiles,executeSandbox} from './sandbox-data.js?v=0.4.189';
 import {icon,renderIcons,escapeHTML as escape,highlightCode} from './instructions.js?v=0.3.29';
 import {createEditorTabs} from './editor-tabs.js?v=0.3.23';
 import {bindEditorInputSize} from './editor-input-size.js?v=0.3.24';
@@ -18,7 +18,7 @@ let resources=[];
 let session=startSession({state:'connected'});
 let lastTick=Date.now();
 renderIcons(document);
-$('#sandbox-logo').src=`src/assets/topics/${id}.svg`;
+$('#sandbox-logo').src=config.logoSrc||`src/assets/topics/${id}.svg`;
 $('#sandbox-name').textContent=config.name;
 const detailHref=`./sandbox-detail.html?topic=${id}`;
 $('.sandbox-controls a[aria-label="Close sandbox"]').href=detailHref;

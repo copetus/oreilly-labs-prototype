@@ -6,7 +6,8 @@ test('recommendations include four distinct verified formats and use independent
   assert.deepEqual(new Set(recommendedContent.map(item=>item.type)),new Set(['course','event','book','audiobook']));
   assert.equal(new Set(recommendedContent.map(item=>item.id)).size,4);
   assert.equal(recommendedContent.find(item=>item.type==='course').duration,'7h 19m');
-  for(const item of recommendedContent){assert.equal(new URL(item.href).hostname,'www.oreilly.com');assert.ok(item.title);}
+  assert.equal(recommendedContent.find(item=>item.type==='course').href,'./course-detail.html');
+  for(const item of recommendedContent){assert.equal(new URL(item.sourceHref||item.href).hostname,'www.oreilly.com');assert.ok(item.title);}
   assert.notEqual(recommendedContent.find(item=>item.type==='book').cover,recommendedContent.find(item=>item.type==='audiobook').cover);
 });
 test('modality cards escape metadata and only render supported optional fields',()=>{

@@ -8,7 +8,10 @@ export function startHomeLoading(main){
     {selector:'#popular-topics a',at:1500},
     {selector:'#content-types .home-type-card',at:2250},
     {selector:'.home-account-banner',at:2350},
-    {selector:'.capabilities-grid .capability-card',at:2450,rise:true},
+    {selector:'.capability-row:nth-child(1)',at:2450},
+    {selector:'.capability-row:nth-child(2)',at:2450},
+    {selector:'.capability-row:nth-child(3)',at:2450},
+    {selector:'.capability-row:nth-child(4)',at:2450},
   ];
   let timers=[],animations=[],observer;
   function load(){

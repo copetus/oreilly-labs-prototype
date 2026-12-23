@@ -34,13 +34,13 @@ test('every featured topic has distinct, descriptive cards and its matching logo
   }
 });
 
-test('labs and cloud labs each have four full pages of 15 distinct content units',()=>{
-  assert.equal(catalogItems.length,126);
-  for (const [type,count] of [['labs',60],['cloud',60],['sandboxes',6]]) {
-    const pageSize=type==='sandboxes'?6:15;
+test('catalog pagination covers all labs, cloud labs, and programming sandboxes',()=>{
+  assert.equal(catalogItems.length,164);
+  for (const [type,count] of [['labs',60],['cloud',60],['sandboxes',44]]) {
+    const pageSize=15;
     const pages=Array.from({length:Math.ceil(count/pageSize)},(_,index)=>queryCatalog(catalogItems,{type,page:index+1}));
-    assert.ok(pages.every(result=>result.total===count&&result.items.length===pageSize));
-    assert.equal(pages.length,type==='sandboxes'?1:4);
+    assert.ok(pages.every((result,index)=>result.total===count&&result.items.length===Math.min(pageSize,count-index*pageSize)));
+    assert.equal(pages.length,type==='sandboxes'?3:4);
     assert.equal(new Set(pages.flatMap(result=>result.items.map(item=>item.id))).size,count);
   }
 });

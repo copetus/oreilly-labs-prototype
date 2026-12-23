@@ -1,4 +1,4 @@
-import {sandboxes} from './sandbox-data.js?v=0.3.87';
+import {sandboxes} from './sandbox-data.js?v=0.4.189';
 export const sandboxDetails={
   azure:{funFact:"Azure was originally called Windows Azure. It became Microsoft Azure in April 2014.",factSource:"https://azure.microsoft.com/en-us/blog/upcoming-name-change-for-windows-azure/",overview:[
     'Microsoft Azure is a cloud computing platform for building and running applications. It brings together services for computing, storage, networking, and data.',
@@ -25,7 +25,14 @@ export const sandboxDetails={
     'Developers use .NET for web services, desktop applications, cloud software, and command-line tools. The dotnet command-line tool provides a common way to work with projects.'
   ],environment:'Explore a small C# console project with its source file and project configuration. Edit the program in the IDE and use the terminal to run the starter example and inspect its output.'}
 };
+for(const [id,config] of Object.entries(sandboxes)){
+  if(sandboxDetails[id])continue;
+  sandboxDetails[id]={overview:[
+    `${config.name} is a programming technology. This workspace includes starter source files for exploring its syntax and project structure.`,
+    `Use the ${config.name} starter project to make small edits, inspect the source, and work through examples at your own pace.`
+  ],environment:`Start with ${config.file} in the editor alongside the terminal. Read the project README for the available commands, change the example, and keep your experiments together in the workspace.`};
+}
 export function getSandboxDetail(requested){
   const id=Object.hasOwn(sandboxDetails,requested)?requested:'python';
-  return {id,name:sandboxes[id].name,...sandboxDetails[id],startHref:`./sandbox.html?topic=${id}`};
+  return {id,name:sandboxes[id].name,logoSrc:sandboxes[id].logoSrc,...sandboxDetails[id],startHref:`./sandbox.html?topic=${id}`};
 }

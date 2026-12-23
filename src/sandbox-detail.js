@@ -1,12 +1,13 @@
 import './global-header.js?v=0.4.92';
-import {getSandboxDetail} from './sandbox-detail-data.js?v=0.4.7';
+import {getSandboxDetail} from './sandbox-detail-data.js?v=0.4.189';
 import {bindDetailMotion} from './page-motion.js?v=0.4.6';
-import {renderIcons,escapeHTML} from './instructions.js?v=0.3.29';
+import {renderIcons,escapeHTML} from './instructions.js?v=0.4.108';
 const detail=getSandboxDetail(new URLSearchParams(location.search).get('topic'));
 const logo=document.querySelector('#sandbox-detail-logo');
-logo.src=`src/assets/topics/${detail.id}.svg`;
+logo.src=detail.logoSrc||`src/assets/topics/${detail.id}.svg`;
 logo.alt=`${detail.name} logo`;
-document.querySelector('#sandbox-fun-fact').textContent=detail.funFact;
+document.querySelector('#sandbox-fun-fact').textContent=detail.funFact||'';
+if(!detail.funFact){document.querySelector('#sandbox-fun-fact').hidden=true;document.querySelector('.sandbox-technology-card h2').hidden=true;document.querySelector('.sandbox-technology-card').setAttribute('aria-label',detail.name);}
 document.title=`${detail.name} Sandbox | O’Reilly Interactive`;
 document.querySelector('#lab-detail-title').textContent=`${detail.name} Sandbox`;
 document.querySelector('.lab-detail-start').href=detail.startHref;

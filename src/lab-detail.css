@@ -6,7 +6,7 @@
 .lab-detail-content{min-width:0}
 .lab-detail-content h1{font:600 var(--type-32)/1.25 var(--font-instructions);letter-spacing:-.6px;margin:var(--space-0) var(--space-0) var(--space-32);overflow-wrap:anywhere}
 .lab-detail-launch{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-24);margin-bottom:var(--space-32)}
-.lab-detail-start{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);background:var(--blue);color:#fff;font:600 var(--type-16)/1.5 var(--font-instructions)}
+.lab-detail-start{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);padding:var(--space-8);border-radius:var(--radius-control);background:var(--blue);color:#fff;font:600 var(--type-16)/1.5 var(--font-instructions)}
 .catalog-app .lab-detail-start:hover:not(:disabled){background:var(--accent-hover);color:#fff}
 .lab-detail-facts{display:flex;flex-wrap:wrap;gap:var(--space-24);margin:var(--space-0)}
 .lab-detail-facts dt{font-size:var(--type-12);color:#666a6d;margin-bottom:var(--space-4)}

@@ -176,3 +176,7 @@ button.folder-label:hover{background:var(--control-hover-bg);filter:none;text-de
 #continue.is-checking .phosphor-icon{animation:continue-check-spin 800ms linear infinite}
 @keyframes continue-check-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#continue.is-checking .phosphor-icon{animation:none}}
+
+/* Match the asymmetric Browse action without scaling down the left corners. */
+.lesson-footer #continue{--continue-circle-size:30px;--continue-end-radius:calc(var(--continue-circle-size) / 2 + var(--space-4));border-radius:var(--radius-control) var(--continue-end-radius) var(--continue-end-radius) var(--radius-control)}
+.lesson-footer #continue .instruction-navigation-circle{width:var(--continue-circle-size);height:var(--continue-circle-size)}

@@ -2,6 +2,7 @@ const motion={duration:460,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bindExit(root,leave){
   let leaving=false;
+  window.addEventListener('pageshow',event=>{if(event.persisted){leaving=false;root.inert=false;}});
   document.addEventListener('click',async event=>{
     const link=event.target.closest('a[href]');
     if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;

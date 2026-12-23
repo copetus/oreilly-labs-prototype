@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="src/sandbox.css?v=0.4.32">
   <link rel="stylesheet" href="src/global-header.css?v=0.4.84">
   <link rel="stylesheet" href="src/radii.css?v=0.4.30">
+  <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
+  <script src="src/course-transition.js?v=0.4.132c"></script>
 </head>
 <body class="lab-app sandbox-app">
   <header class="global-header shared-global-header"></header>
@@ -38,6 +40,6 @@
       <section class="terminal-panel" aria-label="Simulated Bash terminal"><div class="terminal-header"><div class="terminal-tab-group"><div id="terminal-tabs" role="tablist" aria-label="Terminals"></div><button type="button" id="add-terminal" class="icon-button" aria-label="Add terminal"><span data-icon="plus"></span></button></div><div><button id="maximize-terminal" class="icon-button" aria-label="Expand terminal"><span data-icon="expand"></span></button></div></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div><form id="terminal-form"><label for="command">$</label><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false"></form></section>
     </main>
   <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="dialog-content"></div></dialog>
-  <script type="module" src="src/sandbox.js?v=0.4.92"></script>
+  <script type="module" blocking="render" src="src/sandbox.js?v=0.4.189"></script>
 </body>
 </html>

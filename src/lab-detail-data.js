@@ -1,4 +1,4 @@
-import {catalogItems} from './catalog-data.js?v=0.4.27';
+import {catalogItems} from './catalog-data.js?v=0.4.189';
 import {lessonSteps} from './lesson.js?v=0.3.0';
 export const labDetails = {
   tensorflow: {

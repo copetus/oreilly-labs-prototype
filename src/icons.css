@@ -28,3 +28,9 @@
 .instruction-code-actions{--code-action-size:calc(max(18px, var(--code-action-font-size) * 1.4) + var(--space-2) * 2 + 2px)}
 .instruction-editor-action{min-height:var(--code-action-size);padding-top:var(--space-2);padding-bottom:var(--space-2)}
 .instruction-code-actions .instruction-copy{width:var(--code-action-size);height:var(--code-action-size);padding:var(--space-2)}
+
+/* Explicit 20px size requested for the active topic-category chevron. */
+.topic-category-chevron .phosphor-icon{--icon-size:20px}
+
+/* Topic-pill selection uses the same compact check as Browse pills. */
+.topic-pill-check .phosphor-icon{--icon-size:16px}

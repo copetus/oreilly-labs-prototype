@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sandboxes,sandboxFiles,executeSandbox} from '../src/sandbox-data.js';
 import {catalogItems} from '../src/catalog-data.js';
-test('all six sandbox cards have dedicated destinations, version choices and starter files',()=>{
+test('all sandbox cards have dedicated destinations, version choices and starter files',()=>{
   for(const [id,config] of Object.entries(sandboxes)){
     const card=catalogItems.find(item=>item.id===`sandbox-${id}`);
     assert.equal(new URL(card.href,'http://localhost').searchParams.get('topic'),id);
@@ -47,12 +47,41 @@ test('each sandbox detail explains its technology and opens its own environment'
     const detail=getSandboxDetail(id);
     assert.equal(detail.name,sandboxes[id].name);
     assert.equal(detail.overview.length,2);
-    assert.ok(detail.funFact.length>30);
-    assert.equal(new URL(detail.factSource).protocol,'https:');
+    if(detail.funFact){assert.ok(detail.funFact.length>30);assert.equal(new URL(detail.factSource).protocol,'https:');}
     assert.ok(detail.environment.length>100);
     const url=new URL(detail.startHref,'http://localhost');
     assert.equal(url.pathname,'/sandbox.html');
     assert.equal(url.searchParams.get('topic'),id);
   }
   assert.equal(getSandboxDetail('unknown').id,'python');
+});
+
+import {programmingSandboxes} from '../src/programming-sandboxes.js';
+import {topicCategories} from '../src/topics-data.js';
+import {topicPillLogos} from '../src/topic-pill-logos.js';
+test('all branded programming technologies have sandboxes, without expanding unrelated categories',()=>{
+  const programming=topicCategories[0].topics.filter(topic=>topic.logo||topicPillLogos[topic.id]);
+  assert.equal(Object.keys(programmingSandboxes).length,38);
+  for(const topic of programming){
+    assert.ok(sandboxes[topic.id],topic.label);
+    assert.ok(catalogItems.some(item=>item.type==='sandboxes'&&item.topics.includes(topic.id)),topic.label);
+  }
+  assert.ok(!sandboxes.figma);
+  assert.ok(!sandboxes.snowflake);
+  for(const id of Object.keys(programmingSandboxes))assert.ok(programming.some(topic=>topic.id===id));
+});
+test('new sandbox starter commands read the current files through the existing simulator',()=>{
+  for(const [id,config] of Object.entries(programmingSandboxes)){
+    const files=sandboxFiles(id,config.versions[0]);
+    const context={id,version:config.versions[0],files};
+    const result=executeSandbox(config.runCommand,context);
+    assert.ok(!result.error,`${id}: ${result.output}`);
+    assert.ok(result.output.length>0,id);
+    assert.ok(executeSandbox('help',context).output.includes(config.runCommand));
+    assert.ok(executeSandbox('unrecognized command',context).error);
+  }
+  const config=programmingSandboxes.javascript;
+  const files=sandboxFiles('javascript',config.versions[0]);
+  files[config.file]='console.log("Edited JavaScript");';
+  assert.equal(executeSandbox(config.runCommand,{id:'javascript',version:config.versions[0],files}).output,'Edited JavaScript');
 });

@@ -1,0 +1,47 @@
+@view-transition{navigation:auto}
+:is(.course-transition-enter,.course-transition-exit) :is(.shared-global-header .brand img,.course-brand img){view-transition-name:course-brand}
+:is(.course-transition-enter,.course-transition-exit) #course-exit{view-transition-name:course-back}
+:is(.course-transition-enter,.course-transition-exit) #course-title{view-transition-name:course-heading}
+:is(.course-transition-enter,.course-transition-exit) .course-progress-summary{view-transition-name:course-meter}
+:is(.course-transition-enter,.course-transition-exit) #course-settings{view-transition-name:course-settings}
+::view-transition-group(*){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(course-brand),::view-transition-new(course-brand){height:100%;width:100%;object-fit:contain;mix-blend-mode:normal}
+::view-transition-old(root){animation:course-page-out 220ms ease-out both}
+::view-transition-new(root){animation:course-page-in 260ms ease-out 380ms both}
+.course-transition-enter::view-transition-new(course-back){animation:course-control-from-left 300ms cubic-bezier(.22,1,.36,1) 180ms both}
+.course-transition-exit::view-transition-old(course-back){animation:course-control-to-left 200ms ease-in both}
+@keyframes course-page-out{to{opacity:0}}
+@keyframes course-page-in{from{opacity:0}to{opacity:1}}
+@keyframes course-control-from-left{from{opacity:0;transform:translateX(calc(var(--space-16) * -1))}to{opacity:1;transform:translateX(0)}}
+@keyframes course-control-to-left{to{opacity:0;transform:translateX(calc(var(--space-16) * -1))}}
+@keyframes course-nav-out{to{opacity:0;transform:translateY(calc(var(--space-8) * -1))}}
+@keyframes course-nav-in{from{opacity:0;transform:translateY(calc(var(--space-8) * -1))}to{opacity:1;transform:translateY(0)}}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #browse-topics{view-transition-name:course-nav-0}
+.course-transition-enter::view-transition-old(course-nav-0){animation:course-nav-out 180ms ease-in 0ms both}
+.course-transition-exit::view-transition-new(course-nav-0){animation:course-nav-in 260ms ease-out 200ms both}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #start-learning{view-transition-name:course-nav-1}
+.course-transition-enter::view-transition-old(course-nav-1){animation:course-nav-out 180ms ease-in 35ms both}
+.course-transition-exit::view-transition-new(course-nav-1){animation:course-nav-in 260ms ease-out 240ms both}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #catalog-global-search{view-transition-name:course-nav-2}
+.course-transition-enter::view-transition-old(course-nav-2){animation:course-nav-out 180ms ease-in 70ms both}
+.course-transition-exit::view-transition-new(course-nav-2){animation:course-nav-in 260ms ease-out 280ms both}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #whats-new{view-transition-name:course-nav-3}
+.course-transition-enter::view-transition-old(course-nav-3){animation:course-nav-out 180ms ease-in 105ms both}
+.course-transition-exit::view-transition-new(course-nav-3){animation:course-nav-in 260ms ease-out 320ms both}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #catalog-admin{view-transition-name:course-nav-4}
+.course-transition-enter::view-transition-old(course-nav-4){animation:course-nav-out 180ms ease-in 140ms both}
+.course-transition-exit::view-transition-new(course-nav-4){animation:course-nav-in 260ms ease-out 360ms both}
+:is(.course-transition-enter,.course-transition-exit) .shared-global-header #catalog-profile{view-transition-name:course-nav-5}
+.course-transition-enter::view-transition-old(course-nav-5){animation:course-nav-out 180ms ease-in 175ms both}
+.course-transition-exit::view-transition-new(course-nav-5){animation:course-nav-in 260ms ease-out 400ms both}
+.course-transition-enter::view-transition-new(course-heading){animation:course-page-in 220ms ease-out 320ms both}
+.course-transition-exit::view-transition-old(course-heading){animation:course-page-out 160ms ease-in 0ms both}
+.course-transition-enter::view-transition-new(course-meter){animation:course-page-in 220ms ease-out 380ms both}
+.course-transition-exit::view-transition-old(course-meter){animation:course-page-out 160ms ease-in 35ms both}
+.course-transition-enter::view-transition-new(course-settings){animation:course-page-in 220ms ease-out 440ms both}
+.course-transition-exit::view-transition-old(course-settings){animation:course-page-out 160ms ease-in 70ms both}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.course-fallback-pending :is(.shared-global-header,.course-toolbar,main){visibility:hidden}
+/* Move one logo image continuously instead of crossfading two copies. */
+::view-transition-old(course-brand){animation:none;opacity:0}
+::view-transition-new(course-brand){animation:none;opacity:1}

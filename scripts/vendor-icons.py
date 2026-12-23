@@ -7,6 +7,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = {
+    'playlist': 'playlist', 'more': 'dots-three',
+    'pause': 'pause',
+    'play': 'play',
     'restart': 'arrow-clockwise', 'terminal': 'terminal', 'return': 'arrow-elbow-down-left',
     'copy': 'copy', 'check': 'check', 'step-check': 'check-circle', 'alert': 'warning-circle',
     'feedback': 'chat', 'next': 'caret-right', 'previous': 'caret-left',

@@ -1,3 +1,4 @@
+import {programmingSandboxes} from './programming-sandboxes.js?v=0.4.189';
 import {additionalChallenges} from './catalog-additions.js?v=0.4.27';
 export const catalogTopics = [
   ['kubernetes','Kubernetes'],['azure','Microsoft Azure'],['python','Python'],['java','Java'],
@@ -7,6 +8,7 @@ export const catalogTopics = [
   ['git','Git'],['algorithms','Algorithms'],['tensorflow','TensorFlow'],['neural-networks','Neural networks'],
   ['csv','CSV'],['data-processing','Data processing'],['testing','Testing'],['pytest','pytest']
 ];
+for(const [id,config] of Object.entries(programmingSandboxes))if(!catalogTopics.some(([topic])=>topic===id))catalogTopics.push([id,config.name]);
 export const featuredTopics = [
   ['azure','Azure'],['python','Python'],['kubernetes','Kubernetes'],['scala','Scala'],['swift','Swift'],['dotnet','.Net']
 ];
@@ -112,8 +114,11 @@ export const catalogItems = featuredTopics.flatMap(([topic,label],topicIndex)=>{
     {id:`sandbox-${topic}`,title:group.sandbox[0],description:group.sandbox[1],href:`./sandbox-detail.html?topic=${topic}`,type:'sandboxes',topics:[topic],badge:label,logo:topic,added:800-topicIndex}
   ];
 });
+for(const [topic,config] of Object.entries(programmingSandboxes)){
+  catalogItems.push({id:`sandbox-${topic}`,title:`${config.name} Sandbox`,description:`Explore ${config.name} with editable starter files and a terminal for trying small programming examples at your own pace.`,href:`./sandbox-detail.html?topic=${topic}`,type:'sandboxes',topics:[topic],badge:config.name,logo:topic,logoSrc:config.logoSrc,added:2000-catalogItems.filter(item=>item.type==='sandboxes').length});
+}
 
-export function queryCatalog(items,{type='cloud',topics=[],keyword='',sort='recent',page=1,pageSize=type==='sandboxes'?6:15}={}) {
+export function queryCatalog(items,{type='cloud',topics=[],keyword='',sort='recent',page=1,pageSize=15}={}) {
   const query=keyword.trim().toLocaleLowerCase();
   const filtered=items.filter(item=>item.type===type && (!topics.length || item.topics.some(topic=>topics.includes(topic))) && `${item.title} ${item.description} ${item.author||''} ${item.badge}`.toLocaleLowerCase().includes(query));
   filtered.sort((a,b)=>sort==='title-asc'?a.title.localeCompare(b.title):sort==='title-desc'?b.title.localeCompare(a.title):b.added-a.added);

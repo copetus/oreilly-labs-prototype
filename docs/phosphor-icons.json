@@ -27,7 +27,11 @@
     "warning": "warning",
     "status-warning": "warning",
     "step-check": "check-circle",
-    "restart": "arrow-clockwise"
+    "restart": "arrow-clockwise",
+    "play": "play",
+    "pause": "pause",
+    "playlist": "playlist",
+    "more": "dots-three"
   },
   "weightOverrides": {
     "step-check": "fill"

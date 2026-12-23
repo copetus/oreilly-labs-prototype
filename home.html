@@ -8,11 +8,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
   <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
-  <link rel="stylesheet" href="src/catalog.css?v=0.4.97">
+  <link rel="stylesheet" href="src/catalog.css?v=0.4.177">
   <link rel="stylesheet" href="src/global-header.css?v=0.4.84">
   <link rel="stylesheet" href="src/radii.css?v=0.4.30">
-  <link rel="stylesheet" href="src/home.css?v=0.4.106">
-  <link rel="stylesheet" href="src/content-card.css?v=0.4.101">
+  <link rel="stylesheet" href="src/home.css?v=0.4.178">
+  <link rel="stylesheet" href="src/content-card.css?v=0.4.175">
+  <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
+  <script src="src/course-transition.js?v=0.4.132c"></script>
 </head>
 <body class="catalog-app home-app home-is-loading">
   <header class="global-header shared-global-header"></header>
@@ -36,8 +38,8 @@
     <div class="home-content">
     <section aria-labelledby="popular-topics-title"><h2 id="popular-topics-title">Browse by most popular topics</h2><div id="popular-topics" class="home-topics"></div></section>
     <section id="continue-learning" aria-labelledby="continue-title" hidden><h2 id="continue-title">Continue learning</h2><div class="home-card-grid home-continue-grid" id="continue-cards"></div></section>
-    <section aria-labelledby="recommended-title"><h2 id="recommended-title">Recommended for you</h2><div class="home-card-grid" id="recommended-cards"></div></section>
-    <section aria-labelledby="featured-title"><h2 id="featured-title">What people like you are learning from</h2><p class="home-section-description">Popular among senior product designers building their technical skills.</p><div class="home-card-grid" id="featured-cards"></div></section>
+    <section aria-labelledby="recommended-title"><div class="home-section-heading"><h2 id="recommended-title">Recommended for you</h2><button class="home-see-all" type="button">See all recommendations</button></div><div class="home-card-grid" id="recommended-cards"></div></section>
+    <section aria-labelledby="featured-title"><div class="home-section-heading"><h2 id="featured-title">What people like you are learning from</h2><button class="home-see-all" type="button" aria-label="See all content people like you are learning from">See all</button></div><p class="home-section-description">Popular among senior product designers building their technical skills.</p><div class="home-card-grid" id="featured-cards"></div></section>
     <section aria-labelledby="browse-title"><h2 id="browse-title">Browse by content type</h2><div class="home-type-grid" id="content-types"></div></section>
     <section class="home-account-banner" aria-labelledby="account-banner-title">
       <img class="account-banner-logo" src="src/assets/oreilly-logo.svg" alt="O’Reilly" width="120" height="36">
@@ -49,28 +51,28 @@
       <div class="home-capabilities-content">
         <h2 id="capabilities-title">Build confidence where technology matters most</h2>
         <p class="capabilities-intro">From adopting AI to working in the cloud and strengthening security, O’Reilly helps you turn expert knowledge into practical skills.</p>
-        <div class="capabilities-grid">
-          <article class="capability-card">
-            <div class="capability-copy"><img src="src/assets/capabilities/sparkle.svg" alt="" width="24" height="24"><h3>Prepare for AI adoption</h3><p>Understand what AI can do, identify useful applications, and guide your next steps with expert-led learning.</p></div>
-            <a href="./listing.html?type=cloud&amp;topic=machine-learning">Explore AI learning <span data-icon="next" aria-hidden="true"></span></a>
+        <div class="capabilities-zigzag">
+          <article class="capability-row">
+            <img class="capability-image" src="src/assets/capability-photos/ai-adoption.jpg" alt="Person using ChatGPT on a laptop" width="1200" height="900" loading="lazy">
+            <div class="capability-copy"><h3>Prepare for AI adoption</h3><p>Understand what AI can do, identify useful applications, and guide your next steps with expert-led learning.</p><a class="capability-action" href="./listing.html?type=cloud&amp;topic=machine-learning">Explore AI learning <span data-icon="next" aria-hidden="true"></span></a></div>
           </article>
-          <article class="capability-card">
-            <div class="capability-copy"><img src="src/assets/capabilities/robot.svg" alt="" width="24" height="24"><h3>Build practical AI skills</h3><p>Move from concepts to code. Explore models and develop your understanding through hands-on practice.</p></div>
-            <a href="./lab-detail.html">Explore AI labs <span data-icon="next" aria-hidden="true"></span></a>
+          <article class="capability-row">
+            <img class="capability-image" src="src/assets/capability-photos/practical-skills.jpg" alt="Developer writing code on a laptop beside multiple monitors" width="1200" height="900" loading="lazy">
+            <div class="capability-copy"><h3>Build practical AI skills</h3><p>Move from concepts to code. Explore models and develop your understanding through hands-on practice.</p><a class="capability-action" href="./lab-detail.html">Explore AI labs <span data-icon="next" aria-hidden="true"></span></a></div>
           </article>
-          <article class="capability-card">
-            <div class="capability-copy"><img src="src/assets/capabilities/cloud.svg" alt="" width="24" height="24"><h3>Grow your cloud expertise</h3><p>Build the skills to work with cloud services, modernize applications, and manage infrastructure with confidence.</p></div>
-            <a href="./listing.html?type=cloud">Explore cloud labs <span data-icon="next" aria-hidden="true"></span></a>
+          <article class="capability-row">
+            <img class="capability-image" src="src/assets/capability-photos/cloud-expertise.jpg" alt="Rows of server racks in a data center" width="1200" height="900" loading="lazy">
+            <div class="capability-copy"><h3>Grow your cloud expertise</h3><p>Build the skills to work with cloud services, modernize applications, and manage infrastructure with confidence.</p><a class="capability-action" href="./listing.html?type=cloud">Explore cloud labs <span data-icon="next" aria-hidden="true"></span></a></div>
           </article>
-          <article class="capability-card">
-            <div class="capability-copy"><img src="src/assets/capabilities/shield-check.svg" alt="" width="24" height="24"><h3>Strengthen security skills</h3><p>Practice secure configurations, understand common risks, and build habits that help protect your systems.</p></div>
-            <a href="./listing.html?type=labs&amp;keyword=security">Explore security learning <span data-icon="next" aria-hidden="true"></span></a>
+          <article class="capability-row">
+            <img class="capability-image" src="src/assets/capability-photos/security-skills.jpg" alt="Person reviewing cybersecurity information on a laptop" width="1200" height="900" loading="lazy">
+            <div class="capability-copy"><h3>Strengthen security skills</h3><p>Practice secure configurations, understand common risks, and build habits that help protect your systems.</p><a class="capability-action" href="./listing.html?type=labs&amp;keyword=security">Explore security learning <span data-icon="next" aria-hidden="true"></span></a></div>
           </article>
         </div>
       </div>
     </section>
   </main>
   <a id="return-to-content" class="return-to-content" hidden></a>
-  <script type="module" src="src/home.js?v=0.4.104"></script>
+  <script type="module" blocking="render" src="src/home.js?v=0.4.189"></script>
 </body>
 </html>

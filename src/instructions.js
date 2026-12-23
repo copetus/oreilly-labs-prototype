@@ -1,4 +1,4 @@
-import { phosphorIcons } from './phosphor-icons.js?v=0.4.21';
+import { phosphorIcons } from './phosphor-icons.js?v=0.4.133';
 
 /** Shared instruction components. All lesson-provided strings are rendered as text. */
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({

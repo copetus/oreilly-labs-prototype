@@ -1,6 +1,7 @@
+import {bindSidebarToggle} from './sidebar-toggle.js?v=0.4.150';
 import './global-header.js?v=0.4.92';
-import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.3.87';
-import {catalogItems,catalogTopics,featuredTopics,queryCatalog} from './catalog-data.js?v=0.4.27';
+import {catalogCard,bindCardPlaylists} from './catalog-components.js?v=0.4.189';
+import {catalogItems,catalogTopics,featuredTopics,queryCatalog} from './catalog-data.js?v=0.4.189';
 import {escapeHTML as escape,icon,renderIcons,navigationAction} from './instructions.js?v=0.3.29';
 
 const $=selector=>document.querySelector(selector);
@@ -43,7 +44,14 @@ function revealCards(animate) {
   grid.classList.remove('is-revealing');
   if(animate)revealTimer=setTimeout(finish,420);else finish();
 }
+function updateAppliedTopicCount(){
+  const count=state.topics.size;
+  $('#applied-topic-count').textContent=String(count);
+  $('#applied-topic-count').hidden=count===0;
+  $('#expand-filters').setAttribute('aria-label',count?`Expand filters, ${count} topic filter${count===1?'':'s'} applied`:'Expand filters');
+}
 function render(animate=true) {
+  updateAppliedTopicCount();
   const names={labs:'Labs',cloud:'Cloud labs',sandboxes:'Sandboxes'};
   const searchLabel=`Search ${state.type==='cloud'?'Cloud Labs':names[state.type]}`;
   $('#keyword').placeholder=searchLabel;
@@ -57,13 +65,17 @@ function render(animate=true) {
   $('#catalog-panel').setAttribute('aria-labelledby',`type-${state.type}`);
   const results=queryCatalog(catalogItems,{...state,topics:[...state.topics]});
   state.page=results.page;
+  const empty=results.total===0;
+  $('#catalog-empty').hidden=!empty;
+  $('#catalog-cards').hidden=empty;
+  $('#catalog-pagination').hidden=empty;
   $('#catalog-cards').innerHTML=results.items.map(catalogCard).join('');
   $('#catalog-pagination').innerHTML=`<span>${results.start} – ${results.end} of ${results.total}</span><button data-page="${state.page-1}" aria-label="Previous page"${state.page===1?' disabled':''}>${icon('previous')}</button>${Array.from({length:results.pages},(_,index)=>`<button data-page="${index+1}" aria-label="Page ${index+1}"${state.page===index+1?' aria-current="page"':''}>${index+1}</button>`).join('')}<button data-page="${state.page+1}" aria-label="Next page"${state.page===results.pages?' disabled':''}>${icon('next')}</button>`;
   featured();
   revealCards(animate);
 }
 function applyTopics() {state.topics=new Set(draft);state.page=1;render();$('#catalog-panel').scrollTop=0;}
-function changeType(type) {state.type=type;state.page=1;state.topics.clear();draft.clear();state.keyword='';$('#keyword').value='';$('#global-keyword').value='';topics();render();$('#catalog-panel').scrollTop=0;}
+function changeType(type) {state.type=type;state.page=1;topics();render();$('#catalog-panel').scrollTop=0;}
 $('#show-results').innerHTML=navigationAction({id:'apply-topics',label:'Show Results'});
 renderIcons(document);
 $('#keyword').value=state.keyword;$('#global-keyword').value=state.keyword;
@@ -109,3 +121,5 @@ $('#catalog-pagination').addEventListener('click',event=>{const button=event.tar
 bindCardPlaylists($('#catalog-cards'));
 $('#start-learning').onclick=()=>changeType('labs');
 $('#whats-new').onclick=()=>{state.sort='recent';updateSort();state.page=1;render();$('#catalog-panel').scrollTop=0;};
+
+bindSidebarToggle({layout:$('.catalog-layout'),sidebar:$('#catalog-sidebar'),collapseButton:$('#collapse-filters'),expandButton:$('#expand-filters')});

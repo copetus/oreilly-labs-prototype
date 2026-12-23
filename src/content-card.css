@@ -1,3 +1,8 @@
+/* Shared homepage card geometry also sizes the topic slide-out. */
+:root{--home-content-max-width:1200px;--home-content-padding:var(--space-24);--home-card-columns:4;--home-card-gap:var(--space-16);--home-card-width:calc((min(100vw,var(--home-content-max-width)) - var(--home-content-padding) * 2 - var(--home-card-gap) * (var(--home-card-columns) - 1)) / var(--home-card-columns))}
+@media(max-width:1100px){:root{--home-card-columns:2}}
+@media(max-width:600px){:root{--home-card-columns:1;--home-content-padding:var(--space-16)}}
+
 /* Modality variants follow the supplied wireframe: compact top-right covers and bottom metadata. */
 .home-card-grid .content-card{min-height:300px}
 .content-card-heading{min-width:0;margin-bottom:var(--space-16)}

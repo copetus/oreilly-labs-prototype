@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video course | O’Reilly Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="src/assets/oreilly-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
+  <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30"><link rel="stylesheet" href="src/radii.css?v=0.4.30">
+  <link rel="stylesheet" href="src/course.css?v=0.4.183">
+  <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
+  <script src="src/course-transition.js?v=0.4.132c"></script>
+</head>
+<body class="course-app course-is-loading">
+  <main class="course-layout" aria-busy="true">
+    <div class="course-shell">
+      <header class="course-toolbar" aria-label="Course overview">
+        <button id="course-exit" class="icon-button course-icon-button" type="button" aria-label="Exit course"><span data-icon="previous" aria-hidden="true"></span></button>
+        <a class="course-brand" href="./home.html" aria-label="O’Reilly Interactive home"><img src="src/assets/oreilly-logo.svg" alt="O’Reilly" width="120" height="36"></a>
+        <h1 id="course-title"></h1>
+        <div class="course-tools"><button id="course-settings" class="course-icon-button" type="button" aria-label="Settings" popovertarget="course-settings-menu" aria-haspopup="dialog"><span data-icon="settings" aria-hidden="true"></span></button></div>
+        <div class="course-progress-summary"><div id="course-progress" class="course-progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><p id="course-percentage">0% complete</p></div>
+      </header>
+      <section class="course-player" aria-labelledby="lesson-title" inert><div class="course-player-stage"><div class="course-video-group"><h2 id="lesson-title"></h2><div class="course-video-frame"><img id="course-poster" class="course-poster" alt=""><div class="course-video-actions" role="group" aria-label="Video actions"><button id="course-view-playlist" class="course-icon-button course-video-control" type="button" aria-label="View playlist"><span data-icon="playlist" aria-hidden="true"></span></button><button id="course-more" class="course-icon-button course-video-control" type="button" aria-label="More options"><span data-icon="more" aria-hidden="true"></span></button></div><button id="course-play" type="button" aria-label="Play video"><span data-icon="play" aria-hidden="true"></span></button></div></div></div></section>
+    </div>
+    <section class="course-contents" aria-label="Course contents"><button id="toggle-course-contents" type="button" aria-expanded="true" aria-controls="course-lessons"><span data-icon="down" aria-hidden="true"></span><span>Contents</span></button><div id="course-contents-reveal" class="course-contents-reveal"><div class="course-contents-clip"><ol id="course-lessons" class="course-lessons" inert></ol></div></div></section>
+  </main>
+  <div id="course-settings-menu" class="course-settings-menu" popover role="dialog" aria-label="Playback settings"><label for="course-speed">Playback speed</label><select id="course-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+  <script type="module" blocking="render" src="src/course.js?v=0.4.183"></script>
+</body>
+</html>
