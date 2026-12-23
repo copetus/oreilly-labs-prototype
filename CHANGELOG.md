@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.4.107 — 2026-12-18
+
+- Rename the lower homepage signup button to Join O’Reilly.
+
+## 0.4.106 — 2026-12-18
+
+- Add a subtle centered bounce to the resume widget on hover, respecting reduced motion.
+
+## 0.4.105 — 2026-12-18
+
+- Update the featured section heading to What people like you are learning from.
+
+## 0.4.104 — 2026-12-18
+
+- Add an uncontained All topics text link after the homepage’s popular topics, leading to the expanded topic browser.
+
+## 0.4.103 — 2026-12-18
+
+- Expand Topics into technical and professional subject groups, with programming first and alphabetical topics arranged in three responsive columns per category. Retain existing logos only.
+
+## 0.4.102 — 2026-12-18
+
+- Reduce the floating resume pill’s return icon from 24px to 20px.
+
+## 0.4.101 — 2026-12-18
+
+- Replace author icons with 36px circular sample portraits and add matching author photos to book and audiobook cards.
+
+## 0.4.100 — 2026-12-18
+
+- Keep homepage topic pills sized to their content on every viewport, wrapping naturally without stretching leftover pills.
+
+## 0.4.99 — 2026-12-18
+
+- Use 24px between homepage section headings and their content, placing that gap after introductory paragraphs where present.
+
+## 0.4.98 — 2026-12-18
+
+- Increase the gap between homepage content sections to 80px, composed from shared spacing tokens.
+
 ## 0.4.97 — 2026-12-18
 
 - Reduce card percentage labels to 12px and position them 8px from the top and right edges.

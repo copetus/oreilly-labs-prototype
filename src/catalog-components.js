@@ -1,5 +1,5 @@
 import {cardProgress} from './card-progress.js?v=0.4.94';
-import {contentCard} from './content-card.js?v=0.4.94';
+import {contentCard} from './content-card.js?v=0.4.101';
 import {escapeHTML as escape,icon,renderIcons} from './instructions.js?v=0.3.29';
 import {listPlaylists,readPlaylists,addToPlaylists,createPlaylist} from './catalog-playlists.js?v=0.3.68';
 const topicLogo=id=>`<img class="topic-logo" src="src/assets/topics/${id}.svg" alt="" width="32" height="32">`;

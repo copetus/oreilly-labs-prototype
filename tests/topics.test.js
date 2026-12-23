@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {topicCategories} from '../src/topics-data.js';
+import {topicCategories,topicSections} from '../src/topics-data.js';
 import {catalogTopics,featuredTopics} from '../src/catalog-data.js';
-test('topic browsing covers every existing topic once, with alphabetical categories and labels',()=>{
+test('topic browsing covers technical and professional subjects with unique alphabetical topics',()=>{
   const labels=topicCategories.map(category=>category.label);
-  assert.deepEqual(labels,[...labels].sort((a,b)=>a.localeCompare(b)));
+  assert.equal(topicSections[0].label,'Technical topics');
+  assert.equal(labels[0],'Programming and development');
+  assert.ok(topicCategories.flatMap(category=>category.topics).length>=150);
   const topics=topicCategories.flatMap(category=>category.topics),ids=topics.map(topic=>topic.id);
   assert.equal(new Set(ids).size,ids.length);
   for(const id of new Set([...catalogTopics,...featuredTopics,['flask'],['claude'],['openai']].map(([id])=>id)))assert.ok(ids.includes(id));

@@ -7,7 +7,7 @@
 .content-card>p{color:#62666c}
 .content-card-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);margin-top:auto;padding-top:var(--space-24);font:400 var(--type-14)/1.5 var(--font-ui)}
 .content-card-metadata{display:flex;align-items:center;gap:var(--space-8);min-width:0}
-.content-author-avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#ececee;color:#85888b;flex:none}
+.content-author-avatar{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#ececee;flex:none}
 .content-card-footer button{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;color:var(--playlist-control-color);flex:none}
 @media(max-width:600px){.home-card-grid .content-card{min-height:280px}}
 

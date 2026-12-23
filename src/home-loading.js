@@ -5,7 +5,7 @@ export function startHomeLoading(main){
     {selector:'#continue-cards .catalog-card',at:850,rise:true},
     {selector:'#recommended-cards .catalog-card',at:900,rise:true},
     {selector:'#featured-cards .catalog-card',at:900,rise:true},
-    {selector:'#popular-topics .home-topic',at:1500},
+    {selector:'#popular-topics a',at:1500},
     {selector:'#content-types .home-type-card',at:2250},
     {selector:'.home-account-banner',at:2350},
     {selector:'.capabilities-grid .capability-card',at:2450,rise:true},
