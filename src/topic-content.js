@@ -45,3 +45,9 @@ export function contentForTopic(topic){
   }
   return cards;
 }
+
+// Cloud labs use the same Labs filter as the other interactive exercises.
+export function filterTopicContent(items,selectedTypes){
+  const selected=new Set(selectedTypes);
+  return items.filter(item=>selected.has(item.type==='cloud'?'labs':item.type));
+}

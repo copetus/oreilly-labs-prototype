@@ -154,8 +154,12 @@ function renderChapter(scroll=false){
   if(scroll)document.querySelector(`[data-chapter="${state.selected}"]`).scrollIntoView({block:'nearest',inline:'center',behavior:reducedMotion.matches?'instant':'smooth'});
 }
 function stop(){
+  const wasPlaying=playing;
   clearInterval(timer);playing=false;
-  $('#audio-play').innerHTML=icon('play');
+  $('#audio-play').classList.remove('is-playing');
+  $('#audio-play').classList.toggle('is-filling',wasPlaying&&!reducedMotion.matches);
+  $('#audio-play').setAttribute('aria-pressed','false');
+  $('#audio-play .audio-play-glyph').innerHTML=icon('play');
   $('#audio-play').setAttribute('aria-label','Play audiobook');
   persist();
 }
@@ -168,7 +172,10 @@ function seek(seconds,save=true){
 function play(){
   if(position()>=current().seconds)seek(0);
   playing=true;lastTick=performance.now();
-  $('#audio-play').innerHTML=icon('pause');
+  $('#audio-play').classList.remove('is-filling');
+  $('#audio-play').classList.add('is-playing');
+  $('#audio-play').setAttribute('aria-pressed','true');
+  $('#audio-play .audio-play-glyph').innerHTML=icon('pause');
   $('#audio-play').setAttribute('aria-label','Pause audiobook');
   timer=setInterval(()=>{
     const now=performance.now(),elapsed=(now-lastTick)/1000*state.speed;
@@ -181,7 +188,21 @@ function play(){
     if(now-lastSaved>1000){persist();lastSaved=now;}
   },100);
 }
-$('#audio-play').addEventListener('click',()=>playing?stop():play());
+let playBounce;
+$('#audio-play').addEventListener('click',()=>{
+  playBounce?.cancel();
+  playing?stop():play();
+  if(reducedMotion.matches)return;
+  const skin=$('#audio-play .audio-play-skin');
+  const d=playing ? .24 : .35;
+  playBounce=skin.animate([
+    {transform:'scale(1,1)'},
+    {transform:`scale(${1+d},${1/(1+d)})`,offset:.3},
+    {transform:`scale(${1-d*.45},${1/(1-d*.45)})`,offset:.58},
+    {transform:`scale(${1+d*.16},${1/(1+d*.16)})`,offset:.8},
+    {transform:'scale(1,1)'},
+  ],{duration:800,delay:20,easing:'cubic-bezier(.22,1,.36,1)'});
+});
 $('#audio-transcript').addEventListener('click',event=>{
   const target=event.target.closest('[data-transcript-word]');
   if(!target)return;
@@ -343,12 +364,12 @@ function sizeAudioPlayer(){
   const stage=$('.course-player-stage'),group=$('.audio-player-group');
   const gap=parseFloat(getComputedStyle(group).rowGap);
   const fixed=$('#lesson-title').getBoundingClientRect().height+$('.audio-bottom-row').getBoundingClientRect().height+gap*3;
-  const mobile=matchMedia('(max-width:600px)').matches;
+  const mobile=matchMedia('(max-width:800px)').matches;
   const controlHeight=$('.audio-playback-controls').getBoundingClientRect().height;
   const playHeight=$('#audio-play').getBoundingClientRect().height;
   const remainingReserve=mobile?$('.audio-remaining-controls').getBoundingClientRect().height+parseFloat(getComputedStyle($('.audio-waveform-row')).rowGap):0;
   const reserve=mobile?controlHeight+remainingReserve+parseFloat(getComputedStyle($('.audio-waveform-row')).rowGap)+80:controlHeight*2-playHeight;
-  const open=$('#audio-transcript-toggle').getAttribute('aria-expanded')==='true';
+  const open=!mobile&&$('#audio-transcript-toggle').getAttribute('aria-expanded')==='true';
   const minimumTranscript=open?80:0;
   const available=Math.max(reserve+minimumTranscript,stage.clientHeight-fixed);
   const waveformReserve=mobile?reserve+120:Math.max(reserve,200);
@@ -357,7 +378,7 @@ function sizeAudioPlayer(){
   group.style.setProperty('--audio-transcript-height',`${transcriptHeight}px`);
 }
 function alignTitle(){
-  const compact=matchMedia('(max-width:600px)').matches;
+  const compact=matchMedia('(max-width:800px)').matches;
   const shell=$('.course-shell'),stage=$('.course-player-stage'),row=$('.audio-waveform-row');
   const brand=$('.course-brand').getBoundingClientRect(),stageBounds=stage.getBoundingClientRect();
   const playWidth=$('#audio-play').getBoundingClientRect().width;
@@ -442,3 +463,5 @@ resetDialog.addEventListener('close',()=>{
   resumeAfterResetDialog=false;
   $('#course-settings').focus({preventScroll:true});
 });
+
+$('#audio-play').addEventListener('animationend',event=>{if(event.animationName==='audio-fill-outward')$('#audio-play').classList.remove('is-filling');});

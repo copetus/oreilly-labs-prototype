@@ -48,3 +48,8 @@
 @media(max-width:700px){.sandbox-detail-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}.sandbox-technology-card{grid-column:1;grid-row:2;padding:var(--space-16)}}
 
 .catalog-app .lab-detail-topic-list a:hover{background:var(--card-hover-background)}
+
+.course-detail-about{margin-bottom:var(--space-16)}
+.course-detail-app .lab-detail-facts dd{font-variant-numeric:tabular-nums}
+
+.course-detail-app #course-related-cards .catalog-card h2{font-size:var(--type-16)}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {contentForTopic} from '../src/topic-content.js';
+import {contentForTopic,filterTopicContent} from '../src/topic-content.js';
 import {topicSections} from '../src/topics-data.js';
 
 test('each topic has a scrollable selection with unique related sample cards where needed',()=>{
@@ -43,4 +43,13 @@ test('sample metadata follows homepage format rules for durations, authors, and 
     if(card.type==='labs')assert.equal(card.logo,'flask');
   }
   assert.ok(contentForTopic({id:'api-design',label:'API design'}).filter(card=>card.type==='labs').every(card=>!card.logo));
+});
+
+test('content-type selections combine types and include cloud exercises under Labs',()=>{
+  const items=[{id:'b',type:'book'},{id:'a',type:'audiobook'},{id:'c',type:'course'},{id:'l',type:'labs'},{id:'cl',type:'cloud'},{id:'s',type:'sandboxes'},{id:'e',type:'event'}];
+  assert.deepEqual(filterTopicContent(items,['labs','audiobook']).map(item=>item.id),['a','l','cl']);
+  assert.deepEqual(filterTopicContent(items,[]),[]);
+  assert.deepEqual(filterTopicContent(items,['book','audiobook','course','labs','sandboxes','event']),items);
+  assert.deepEqual(filterTopicContent(items,['event']).map(item=>item.id),['e']);
+  assert.equal(items.length,7);
 });

@@ -91,7 +91,6 @@
 .topics-main.is-sidebar-collapsed #expand-topic-categories{position:absolute;left:var(--context-control-inset)}
 .topics-main.is-sidebar-collapsed #topic-alphabet{margin-left:calc(var(--context-control-inset) + 40px);padding-left:calc(var(--topics-expand-gap) - var(--space-8))}
 
-.topic-sample-cover{display:flex;align-items:flex-start;width:56px;height:80px;box-sizing:border-box;padding:var(--space-8) var(--space-4);border:1px solid #cbcdd8;border-left:4px solid #30312b;border-radius:4px;background:#f8e6ec;color:#30312b;font:500 var(--type-12)/1.2 var(--font-instructions);overflow:hidden;overflow-wrap:anywhere}
 
 /* Card skeletons preserve the final mixed-format card sizes during loading. */
 .topic-content-cards.is-loading>.catalog-card>*,.topic-content-cards>.is-topic-card-skeleton>*{visibility:hidden}
@@ -99,8 +98,8 @@
 @media(max-width:600px){.topic-content-cards.is-loading>.catalog-card::before,.topic-content-cards>.is-topic-card-skeleton::before{inset:var(--space-16)}}
 
 /* Keep the close control floating above the independently scrolling cards. */
-#topic-content-panel{overflow:hidden;padding:var(--space-0)}
-.topic-content-cards{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:calc(var(--space-32) + var(--space-16)) var(--space-24) var(--space-24)}
+#topic-content-panel{overflow:hidden;padding:var(--space-0);display:block}
+.topic-content-cards{height:100%;min-height:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:calc(var(--context-bar-height) + var(--space-16)) var(--space-24) var(--space-24)}
 .topics-app .topic-content-close{position:absolute;z-index:3;top:var(--space-8);right:var(--space-8);display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-8);min-height:34px;border:1px solid #cbcdd8;border-radius:var(--radius-control);background:#fff;color:var(--instruction-ink)}
 .topics-app .topic-content-close:hover{background:#ececee}
 @media(max-width:600px){.topic-content-cards{padding-inline:var(--space-16);padding-bottom:var(--space-16)}}
@@ -122,3 +121,19 @@
 
 /* Hide section dividers without changing layout; restore by removing this override. */
 .topic-letter-group{border-bottom-color:transparent}
+
+/* Floating controls stay outside the independently scrolling content feed. */
+.topic-content-toolbar{position:absolute;top:var(--space-0);left:var(--space-0);right:var(--space-0);height:var(--context-bar-height);z-index:3;padding-left:var(--space-24);padding-right:var(--space-8);display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);pointer-events:none}
+.topic-content-toolbar>button{pointer-events:auto}
+.topics-app .topic-content-toolbar .topic-content-close{position:static;flex:none;margin-right:var(--space-4)}
+.topics-app .topic-content-type-filter{margin-left:calc(-1 * var(--space-8));display:inline-flex;align-items:center;gap:var(--space-8);min-width:0;min-height:34px;padding:var(--space-4) var(--space-8);border:1px solid #cbcdd8;border-radius:var(--radius-control);background:#fff;color:var(--instruction-ink);font:400 var(--type-14)/1.5 var(--font-ui)}
+.topics-app .topic-content-type-filter:hover{background:#ececee}
+.topic-content-type-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-content-type-filter>.phosphor-icon{display:flex}
+.topic-content-type-menu .topic-option{margin:var(--space-0);padding:var(--space-4) var(--space-8);border-radius:var(--radius-control);font-size:var(--type-14);font-weight:400;transition:background-color 140ms ease}
+.topic-content-type-menu .topic-option:hover{background:#ececee}
+.topic-content-type-menu{max-height:calc(100dvh - var(--space-16));overflow:auto}
+@media(max-width:600px){.topic-content-toolbar{padding-left:var(--space-16)}}
+
+.topic-content-type-menu input:indeterminate{background:var(--blue);border-color:var(--blue)}
+.topic-content-type-menu input:indeterminate::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;background:#fff;transform:translate(-50%,-50%);border:0}

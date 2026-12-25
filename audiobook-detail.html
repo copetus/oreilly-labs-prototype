@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
   <link rel="stylesheet" href="src/catalog.css?v=0.4.269">
   <link rel="stylesheet" href="src/lab-detail.css?v=0.4.259">
-  <link rel="stylesheet" href="src/audiobook-detail.css?v=0.4.265">
+  <link rel="stylesheet" href="src/audiobook-detail.css?v=0.4.304">
+  <link rel="stylesheet" href="src/content-card.css?v=0.4.306">
   <link rel="stylesheet" href="src/global-header.css?v=0.4.268">
   <link rel="stylesheet" href="src/radii.css?v=0.4.30">
   <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
@@ -26,11 +27,23 @@
           <h1 id="lab-detail-title">Audiobook</h1>
           <div class="lab-detail-launch">
             <a class="lab-detail-start" href="./audiobook.html"><span data-icon="play" aria-hidden="true"></span>Start audiobook</a>
-            <dl class="lab-detail-facts"><div><dt>Duration</dt><dd id="audiobook-detail-duration"></dd></div></dl>
+            <dl class="lab-detail-facts">
+              <div><dt>Duration</dt><dd id="audiobook-detail-duration"></dd></div>
+              <div><dt>Difficulty</dt><dd id="audiobook-detail-difficulty"></dd></div>
+              <div><dt>Readers</dt><dd id="audiobook-detail-readers"></dd></div>
+            </dl>
           </div>
           <a id="audiobook-detail-author" class="audiobook-detail-author" href="./author.html"></a>
           <section class="lab-detail-overview">
             <p id="audiobook-detail-overview"></p>
+          </section>
+          <section class="audiobook-detail-about" aria-labelledby="audiobook-author-heading">
+            <h2 id="audiobook-author-heading">About the author</h2>
+            <p id="audiobook-detail-author-bio"></p>
+          </section>
+          <section class="lab-detail-related" aria-labelledby="audiobook-related-heading">
+            <h2 id="audiobook-related-heading">You might also like</h2>
+            <div id="audiobook-related-cards" class="lab-detail-related-grid"></div>
           </section>
         </article>
         <aside class="lab-detail-sidebar" aria-label="Audiobook contents">
@@ -39,6 +52,6 @@
       </div>
     </div>
   </main>
-  <script type="module" blocking="render" src="src/audiobook-detail.js?v=0.4.260"></script>
+  <script type="module" blocking="render" src="src/audiobook-detail.js?v=0.4.304"></script>
 </body>
 </html>

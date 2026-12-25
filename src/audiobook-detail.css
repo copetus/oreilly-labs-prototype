@@ -7,3 +7,8 @@
 .audiobook-detail-app .lab-detail-content{max-width:630px}
 
 .audiobook-detail-app .lab-detail-breadcrumb>a:first-child{margin-inline-start:calc(-1 * var(--space-8))}
+
+.audiobook-detail-about{margin-top:var(--space-16)}
+.audiobook-detail-app .lab-detail-facts dd{font-variant-numeric:tabular-nums}
+
+.audiobook-detail-app #audiobook-related-cards .catalog-card h2{font-size:var(--type-16)}

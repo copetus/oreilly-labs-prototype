@@ -1,5 +1,89 @@
 # Changelog
 
+## 0.4.312
+
+- Move the Topics content-panel close button 4px to the left.
+
+## 0.4.311
+
+- Move the Topics content-type filter another 4px left, for an 8px total offset.
+
+## 0.4.310
+
+- Move the Topics content-type filter 4px to the left while preserving the close control and card positions.
+
+## 0.4.309
+
+- Add the established light gray hover background, rounded corners, and brief transition to content-type dropdown checkbox rows.
+
+## 0.4.308
+
+- Keep the topic filter aligned with the A–Z bar and preserve the initial 16px clearance, while allowing cards to scroll behind the floating controls.
+
+## 0.4.307
+
+- Align the Topics content filter and close control to the A–Z bar’s centerline using the shared context-bar height. Reserve a persistent 16px gap before the independently scrolling cards so content cannot slide beneath the toolbar.
+
+## 0.4.306
+
+- Load shared content-card styles on audiobook and course details to restore top-right covers, rounded author avatars, and bottom-aligned metadata/actions. Share topic sample-cover styling and match related-card typography and height to homepage content cards.
+
+## 0.4.305
+
+- Add a floating multi-select content-type filter to the Topics content panel using existing checkbox and popover styling. Apply selections to initial and additional cards, group cloud labs under Labs, and retain selections across topics. Include Live events for existing event cards.
+
+## 0.4.304
+
+- Add You might also like to audiobook details, using two cards from the active topic’s content and excluding the current audiobook. Prefer available destinations and reuse catalog navigation, playlist actions, and responsive related-card styling.
+
+## 0.4.303
+
+- Add a bottom You might also like section to course details with existing TensorFlow lab and Python sandbox cards, including navigation and playlist actions. Use the established responsive two-column related-card layout.
+
+## 0.4.302
+
+- Add difficulty, learner count, and About the author to course details using the same fact-row and section styling as audiobook details. Verify the course difficulty and author biography against the publisher; document the illustrative learner count.
+
+## 0.4.301
+
+- Add difficulty, reader count, and a short About the author section to audiobook details, using the existing fact-row and detail typography. Document sample audience/editorial data separately from the interface.
+
+## 0.4.300
+
+- Soften the shape morph into Pause from 35% to 24% deformation. Preserve the 35% return-to-Play morph, timing, independent fill, and steady icon.
+
+## 0.4.299
+
+- Use the same independent 35% shape morph, 800ms rebound, and 20ms delay in both directions of the audiobook Play/Pause transition. Keep the icon steady and retain the separate fill animations and reduced-motion behavior.
+
+## 0.4.298
+
+- Restore the centered audiobook layout and percentage label. Hide the transcript and its toggle at 800px and below, and place the waveform on its own row so it keeps a usable width. Preserve the transcript preference when returning to a larger screen.
+
+## 0.4.297
+
+- Hide audiobook percentage text below 1100px while retaining the progress bar and completion check. Reclaim unused right-side space for the shared transcript/waveform column and stack player controls below 760px.
+
+## 0.4.296
+
+- Apply the selected independent play-button shape rebound: 35% deformation, 800ms duration, 20ms delay, and separate 310ms outward fill. Keep the icon and hit area steady.
+
+## 0.4.295
+
+- Hide the audiobook play-button outline in its filled Play state; show the red outline only in the playing Pause state.
+
+## 0.4.294
+
+- Restore the audiobook play-button fill with a center-outward wipe on pause, rather than reversing the outline transition.
+
+## 0.4.293
+
+- Animate audiobook Play’s fill clearing from the center outward into a red outline, with a red Pause icon while playing. Reverse on pause and respect reduced motion.
+
+## 0.4.292
+
+- Add 5% hover growth and a subtle 280ms click bounce to audiobook Play/Pause, respecting reduced motion.
+
 ## 0.4.291
 
 - Increase account-banner elephant and penguin artwork by 35%, retaining its bottom-right anchor and stronger crop.

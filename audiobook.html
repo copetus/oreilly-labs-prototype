@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
   <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.4.204"><link rel="stylesheet" href="src/radii.css?v=0.4.30">
-  <link rel="stylesheet" href="src/course.css?v=0.4.252"><link rel="stylesheet" href="src/audiobook.css?v=0.4.267">
+  <link rel="stylesheet" href="src/course.css?v=0.4.252"><link rel="stylesheet" href="src/audiobook.css?v=0.4.300">
   <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c"><script src="src/course-transition.js?v=0.4.191"></script>
 </head>
 <body class="course-app audiobook-app course-is-loading audio-transcript-open">
@@ -27,7 +27,7 @@
           <div class="audio-transcript-reveal" aria-hidden="false"><section id="audio-transcript" class="audio-transcript" aria-label="Chapter transcript" tabindex="0"></section></div>
           <div class="audio-waveform-row">
             <button id="audio-resume-scroll" class="audio-resume-scroll" type="button" hidden>Resume auto-scroll</button>
-            <div class="audio-playback-controls"><button id="audio-play" type="button" aria-label="Play audiobook"><span data-icon="play" aria-hidden="true"></span></button><span id="audio-elapsed">0:00</span><div class="audio-skip-controls"><span class="audio-skip-wrap"><button id="audio-back" type="button" aria-describedby="audio-back-tooltip" aria-label="Back 15 seconds"><span data-icon="restart" aria-hidden="true"></span><span>15</span></button><span id="audio-back-tooltip" class="audio-control-tooltip" role="tooltip">Rewind 15 seconds</span></span><span class="audio-skip-wrap"><button id="audio-forward" type="button" aria-describedby="audio-forward-tooltip" aria-label="Forward 30 seconds"><span data-icon="restart" aria-hidden="true"></span><span>30</span></button><span id="audio-forward-tooltip" class="audio-control-tooltip" role="tooltip">Forward 30 seconds</span></span></div></div>
+            <div class="audio-playback-controls"><button id="audio-play" type="button" aria-pressed="false" aria-label="Play audiobook"><span class="audio-play-skin" aria-hidden="true"></span><span class="audio-play-glyph" aria-hidden="true"><span data-icon="play"></span></span></button><span id="audio-elapsed">0:00</span><div class="audio-skip-controls"><span class="audio-skip-wrap"><button id="audio-back" type="button" aria-describedby="audio-back-tooltip" aria-label="Back 15 seconds"><span data-icon="restart" aria-hidden="true"></span><span>15</span></button><span id="audio-back-tooltip" class="audio-control-tooltip" role="tooltip">Rewind 15 seconds</span></span><span class="audio-skip-wrap"><button id="audio-forward" type="button" aria-describedby="audio-forward-tooltip" aria-label="Forward 30 seconds"><span data-icon="restart" aria-hidden="true"></span><span>30</span></button><span id="audio-forward-tooltip" class="audio-control-tooltip" role="tooltip">Forward 30 seconds</span></span></div></div>
             <span class="audio-speed-wrap"><button id="audio-speed" type="button" aria-label="Playback speed" aria-describedby="audio-speed-tooltip" aria-controls="audio-speed-options" aria-expanded="false" aria-haspopup="menu">1×</button><span id="audio-speed-tooltip" class="audio-control-tooltip" role="tooltip">Playback speed</span><span id="audio-speed-options" class="audio-speed-options" role="menu" aria-label="Playback speed options" hidden></span></span>
             <div id="audio-waveform" class="audio-waveform" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="0:00"><svg id="audio-waveform-svg" viewBox="0 0 960 200" preserveAspectRatio="none" aria-hidden="true"></svg><span class="audio-playhead" aria-hidden="true"></span><span id="audio-scrub-time" class="audio-scrub-time" aria-hidden="true" hidden></span></div>
             <div class="audio-remaining-controls"><span id="audio-remaining">−0:00</span></div>
@@ -45,6 +45,6 @@
     <p id="audio-reset-description">This will reset your progress for every chapter in this audiobook.</p>
     <form method="dialog"><button value="cancel" autofocus>Cancel</button><button id="audio-confirm-reset" value="reset">Reset progress</button></form>
   </dialog>
-  <script type="module" blocking="render" src="src/audiobook.js?v=0.4.266"></script>
+  <script type="module" blocking="render" src="src/audiobook.js?v=0.4.300"></script>
 </body>
 </html>

@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="src/spacing.css"><link rel="stylesheet" href="src/typography.css">
   <link rel="stylesheet" href="src/style.css?v=0.4.71"><link rel="stylesheet" href="src/instructions.css?v=0.4.71"><link rel="stylesheet" href="src/icons.css?v=0.3.30">
   <link rel="stylesheet" href="src/catalog.css?v=0.4.269">
-  <link rel="stylesheet" href="src/lab-detail.css?v=0.4.259">
+  <link rel="stylesheet" href="src/lab-detail.css?v=0.4.303">
+  <link rel="stylesheet" href="src/content-card.css?v=0.4.306">
   <link rel="stylesheet" href="src/global-header.css?v=0.4.268">
   <link rel="stylesheet" href="src/radii.css?v=0.4.30">
   <link rel="stylesheet" href="src/course-transition.css?v=0.4.132c">
@@ -25,13 +26,25 @@
           <h1 id="lab-detail-title">Deep Learning with TensorFlow, Keras, and PyTorch</h1>
           <div class="lab-detail-launch">
             <a class="lab-detail-start" href="./course.html?v=0.4.134"><span data-icon="play" aria-hidden="true"></span>Start course</a>
-            <dl class="lab-detail-facts"><div><dt>Duration</dt><dd id="course-detail-duration">7h 19m</dd></div></dl>
+            <dl class="lab-detail-facts">
+              <div><dt>Duration</dt><dd id="course-detail-duration">7h 19m</dd></div>
+              <div><dt>Difficulty</dt><dd id="course-detail-difficulty"></dd></div>
+              <div><dt>Learners</dt><dd id="course-detail-learners"></dd></div>
+            </dl>
           </div>
           <section class="lab-detail-overview">
             <p>Explore neural networks through practical demonstrations with TensorFlow, Keras, and PyTorch.</p>
             <p>Build your understanding of deep learning, from neural network fundamentals to building, training, and evaluating models.</p>
           </section>
+          <section class="course-detail-about" aria-labelledby="course-author-heading">
+            <h2 id="course-author-heading">About the author</h2>
+            <p id="course-detail-author-bio"></p>
+          </section>
           <section class="lab-detail-topics" aria-labelledby="topics-title"><h2 id="topics-title">Topics covered in this course</h2><div class="lab-detail-topic-list"><a href="./listing.html?keyword=Deep%20Learning">Deep learning</a><a href="./listing.html?keyword=TensorFlow">TensorFlow</a><a href="./listing.html?keyword=Keras">Keras</a><a href="./listing.html?keyword=PyTorch">PyTorch</a></div></section>
+          <section class="lab-detail-related" aria-labelledby="course-related-heading">
+            <h2 id="course-related-heading">You might also like</h2>
+            <div id="course-related-cards" class="lab-detail-related-grid"></div>
+          </section>
         </article>
         <aside class="lab-detail-sidebar" aria-label="Course contents">
           <section class="lab-detail-panel" aria-labelledby="contents-title"><h2 id="contents-title">What’s covered</h2><ol id="course-detail-contents"></ol></section>
@@ -39,6 +52,6 @@
       </div>
     </div>
   </main>
-  <script type="module" blocking="render" src="src/course-detail.js?v=0.4.185"></script>
+  <script type="module" blocking="render" src="src/course-detail.js?v=0.4.303"></script>
 </body>
 </html>

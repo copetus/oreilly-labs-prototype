@@ -1,5 +1,5 @@
 import {topicPillLogos} from './topic-pill-logos.js?v=0.4.186';
-import {bindTopicContentPanel} from './topic-content-panel.js?v=0.4.269';
+import {bindTopicContentPanel} from './topic-content-panel.js?v=0.4.305';
 import {revealTopicNavigation,revealTopicGroups} from './topics-loading.js?v=0.4.165';
 import {bindSidebarToggle} from './sidebar-toggle.js?v=0.4.150';
 import './global-header.js?v=0.4.92';

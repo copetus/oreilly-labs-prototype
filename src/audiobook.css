@@ -8,8 +8,9 @@
 #audio-play{grid-column:1;grid-row:1}
 #audio-elapsed{grid-column:1;grid-row:2;justify-self:center}
 .audio-speed-wrap{grid-column:2;grid-row:1}
-.audiobook-app #audio-play{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;padding:var(--space-8)}
-.audiobook-app #audio-play:hover{background:var(--accent-hover)}
+.audiobook-app #audio-play{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;position:relative;isolation:isolate;overflow:visible;border:0;background:transparent;color:#fff;padding:var(--space-8)}
+.audiobook-app #audio-play:hover{background:transparent}
+.audiobook-app #audio-play:hover .audio-play-skin::before{background:var(--accent-hover)}
 #audio-elapsed,#audio-remaining{font:400 var(--type-14)/1.5 var(--font-ui);white-space:nowrap;color:#62666c;font-variant-numeric:tabular-nums}
 #audio-speed{font-size:var(--type-14);width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .audio-waveform{position:relative;min-width:0;min-height:0;height:min(100%,200px);align-self:center;cursor:pointer;touch-action:none;outline-offset:var(--space-4)}
@@ -120,17 +121,17 @@
 @keyframes audio-scale-settle{from{transform:scale(1.05)}to{transform:scale(1)}}
 
 /* Share the reading column; anchor playback beneath the header logo. */
-.audiobook-app .course-player h2,.audio-transcript{width:var(--audio-reading-width,calc(100% - var(--course-leading-width) * 2))}
+.audiobook-app .course-player h2,.audio-transcript{width:var(--audio-reading-width,calc(100% - var(--course-leading-width) * 2));margin-inline:auto}
 .audio-waveform-row{grid-template-columns:var(--audio-left-track,200px) minmax(0,1fr) var(--audio-right-track,200px)}
 .audio-playback-controls{position:absolute;left:var(--audio-play-left,var(--space-0));top:50%;transform:translateY(-36px)}
 #audio-waveform{grid-column:2;grid-row:1}
 .audio-remaining-controls{grid-column:3;grid-row:1}
-@media(max-width:600px){.audio-waveform-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.audio-playback-controls{position:relative;left:var(--audio-play-left,var(--space-0));top:auto;transform:none;grid-column:1;grid-row:1;justify-self:start}#audio-waveform{grid-column:1;grid-row:2}.audio-remaining-controls{grid-column:1;grid-row:3;justify-self:end}}
+@media(max-width:800px){.audio-waveform-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.audio-playback-controls{position:relative;left:var(--audio-play-left,var(--space-0));top:auto;transform:none;grid-column:1;grid-row:1;justify-self:start}#audio-waveform{grid-column:1;grid-row:2}.audio-remaining-controls{grid-column:1;grid-row:3;justify-self:end}}
 
 .audio-playback-controls>.audio-skip-controls{grid-column:2;grid-row:1}
 .audio-waveform-row>.audio-speed-wrap{position:absolute;grid-column:auto;grid-row:auto;left:var(--audio-speed-left,var(--space-0));top:var(--audio-speed-top,50%);transform:translateY(-50%);pointer-events:auto}
 .course-is-loading .audio-speed-wrap{visibility:hidden}
-@media(max-width:600px){#audio-waveform{width:var(--audio-reading-width,100%);justify-self:center}}
+@media(max-width:800px){#audio-waveform{width:var(--audio-reading-width,100%);justify-self:center}}
 
 #audio-settings{padding:var(--space-4);min-width:160px}
 #audio-settings button{font-size:var(--type-14);text-align:left}
@@ -147,3 +148,20 @@
 #audio-reset-dialog #audio-reset-close:hover{background:#ececee}
 #audio-reset-dialog[open]{transform-origin:center;animation:audio-scale-settle 320ms cubic-bezier(.22,1,.36,1) both}
 @media(prefers-reduced-motion:reduce){#audio-reset-dialog[open]{animation:none}}
+
+.audiobook-app #audio-play{transition:color 160ms ease-out}
+.audio-play-skin{position:absolute;inset:var(--space-0);border-radius:50%;border:2px solid transparent;overflow:hidden;isolation:isolate;pointer-events:none;transition:scale 160ms cubic-bezier(.22,1,.36,1);transform-origin:center}
+.audio-play-glyph{position:relative;z-index:1;display:inline-flex;pointer-events:none}
+@media(hover:hover){.audiobook-app #audio-play:hover .audio-play-skin{scale:1.05}}
+@property --audio-fill-hole{syntax:"<percentage>";inherits:false;initial-value:0%}
+.audio-play-skin::before{content:"";position:absolute;inset:calc(-1 * var(--space-2));border-radius:inherit;background:var(--accent);z-index:-1;pointer-events:none;--audio-fill-hole:0%;mask-image:radial-gradient(circle closest-side,transparent var(--audio-fill-hole),#000 calc(var(--audio-fill-hole) + 1%));transition:--audio-fill-hole 400ms cubic-bezier(.22,1,.36,1)}
+.audiobook-app #audio-play.is-playing{color:var(--accent)}
+#audio-play.is-playing .audio-play-skin{border-color:var(--accent)}
+#audio-play.is-playing .audio-play-skin::before{--audio-fill-hole:100%}
+/* Fill and shape have independent timelines; the icon never deforms. */
+#audio-play.is-filling .audio-play-skin::before{transition:none;mask-image:radial-gradient(circle closest-side,#000 var(--audio-fill-hole),transparent calc(var(--audio-fill-hole) + 1%));animation:audio-fill-outward 310ms cubic-bezier(.22,1,.36,1) both}
+@keyframes audio-fill-outward{from{--audio-fill-hole:0%}to{--audio-fill-hole:100%}}
+@media(prefers-reduced-motion:reduce){.audiobook-app #audio-play,.audio-play-skin,.audio-play-skin::before{transition:none}.audiobook-app #audio-play:hover .audio-play-skin{scale:1}#audio-play.is-filling .audio-play-skin::before{animation:none;mask-image:none}}
+
+/* Keep the reading layout on larger screens; give the waveform its own row on small screens. */
+@media(max-width:800px){.audiobook-app .audio-transcript-reveal{height:0;visibility:hidden;opacity:0}.audio-transcript-toggle-wrap,.audiobook-app .audio-resume-scroll{display:none}}

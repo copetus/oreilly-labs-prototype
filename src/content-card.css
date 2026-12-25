@@ -4,17 +4,17 @@
 @media(max-width:600px){:root{--home-card-columns:1;--home-content-padding:var(--space-16)}}
 
 /* Modality variants follow the supplied wireframe: compact top-right covers and bottom metadata. */
-.home-card-grid .content-card{min-height:300px}
+.home-card-grid .content-card,.lab-detail-related .content-card{min-height:300px}
 .content-card-heading{min-width:0;margin-bottom:var(--space-16)}
 .content-card-heading.has-cover{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:start;gap:var(--space-16)}
 .content-cover{display:block;width:56px;height:80px;object-fit:contain;object-position:top right;border:1px solid #d0d0d0;border-radius:4px}
-.home-content .content-card h2{font:500 var(--type-16)/1.5 var(--font-instructions);margin:var(--space-0)}
+.home-content .content-card h2,.lab-detail-related .content-card h2{font:500 var(--type-16)/1.5 var(--font-instructions);margin:var(--space-0)}
 .content-card>p{color:#62666c}
 .content-card-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);margin-top:auto;padding-top:var(--space-24);font:400 var(--type-14)/1.5 var(--font-ui)}
 .content-card-metadata{display:flex;align-items:center;gap:var(--space-8);min-width:0}
 .content-author-avatar{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#ececee;flex:none}
 .content-card-footer button{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;color:var(--playlist-control-color);flex:none}
-@media(max-width:600px){.home-card-grid .content-card{min-height:280px}}
+@media(max-width:600px){.home-card-grid .content-card,.lab-detail-related .content-card{min-height:280px}}
 
 .content-author-name{color:var(--accent);text-decoration:underline;text-underline-offset:var(--space-2)}
 
@@ -22,3 +22,7 @@
 .audiobook-cover{display:block;width:56px;height:80px}
 .audiobook-cover-icon{position:absolute;right:var(--space-0);bottom:var(--space-0);display:grid;place-items:center;width:28px;height:28px;padding:var(--space-2);background:#fff;color:#30312b;border-radius:4px;pointer-events:none}
 .audiobook-cover-icon svg{display:block}
+
+/* Sample covers share the same geometry wherever topic cards are reused. */
+.topic-sample-cover{display:flex;align-items:flex-start;width:56px;height:80px;box-sizing:border-box;padding:var(--space-8) var(--space-4);border:1px solid #cbcdd8;border-left:4px solid #30312b;border-radius:4px;background:#f8e6ec;color:#30312b;font:500 var(--type-12)/1.2 var(--font-instructions);overflow:hidden;overflow-wrap:anywhere}
+.lab-detail-related .content-card>p{color:#62666c}
